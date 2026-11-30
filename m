@@ -1,72 +1,95 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441D3606A327
-	for <ltp@archiver.kernel.org>; Mon, 30 Nov 2026 12:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1689A606A332
+	for <ltp@archiver.kernel.org>; Mon, 30 Nov 2026 14:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JWpmwNG6
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=orbjWqKi
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id E756A3EA6AB
-	for <ltp@archiver.kernel.org>; Mon, 30 Nov 2026 13:00:30 +0100 (CET)
-Received: from in-3.smtp.seeweb.it (in-3.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::3])
+	by picard.linux.it (Postfix) with ESMTP id 2E8383E92AA
+	for <ltp@archiver.kernel.org>; Mon, 30 Nov 2026 15:30:33 +0100 (CET)
+Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 7017E3E917F
- for <ltp@lists.linux.it>; Mon, 30 Nov 2026 12:59:31 +0100 (CET)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ by picard.linux.it (Postfix) with ESMTPS id CED9B3CE1E7
+ for <ltp@lists.linux.it>; Mon, 30 Nov 2026 15:30:17 +0100 (CET)
+Received: from mail-qk2-x09.google.com (mail-qk2-x09.google.com
+ [IPv6:2607:f8b0:4864:34::9])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-3.smtp.seeweb.it (Postfix) with ESMTPS id 858C41A009A9
- for <ltp@lists.linux.it>; Mon, 30 Nov 2026 12:59:30 +0100 (CET)
+ by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 69A74600841
+ for <ltp@lists.linux.it>; Mon, 30 Nov 2026 15:30:17 +0100 (CET)
+Received: by mail-qk2-x09.google.com with SMTP id
+ d75a77b69052e-55bb709fc85so16358541cf.1
+ for <ltp@lists.linux.it>; Mon, 30 Nov 2026 06:30:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
- t=1796039971; x=1827575971;
- h=from:to:cc:subject:date:message-id:in-reply-to:
- references:mime-version:content-transfer-encoding;
- bh=RRURq8bxiRMihsKxxGZ/OHZV2wxAXDYbaBnMPrlw+kA=;
- b=JWpmwNG66cnOFsLx40A+lHpKZhsXL8eDPLf8Y7uQARc/Ypw+lEmu2lj4
- x3VcjzU5XYKJdH2YGCcMU8vm/rAIjOLFV4RtErux+dD2TLm1AD+XlJZBr
- MOWpxe1bFPO7HwQvnTj87hWMcOHov1CVmELnpVCRtAIlD6OCJo3KLybPT
- kCmR7+PfTgdE7OAreLxR9fCPRhV9H8HlISv8wbXa4Qre/8Xp2DM2A8dD1
- tCquc+mtYp/AYeArYykp7f86aEKR3oFc8epWAoYQowTqQt1WJDqnOIA+Q
- 6XndyAXtTtPpf5PLZc1RhlTGJLquNRKXtDhz/vcPTr9hu2wBt4dpa/j3j w==;
-X-CSE-ConnectionGUID: sn/qDAuCQriWD4nb+tDuwg==
-X-CSE-MsgGUID: UI9rWs5NSZ6R4gw0A+HIAQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4757543"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4757543"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
- by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 03:59:26 -0800
-X-CSE-ConnectionGUID: dIP2A4FuQHmEelKJn714Cg==
-X-CSE-MsgGUID: wjBGE5ciT9SrRu0jquKkdw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; d="scan'208";a="12790183"
-Received: from pkubaj-mobl.igk.intel.com (HELO intel.com) ([10.237.142.91])
- by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 30 Nov 2026 03:59:25 -0800
-From: Piotr Kubaj <piotr.kubaj@intel.com>
-To: ltp@lists.linux.it
-Date: Mon, 30 Nov 2026 12:59:00 +0100
-Message-ID: <20261130115901.32486-3-piotr.kubaj@intel.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130115901.32486-1-piotr.kubaj@intel.com>
-References: <20261130115901.32486-1-piotr.kubaj@intel.com>
+ d=gmail.com; s=20260707; t=1796049016; x=1796653816; darn=lists.linux.it;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=V+oLlxJmqi3ZUZ7F5luXsk197Tascz9osuOdq8M+xcE=;
+ b=orbjWqKiZxFGHYM7uya/Smsq6+JiJZyhW/THljkcAf6DM9fCaHoG0bZwXqhJ5XB3aS
+ RKaDJFwwC3oHG9QIsep8GWeSlIPp+3Ka/jDPzjQFjBhuudaic8tE5VxflHY9I3hhWbha
+ Blu85IfFilGINiCICwIm1BHmNxYXPIlHMxTt+YnUZ00x15Ri99KsVf5RGdSLa1MQhZbt
+ WJIo8hxEOEgcyU0Ictu978hWh+0s1ohe4ei1k9GpDAhmfMje+FVpqCBsR6rAsRMz3wwE
+ yDSB313ugLRnsP7c36TWFF/tCa0UiuD/wrkanJq6nzU3PuIzaMHqCPykwLIRyhixptRv
+ 7Nug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796049016; x=1796653816;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=V+oLlxJmqi3ZUZ7F5luXsk197Tascz9osuOdq8M+xcE=;
+ b=YKHpv760aGz3YUlcHARqgB1y66RlSawxnoRcw4350WGPfl/5R4PogQhQqoX1Io1bov
+ wZTJ937WCytAScGv1Onpp4d3i3DyoqC2YwcgGiGMVMpWR8jRnK+85ysmcDD2lHF4RP/P
+ eDVlrr+K4XDl7PEZJB3TvbAQ6zuEvJOZsgj9VpPFUmpOin7ZhGXMCWIkJwBnbVRNycR9
+ 2LkG48MWhSQhTRKfV6oDr68LzkADRen+mPYg0ys2VNMBtOF2ubAECIhozGMCelR0O1xV
+ aaFXObcuMuykGotv1Ud0eR+xP/gUUO7a569LXocO29irBhPKT4Gc8boJqFYrQ6/LUN22
+ qD1g==
+X-Gm-Message-State: APuU4Z/eJVPAP/DCmF9Tw6mYWAkFW8ucILw4dWmH6NHOe1vyR5IBF8/b
+ 9qP82ecJ50/EWj7m6dHjYFhhkmkryf3rJ8uFLrV6vgrLyYEG+Wo7ZvwQ
+X-Gm-Gg: AZFdTZcoMLPbuj8/J0nXTSgnLaoNK8iqDB/w3z4u9S1myywr81ecm1T3ALA/MMJWDae
+ 7HO9JZB53SAZGH/FWGLitv2+1UzrUnGMCLd3zSOJ1qgqqcN/ok4QfWf32nOc43zP/ioFArDd/90
+ zemvYOpzfWaF/n0X3/eCXJVtohJmSc3vnoUhASo3fg1C7ez/MSut2NidBPBndHaqesznCfmf1e3
+ ZpqyMWJlE0WmATGPcdSs+SXG7qLScWR24k43aca3ZdQqiNeV8/HS9uGP4JhsefYr0bD6JUJNxsK
+ Lj0GhCI73ujYa3iqTVndDkFnjiQ7GP5yS6t96vxkz+zFr0ZqTHjiV5wTQ2+Lnigv0Oa22fdeA4S
+ OzI7UUPL+jUGhlJMFhDChbYMvb1nwlDdbgC90Pt9mMOqHnwpTj+D4/D+NgEZ/3soegFAIkYplqR
+ OVoMn8GfaZ/iniY3qHERlF3xCDLSt9Gbbjm+kE2tR5TcghWWzG2O5Y08JEmz3wLV0JxY8sNdF4J
+ vchXIGzBGrkKjB3Up9NF4D7SGmRrIjcIIMvjADQ/zOlI5nWKvuC6M8NwMUz/DNmdxd8bOiI03Kn
+ A2+KzLJuAJAEmjqn9qlIeNG0U5siFoqj7WwBlIT9+FG8pBOMjbsFUSiX0Qqyy8HtH59SAw26zLx
+ QAeHgiaxUYXYgCzfJgldodMc/VhsFXS8Nb6uZ8KoFOPw=
+X-Received: by 2002:a05:622a:181a:b0:535:70b3:fa08 with SMTP id
+ d75a77b69052e-55d76a7cb43mr594778951cf.36.1796049015653; 
+ Mon, 30 Nov 2026 06:30:15 -0800 (PST)
+Received: from
+ runnervm3lb7s.neigvbfxkfruzgcb3lv5o3r2sa.cx.internal.cloudapp.net
+ ([128.85.153.196]) by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-55d7882e32dsm286771471cf.13.2026.11.30.06.30.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 30 Nov 2026 06:30:15 -0800 (PST)
+From: linuxtestproject.agent@gmail.com
+To: Wei Gao <wegao@suse.com>
+Date: Mon, 30 Nov 2026 14:30:13 +0000
+Message-ID: <20261130143013.4383-1-linuxtestproject.agent@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130073943.1827-1-wegao@suse.com>
+References: <20261130073943.1827-1-wegao@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-16.6 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-3.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: [LTP] [PATCH v6 2/3] lib: add SAFE_SCHED_GETAFFINITY() and
- SAFE_SCHED_SETAFFINITY()
+Subject: Re: [LTP] swapon04: Verify discarded block delta instead of
+ absolute block count
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -76,141 +99,27 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Cc: helena.anna.dubel@intel.com, tomasz.ossowski@intel.com,
- rafael.j.wysocki@intel.com, "Claude Fable 5.2" <noreply@anthropic.com>,
- daniel.niestepski@intel.com
+Cc: ltp@lists.linux.it
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Add safe wrappers for sched_getaffinity() and sched_setaffinity() in a
-new tst_safe_sched.h header and list it in the C API documentation.
-Both calls are GNU extensions, so the header is separate from
-tst_safe_macros.h and tests using it have to define _GNU_SOURCE.
+Hi Wei,
 
-Signed-off-by: Piotr Kubaj <piotr.kubaj@intel.com>
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+On Mon Nov 30 07:39:40 2026 +0000, Wei Gao via ltp wrote:
+> swapon04: Verify discarded block delta instead of absolute block count
+
+Verdict - Reviewed
+
 ---
- doc/developers/api_c_tests.rst |  4 ++
- include/tst_safe_sched.h       | 83 ++++++++++++++++++++++++++++++++++
- 2 files changed, 87 insertions(+)
- create mode 100644 include/tst_safe_sched.h
+Note:
 
-diff --git a/doc/developers/api_c_tests.rst b/doc/developers/api_c_tests.rst
-index af7d84ce1..53ff5429f 100644
---- a/doc/developers/api_c_tests.rst
-+++ b/doc/developers/api_c_tests.rst
-@@ -95,6 +95,10 @@ Safe file operations
- --------------------
- .. kernel-doc:: ../../include/tst_safe_file_ops.h
- 
-+Safe scheduler operations
-+-------------------------
-+.. kernel-doc:: ../../include/tst_safe_sched.h
-+
- Saving and restoring /proc|sys values
- -------------------------------------
- .. kernel-doc:: ../../include/tst_sys_conf.h
-diff --git a/include/tst_safe_sched.h b/include/tst_safe_sched.h
-new file mode 100644
-index 000000000..e1125d2e5
---- /dev/null
-+++ b/include/tst_safe_sched.h
-@@ -0,0 +1,83 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * Copyright (C) 2026 Piotr Kubaj <piotr.kubaj@intel.com>
-+ */
-+
-+#ifndef TST_SAFE_SCHED_H__
-+#define TST_SAFE_SCHED_H__
-+
-+/*
-+ * sched_getaffinity() and sched_setaffinity() are GNU extensions, tests have
-+ * to define _GNU_SOURCE before including any header to use these.
-+ */
-+
-+#include <sched.h>
-+#include "tst_test.h"
-+
-+static inline int safe_sched_getaffinity(const char *file, const int lineno,
-+	pid_t pid, size_t cpusetsize, cpu_set_t *mask)
-+{
-+	int rval;
-+
-+	rval = sched_getaffinity(pid, cpusetsize, mask);
-+
-+	if (rval == -1) {
-+		tst_brk_(file, lineno, TBROK | TERRNO,
-+			"sched_getaffinity(%d, %zu, %p) failed",
-+			pid, cpusetsize, mask);
-+	} else if (rval) {
-+		tst_brk_(file, lineno, TBROK | TERRNO,
-+			"Invalid sched_getaffinity(%d, %zu, %p) return value %d",
-+			pid, cpusetsize, mask, rval);
-+	}
-+
-+	return rval;
-+}
-+
-+/**
-+ * SAFE_SCHED_GETAFFINITY() - Reads the CPU affinity mask of a thread.
-+ *
-+ * @pid: Thread ID, 0 for the calling thread.
-+ * @cpusetsize: Size of the mask in bytes.
-+ * @mask: Pointer to the CPU set to store the affinity mask into.
-+ *
-+ * Wrapper for :manpage:`sched_getaffinity(2)`, exits with
-+ * :c:enum:`TBROK <tst_res_flags>` on failure.
-+ */
-+#define SAFE_SCHED_GETAFFINITY(pid, cpusetsize, mask) \
-+	safe_sched_getaffinity(__FILE__, __LINE__, (pid), (cpusetsize), (mask))
-+
-+static inline int safe_sched_setaffinity(const char *file, const int lineno,
-+	pid_t pid, size_t cpusetsize, const cpu_set_t *mask)
-+{
-+	int rval;
-+
-+	rval = sched_setaffinity(pid, cpusetsize, mask);
-+
-+	if (rval == -1) {
-+		tst_brk_(file, lineno, TBROK | TERRNO,
-+			"sched_setaffinity(%d, %zu, %p) failed",
-+			pid, cpusetsize, mask);
-+	} else if (rval) {
-+		tst_brk_(file, lineno, TBROK | TERRNO,
-+			"Invalid sched_setaffinity(%d, %zu, %p) return value %d",
-+			pid, cpusetsize, mask, rval);
-+	}
-+
-+	return rval;
-+}
-+
-+/**
-+ * SAFE_SCHED_SETAFFINITY() - Sets the CPU affinity mask of a thread.
-+ *
-+ * @pid: Thread ID, 0 for the calling thread.
-+ * @cpusetsize: Size of the mask in bytes.
-+ * @mask: Pointer to the CPU set with the new affinity mask.
-+ *
-+ * Wrapper for :manpage:`sched_setaffinity(2)`, exits with
-+ * :c:enum:`TBROK <tst_res_flags>` on failure.
-+ */
-+#define SAFE_SCHED_SETAFFINITY(pid, cpusetsize, mask) \
-+	safe_sched_setaffinity(__FILE__, __LINE__, (pid), (cpusetsize), (mask))
-+
-+#endif /* TST_SAFE_SCHED_H__ */
--- 
-2.47.3
+The agent can sometimes produce false positives although often its
+findings are genuine. If you find issues with the review, please
+comment this email or ignore the suggestions.
 
----------------------------------------------------------------------
-Intel Technology Poland sp. z o.o.
-ul. Slowackiego 173 | 80-298 Gdansk | Sad Rejonowy Gdansk Polnoc | VII Wydzial Gospodarczy Krajowego Rejestru Sadowego - KRS 101882 | NIP 957-07-52-316 | Kapital zakladowy 200.000 PLN.
-Spolka oswiadcza, ze posiada status duzego przedsiebiorcy w rozumieniu ustawy z dnia 8 marca 2013 r. o przeciwdzialaniu nadmiernym opoznieniom w transakcjach handlowych.
-
-Ta wiadomosc wraz z zalacznikami jest przeznaczona dla okreslonego adresata i moze zawierac informacje poufne. W razie przypadkowego otrzymania tej wiadomosci, prosimy o powiadomienie nadawcy oraz trwale jej usuniecie; jakiekolwiek przegladanie lub rozpowszechnianie jest zabronione.
-This e-mail and any attachments may contain confidential material for the sole use of the intended recipient(s). If you are not the intended recipient, please contact the sender and delete all copies; any review or distribution by others is strictly prohibited.
-
+Regards,
+LTP AI Reviewer
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
