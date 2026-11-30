@@ -1,83 +1,83 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1689A606A332
-	for <ltp@archiver.kernel.org>; Mon, 30 Nov 2026 14:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55DC8606A338
+	for <ltp@archiver.kernel.org>; Mon, 30 Nov 2026 14:33:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=orbjWqKi
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W6C5qxII
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 2E8383E92AA
-	for <ltp@archiver.kernel.org>; Mon, 30 Nov 2026 15:30:33 +0100 (CET)
+	by picard.linux.it (Postfix) with ESMTP id DFC093E91B6
+	for <ltp@archiver.kernel.org>; Mon, 30 Nov 2026 15:33:26 +0100 (CET)
 Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it
  [IPv6:2001:4b78:1:20::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id CED9B3CE1E7
- for <ltp@lists.linux.it>; Mon, 30 Nov 2026 15:30:17 +0100 (CET)
-Received: from mail-qk2-x09.google.com (mail-qk2-x09.google.com
- [IPv6:2607:f8b0:4864:34::9])
+ by picard.linux.it (Postfix) with ESMTPS id 724A13CE1E7
+ for <ltp@lists.linux.it>; Mon, 30 Nov 2026 15:33:10 +0100 (CET)
+Received: from mail-dy2-x08.google.com (mail-dy2-x08.google.com
+ [IPv6:2607:f8b0:4864:36::8])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 69A74600841
- for <ltp@lists.linux.it>; Mon, 30 Nov 2026 15:30:17 +0100 (CET)
-Received: by mail-qk2-x09.google.com with SMTP id
- d75a77b69052e-55bb709fc85so16358541cf.1
- for <ltp@lists.linux.it>; Mon, 30 Nov 2026 06:30:17 -0800 (PST)
+ by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 59F3C600070
+ for <ltp@lists.linux.it>; Mon, 30 Nov 2026 15:33:10 +0100 (CET)
+Received: by mail-dy2-x08.google.com with SMTP id
+ 5a478bee46e88-3678f64d078so12299080eec.1
+ for <ltp@lists.linux.it>; Mon, 30 Nov 2026 06:33:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796049016; x=1796653816; darn=lists.linux.it;
+ d=gmail.com; s=20260707; t=1796049189; x=1796653989; darn=lists.linux.it;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=V+oLlxJmqi3ZUZ7F5luXsk197Tascz9osuOdq8M+xcE=;
- b=orbjWqKiZxFGHYM7uya/Smsq6+JiJZyhW/THljkcAf6DM9fCaHoG0bZwXqhJ5XB3aS
- RKaDJFwwC3oHG9QIsep8GWeSlIPp+3Ka/jDPzjQFjBhuudaic8tE5VxflHY9I3hhWbha
- Blu85IfFilGINiCICwIm1BHmNxYXPIlHMxTt+YnUZ00x15Ri99KsVf5RGdSLa1MQhZbt
- WJIo8hxEOEgcyU0Ictu978hWh+0s1ohe4ei1k9GpDAhmfMje+FVpqCBsR6rAsRMz3wwE
- yDSB313ugLRnsP7c36TWFF/tCa0UiuD/wrkanJq6nzU3PuIzaMHqCPykwLIRyhixptRv
- 7Nug==
+ bh=8cYL+2pnTO9e5knrDdQTIOrM7bK/Do5svMjTrfSs1lY=;
+ b=W6C5qxIIi1+qAo/N9fVmC8taa1boYrYJJg8qfzcFBiztH4XmnxpBsdZ3FLdH+sKdbU
+ Z7fO0rsmuO8E1HTgzF0MVVff1SJkhA97H83GwVfWyBvmmww3RwVUV4eCTbGOklQO11TM
+ C6mUh2fIS3ZJRIQwkbUhfDJ5t5GGY0IJEfx/0h7OeLdm6QwPUZAgZmn5WN+zBIPVNKhZ
+ +tpqHOnN1bSjfgGzXywgC5UVG/9Hhi3MW9UiSY+H8NluUItfRQnvINYjivXWvTjaIjoV
+ VO+iAkFdACEWTCSliCMH0XvWftFVmMlkIjBYYiiYjpN6k2FR9aMS29TRT1deGEH8gpb3
+ PvWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796049016; x=1796653816;
+ d=1e100.net; s=20260707; t=1796049189; x=1796653989;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=V+oLlxJmqi3ZUZ7F5luXsk197Tascz9osuOdq8M+xcE=;
- b=YKHpv760aGz3YUlcHARqgB1y66RlSawxnoRcw4350WGPfl/5R4PogQhQqoX1Io1bov
- wZTJ937WCytAScGv1Onpp4d3i3DyoqC2YwcgGiGMVMpWR8jRnK+85ysmcDD2lHF4RP/P
- eDVlrr+K4XDl7PEZJB3TvbAQ6zuEvJOZsgj9VpPFUmpOin7ZhGXMCWIkJwBnbVRNycR9
- 2LkG48MWhSQhTRKfV6oDr68LzkADRen+mPYg0ys2VNMBtOF2ubAECIhozGMCelR0O1xV
- aaFXObcuMuykGotv1Ud0eR+xP/gUUO7a569LXocO29irBhPKT4Gc8boJqFYrQ6/LUN22
- qD1g==
-X-Gm-Message-State: APuU4Z/eJVPAP/DCmF9Tw6mYWAkFW8ucILw4dWmH6NHOe1vyR5IBF8/b
- 9qP82ecJ50/EWj7m6dHjYFhhkmkryf3rJ8uFLrV6vgrLyYEG+Wo7ZvwQ
-X-Gm-Gg: AZFdTZcoMLPbuj8/J0nXTSgnLaoNK8iqDB/w3z4u9S1myywr81ecm1T3ALA/MMJWDae
- 7HO9JZB53SAZGH/FWGLitv2+1UzrUnGMCLd3zSOJ1qgqqcN/ok4QfWf32nOc43zP/ioFArDd/90
- zemvYOpzfWaF/n0X3/eCXJVtohJmSc3vnoUhASo3fg1C7ez/MSut2NidBPBndHaqesznCfmf1e3
- ZpqyMWJlE0WmATGPcdSs+SXG7qLScWR24k43aca3ZdQqiNeV8/HS9uGP4JhsefYr0bD6JUJNxsK
- Lj0GhCI73ujYa3iqTVndDkFnjiQ7GP5yS6t96vxkz+zFr0ZqTHjiV5wTQ2+Lnigv0Oa22fdeA4S
- OzI7UUPL+jUGhlJMFhDChbYMvb1nwlDdbgC90Pt9mMOqHnwpTj+D4/D+NgEZ/3soegFAIkYplqR
- OVoMn8GfaZ/iniY3qHERlF3xCDLSt9Gbbjm+kE2tR5TcghWWzG2O5Y08JEmz3wLV0JxY8sNdF4J
- vchXIGzBGrkKjB3Up9NF4D7SGmRrIjcIIMvjADQ/zOlI5nWKvuC6M8NwMUz/DNmdxd8bOiI03Kn
- A2+KzLJuAJAEmjqn9qlIeNG0U5siFoqj7WwBlIT9+FG8pBOMjbsFUSiX0Qqyy8HtH59SAw26zLx
- QAeHgiaxUYXYgCzfJgldodMc/VhsFXS8Nb6uZ8KoFOPw=
-X-Received: by 2002:a05:622a:181a:b0:535:70b3:fa08 with SMTP id
- d75a77b69052e-55d76a7cb43mr594778951cf.36.1796049015653; 
- Mon, 30 Nov 2026 06:30:15 -0800 (PST)
+ bh=8cYL+2pnTO9e5knrDdQTIOrM7bK/Do5svMjTrfSs1lY=;
+ b=juHuQhvkoPYYXFSIWZPXA+c/AQG+sMUKK03mE8oSWuKFmibl32Z2lPPaV5Xo3fVcV6
+ nVVPSNGGkFnCATocQGIyutOuixbrAWJ1UDSIgvgIxbX9WwhF8pvFwZBbsw+p7gEyAeT7
+ WutpHR4/3QTMzpwPjD2VPjA34SIhlXagKMO9m3id1xyUw9RXUCIO1jIyorKdGSQmEyW4
+ rk3y4wLvYSBTC/uwK6Gkzsvx5EAxhFlAszCUhjVIk6SGYFbBaNXffOzG2RJNLGfl0WM1
+ 7rSkVytCWpAuPH0gzPhgb5gD40ScyG81y9wRlam7H+vbUhP1Tx33tUDyV8SilUGFCfKE
+ XZaA==
+X-Gm-Message-State: APuU4Z/WLnbks6tMUrobevTbVWU+s6FhKqY+cqghxLxFQ3zdxTxScKv3
+ 3N9dd/QmS0nN9jZ68TCI+pjg+Kez4b6D+KV9sJiqw4pV5vRKWGhp4QfZW8L1Uiif
+X-Gm-Gg: AZFdTZcuCb/OgXyW4OeXF8993CrD6d9HGOuZb6zIFjp71P1uKKmBJ026pn8Q7mdsFR7
+ 5fg3AqLAq1Trsji+hb53xOdYS1tHZN+XyfHQHHmUZ5BMngobacx7MdDgKiuPBirFWpR4FIohaz7
+ yPoXAjxfFrJU0/43t7NXS2urxoMujidLBmPz+/yEvP5Z4nvEhzBzwxczoSDK3cfBV8PTSMHtRpX
+ gZRmTaU6APkX7k+Rdk8CkEjDb/HLhLNGzKisUihrYW3hcuF2eYd0O++iFkBK+ewE3EO7MTN8EVI
+ oAWZmB5ybKevqOuUmctk0/M8CB8V3KnPbjDTYbqlS377UALHSIXYNNZ64dZGO0cELOvsoNURVOE
+ 2cxEuaFoolEPcTb5b7h+exPpNvGjC6QchSoUm7XT1KRMkNR3idjUmpiLaNbgNjDfBaaqfJAAlUT
+ DlvZxAhNbeHvgZvc4ikSYz0Hcbie4nc5cv1ap1wOElbXGTrLHSm+P8PzpwJGErbUdabTTNB6LEW
+ 2UkAO0GLijRJ95W8LvYEwcyGgpr7VFGnd7tjFxDkMORpQ31P3D+Mqeir95gO/TiUBDv7M3qyU30
+ XMNKRj9sp4ZlMJoyZELXVDWmsyWaP5tydIQNQq1+v8JFEgTP3Hs4YJHAMN2gvvs9lhkp98a0JZB
+ 9Lt9RiwSc9YOLGlpZdargf6BeofiEwAy2X+9Vi7G0ozc=
+X-Received: by 2002:a05:693c:87d2:10b0:386:b5a8:1c5b with SMTP id
+ 5a478bee46e88-386b5a82496mr23537754eec.18.1796049188490; 
+ Mon, 30 Nov 2026 06:33:08 -0800 (PST)
 Received: from
- runnervm3lb7s.neigvbfxkfruzgcb3lv5o3r2sa.cx.internal.cloudapp.net
- ([128.85.153.196]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-55d7882e32dsm286771471cf.13.2026.11.30.06.30.15
+ runnervm3lb7s.g0lp0ga3lkeehlp3xuzls5z01c.dx.internal.cloudapp.net
+ ([52.160.160.253]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-386aaae4960sm67525193eec.18.2026.11.30.06.33.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 06:30:15 -0800 (PST)
+ Mon, 30 Nov 2026 06:33:08 -0800 (PST)
 From: linuxtestproject.agent@gmail.com
-To: Wei Gao <wegao@suse.com>
-Date: Mon, 30 Nov 2026 14:30:13 +0000
-Message-ID: <20261130143013.4383-1-linuxtestproject.agent@gmail.com>
+To: Piotr Kubaj <piotr.kubaj@intel.com>
+Date: Mon, 30 Nov 2026 14:33:06 +0000
+Message-ID: <20261130143306.4016-1-linuxtestproject.agent@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130073943.1827-1-wegao@suse.com>
-References: <20261130073943.1827-1-wegao@suse.com>
+In-Reply-To: <20261130115901.32486-2-piotr.kubaj@intel.com>
+References: <20261130115901.32486-2-piotr.kubaj@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Status: No, score=-3.6 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
@@ -88,8 +88,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] swapon04: Verify discarded block delta instead of
- absolute block count
+Subject: Re: [LTP] pmc_core: add test for pkgc_ltr_blocker_show
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,10 +103,10 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Wei,
+Hi Piotr,
 
-On Mon Nov 30 07:39:40 2026 +0000, Wei Gao via ltp wrote:
-> swapon04: Verify discarded block delta instead of absolute block count
+On Mon Nov 30 12:58:59 2026 +0100, Piotr Kubaj <piotr.kubaj@intel.com> wrote:
+> pmc_core: add test for pkgc_ltr_blocker_show
 
 Verdict - Reviewed
 
