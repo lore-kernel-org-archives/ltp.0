@@ -2,92 +2,69 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B56F606A31F
-	for <ltp@archiver.kernel.org>; Sat,  5 Dec 2026 19:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A80606A6AF
+	for <ltp@archiver.kernel.org>; Sun,  6 Dec 2026 09:59:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=No7mOahA
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BeJltj7Q
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 6FD263EA6EF
-	for <ltp@archiver.kernel.org>; Sat,  5 Dec 2026 20:38:08 +0100 (CET)
-Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it [217.194.8.4])
+	by picard.linux.it (Postfix) with ESMTP id C2C353E71BC
+	for <ltp@archiver.kernel.org>; Sun,  6 Dec 2026 10:59:17 +0100 (CET)
+Received: from in-6.smtp.seeweb.it (in-6.smtp.seeweb.it [217.194.8.6])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (secp384r1))
+ key-exchange X25519 server-signature ECDSA (secp384r1) server-digest SHA384)
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 46C983E6EA4
- for <ltp@lists.linux.it>; Sat,  5 Dec 2026 20:37:54 +0100 (CET)
-Received: from mail-dy2-x06.google.com (mail-dy2-x06.google.com
- [IPv6:2607:f8b0:4864:36::6])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ by picard.linux.it (Postfix) with ESMTPS id C56CE3E7011
+ for <ltp@lists.linux.it>; Fri,  4 Dec 2026 10:39:24 +0100 (CET)
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
  (No client certificate requested)
- by in-4.smtp.seeweb.it (Postfix) with ESMTPS id AA3BB100040A
- for <ltp@lists.linux.it>; Sat,  5 Dec 2026 20:37:53 +0100 (CET)
-Received: by mail-dy2-x06.google.com with SMTP id
- 5a478bee46e88-386e226acaaso1050161eec.0
- for <ltp@lists.linux.it>; Sat, 05 Dec 2026 11:37:53 -0800 (PST)
+ by in-6.smtp.seeweb.it (Postfix) with ESMTPS id 79CC21401134
+ for <ltp@lists.linux.it>; Fri,  4 Dec 2026 10:39:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796499472; x=1797104272; darn=lists.linux.it;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=bCkAgCz2KAvALKnNtFd/seXNUuGgHgI0P4HwHyQSHio=;
- b=No7mOahApMIQq8zsK83VGM0SfxiONesiHkDLCSsBCt7+iLN2J69fr1SRSHKArt/sTk
- iz1SHiqfhsAk4OAIQbOdsMNqAosK9M4j13hvN1RVkc+4//tett9YlwysGeiAMUTSRX2W
- odAFVch4CgztBkEz9E6aQ86a2eH+iV/QPPc53VGBUd2LSdfEAsScGc96BUvNgw6rU1wP
- 9fKYvI8J6BiSs/WHXdFDSI40hsNRgSlnaiZdnaEAWC1Iw24NomiYjplK+sAMQDjdXve0
- 0ggD2q4c63URCjuWoh79R6zi7dZfVwdzjHxB+X7W6yYtX3kbJLseCLyYWHBtYk4UfR4O
- WGJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796499472; x=1797104272;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=bCkAgCz2KAvALKnNtFd/seXNUuGgHgI0P4HwHyQSHio=;
- b=FixzEdWxe8BiHqy+Mp4dEK8/xhea0ReWLNaW2J7DXYebxv9xNcGN9QNzRSRnGzuahm
- 9NMto+mdtT5RClI/uhGCUYVnUsOOB6wSwgCJm3+YE/lTw3emxtEvmomy3gB0gbKFitQ2
- pRRT2oWq+6w3DyqL8tYwn9kqPOTPJ5iMk/P5nrqB4UqFLA95cwU1q11aF5VFEg6esPl8
- 663Zxw/g4lm7B4sZeFDZdNKn4hQLhNUFTJ2tGgc/NUSfe/PiqKsaeBGTWgEukSiP6Mr2
- jPOxdRiB2ZRlSz2zjoMb6wxnwQQgN0RKuZmX/rrc9NtzhY3hEpdu0Ls+8g+00Z5hRrgK
- bUWQ==
-X-Gm-Message-State: AB4q+uFxR9J5jCijIMJAyrEk4lkdl0p/bnoPGsdSteI3ZZ5Fj3wTXsCS
- WdKqHthHTsrHhTnu8tSASMJAB6Uj7A28p4+OU+3VrJaU3M5MmTlnPfUB
-X-Gm-Gg: AZFdTZecpdLZlAKs+645zFixSvparbPgpoqSj/MYsKrhxgOYS6DF20fN0kqzf/nXDlJ
- BznnDl4KG5BP9+xuwWsY4AK9zDbIC5tfrWmLNoMKM+Tdos5ARO0nUiYm+IUde3jsuc+RKjQCjO5
- dm+jtomIWK5W6S8iz1Z55jsN0XhSoB5350T+jHq4T5nJDj6LLsq4Xu4puun6FZMTBc/5hCzAFep
- ZR+VfB6c/vbp1PMwfRkg3/4qONRvRA6cGEQbALx0KV6UPvTJ86dnm/lUcSpuwM3LU6roGTVzthG
- HIYYmKd/5i+N1OLixwinwaIAGWG7GdtKy0nlv7QKUQc1WOLizn1w9j5O3B+95vx2RU55XcVkHGQ
- w0KUnLCsC3QD7JhL2oh9ueC1/CMvvX2O/HAFk9otpdN2NTFZgDcLqpwm2PBgqfeBwXyFg4Et/Be
- PQM9xZ55LvQgojsMEntWoQ2HYOHR8JQDBtQo3fyLXVN3kmLst+m1OEOfHVR/eCjdFLWoJNGLekQ
- WXP1SKReroUNHxZmh4HtTPqMjEu5Zcr5nnySB/OhMo2pDSAmyztMkE396nweioLxtS4zY69bVrH
- FU5v1m/0IlR9CsMY6XASKvb23AGtiREn2ttUIebKpQ4R1kFmL/wS/ywDqiD/ss66ocgZ57yePLv
- 9LEsjKWLCdiO/qiVckPIZnDLSynutNKLbqbK0Rk/lvQ==
-X-Received: by 2002:a05:693c:8951:10b0:387:702a:f166 with SMTP id
- 5a478bee46e88-387702af275mr955205eec.18.1796499471917; 
- Sat, 05 Dec 2026 11:37:51 -0800 (PST)
-Received: from
- runnervm5g69j.hu1h2pnyz1oe3a3ckbaah4oxeg.phxx.internal.cloudapp.net
- ([4.249.19.202]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-3875224895asm22056031eec.27.2026.12.05.11.37.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 11:37:51 -0800 (PST)
-From: linuxtestproject.agent@gmail.com
-To: Wake Liu <wakel@google.com>
-Date: Sat,  5 Dec 2026 19:37:50 +0000
-Message-ID: <20261205193750.8784-1-linuxtestproject.agent@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261205133705.1004549-1-wakel@google.com>
-References: <20261205133705.1004549-1-wakel@google.com>
+ d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+ t=1796377164; x=1827913164;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=FTXnfmhHtESFt42USrtJmmfruf/KmRmnB6JPGnMNCgw=;
+ b=BeJltj7QwHe4fe74LI1y+0yEDbew0E9r88StBx+oY1n7SVlJ6UeUrHBe
+ WuaPcFToi0L/XwMFD/xQ9VWGUnShct7dr2OyAYOnaqEnw9tIbAeXaSuk8
+ d3uw+/3oou3ZmaOKqF37OsCR41qkta2ticeVLPII6eyIIsaXcIqgEp0zD
+ CBca9GK+wIKVXyDLEgMJL2g/vel2dsP7R7/4RjnA0veFTM0vuWx0OJt6a
+ lXVnxC1hI37GpBMg2Dnowz/qd7GLBsp4j2GSMfyAabHNWQByHnBKj93Oj
+ 8nN1WatYYWOzhGlCU6wkgxpQ+fISXaz7qvimwcPdkHe5gwXSsDj/3p/jK w==;
+X-CSE-ConnectionGUID: R3eiMugcQSatscLIdIMSCg==
+X-CSE-MsgGUID: 0YAk7fwHTkGDdFQ3vgvYxQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5291247"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5291247"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+ by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 01:39:20 -0800
+X-CSE-ConnectionGUID: zvLHdiXlR7i8rgahBqwTEw==
+X-CSE-MsgGUID: MORUg6zHSWOo/wTEMwrpjA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14075745"
+Received: from hongli-dev.bj.intel.com ([10.238.152.31])
+ by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 04 Dec 2026 01:39:18 -0800
+From: Hongli Li <hongli.li@intel.com>
+To: ltp@lists.linux.it
+Date: Fri,  4 Dec 2026 17:39:27 +0800
+Message-Id: <20261204093927.673808-1-hongli.li@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-6.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] ioctl_loop05: Account for backing file STATX_DIOALIGN
+X-Mailman-Approved-At: Sun, 06 Dec 2026 10:59:03 +0100
+Subject: [LTP] [PATCH] statx08: Skip FS_COMPR_FL if it can't be set
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,27 +74,58 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Cc: ltp@lists.linux.it
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ Hongli Li <hongli.li@intel.com>, Zhenghao Niu <zhenghaox.niu@intel.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Wake,
+stx_attributes_mask only tells that an attribute can be reported, not
+that it can be set with FS_IOC_SETFLAGS.
 
-On Sat Dec 5 13:37:05 2026 +0000, Wake Liu wrote:
-> ioctl_loop05: Account for backing file STATX_DIOALIGN
+Since commit 33f29fc7c67e ("fs/ntfs3: add fileattr support") in v7.2,
+ntfs3 reports STATX_ATTR_COMPRESSED in stx_attributes_mask, but its
+fileattr_set() rejects FS_COMPR_FL with EOPNOTSUPP:
 
-Verdict - Reviewed
+  statx08.c:115: TBROK: ioctl(3, FS_IOC_SETFLAGS, 52): EOPNOTSUPP (95)
 
+This also stops the .all_filesystems loop before tmpfs is tested.
+
+On EOPNOTSUPP, drop FS_COMPR_FL and retry.
+
+Tested-by: Zhenghao Niu <zhenghaox.niu@intel.com>
+Signed-off-by: Hongli Li <hongli.li@intel.com>
 ---
-Note:
+ testcases/kernel/syscalls/statx/statx08.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-The agent can sometimes produce false positives although often its
-findings are genuine. If you find issues with the review, please
-comment this email or ignore the suggestions.
+diff --git a/testcases/kernel/syscalls/statx/statx08.c b/testcases/kernel/syscalls/statx/statx08.c
+index caced5d3d7..28fc2be148 100644
+--- a/testcases/kernel/syscalls/statx/statx08.c
++++ b/testcases/kernel/syscalls/statx/statx08.c
+@@ -111,6 +111,19 @@ static void caid_flags_setup(void)
+ 		attr |= FS_NODUMP_FL;
+ 
+ 	ret = ioctl(fd, FS_IOC_SETFLAGS, &attr);
++
++	/* e.g. ntfs3 reports FS_COMPR_FL but can't set it */
++	if (ret < 0 && errno == EOPNOTSUPP && supp_compr) {
++		tst_res(TCONF, "filesystem can't set FS_COMPR_FL");
++		supp_compr = 0;
++		attr &= ~FS_COMPR_FL;
++
++		if (!(supp_append || supp_immutable || supp_nodump))
++			tst_brk(TCONF, "no other attr to test, skip it");
++
++		ret = ioctl(fd, FS_IOC_SETFLAGS, &attr);
++	}
++
+ 	if (ret < 0)
+ 		tst_brk(TBROK | TERRNO, "ioctl(%i, FS_IOC_SETFLAGS, %i)", fd, attr);
+ 
+-- 
+2.34.1
 
-Regards,
-LTP AI Reviewer
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
