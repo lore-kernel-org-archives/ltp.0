@@ -2,58 +2,111 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A82606A33A
-	for <ltp@archiver.kernel.org>; Fri,  4 Dec 2026 11:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD4F606A33F
+	for <ltp@archiver.kernel.org>; Fri,  4 Dec 2026 15:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e02+OIVV
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=IeQHgcdJ;
+	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XKc+W/ey;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=IeQHgcdJ;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XKc+W/ey
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id DEA433EA755
-	for <ltp@archiver.kernel.org>; Fri,  4 Dec 2026 12:08:01 +0100 (CET)
+	by picard.linux.it (Postfix) with ESMTP id A91773E8CA8
+	for <ltp@archiver.kernel.org>; Fri,  4 Dec 2026 16:00:13 +0100 (CET)
 Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it [217.194.8.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 0BD1B3E7006
- for <ltp@lists.linux.it>; Fri,  4 Dec 2026 12:07:47 +0100 (CET)
-Received: from mta1.migadu.com (out-198.mta1.migadu.com
- [IPv6:2001:41d0:203:375::c6])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ by picard.linux.it (Postfix) with ESMTPS id 8186B3E1F2A
+ for <ltp@lists.linux.it>; Fri,  4 Dec 2026 15:59:57 +0100 (CET)
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-4.smtp.seeweb.it (Postfix) with ESMTPS id 2DF7C1000A22
- for <ltp@lists.linux.it>; Fri,  4 Dec 2026 12:07:46 +0100 (CET)
-X-Envelope-To: ltp@lists.linux.it
-DKIM-Signature: a=rsa-sha256; bh=0dB92oajtznXL77/LGDehAaJ+agt2BJt1wWKVuxYx1U=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796382466; v=1; x=1796987266;
- b=e02+OIVVAZbCRs1Xf6qMJaFmSuyvwyxZ1DNN4yhjx0WG8ScyaL6mJsLBStigcDBdALiflxy6
- xRN9YyOHskrTijZ6IPyCkH2E+n6W3wISldSroAJCXy4izX/uMxsPnnEguZnzLRHP0iQpiF6rdmx
- lU70Xbl43j/jHoXN/8kXjOlM=
-X-Envelope-To: ltp@lists.linux.it
-Received: by smtp.migadu.com with ESMTPS id 74c9be7a6cd71d01;
- Fri, 04 Dec 2026 11:07:45 +0000
-X-Mizu-Trace-ID: 74c9be7a6cd71d01
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 4 Dec 2026 19:07:34 +0800
-From: Li Wang <li.wang@linux.dev>
-To: andrea.cervesato@linux.dev
-Message-ID: <axKe9hCwoC25Jksp@linux.dev>
-Mail-Followup-To: andrea.cervesato@linux.dev, ltp@lists.linux.it
-References: <b564f786dcdbe8277e74703f61c523075710b2a1@linux.dev>
+ by in-4.smtp.seeweb.it (Postfix) with ESMTPS id 0E09F1000DA1
+ for <ltp@lists.linux.it>; Fri,  4 Dec 2026 15:59:56 +0100 (CET)
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 1F03E60034;
+ Fri,  4 Dec 2026 14:59:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1796396396;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=78DTRyApKSYs5kz1rXaM4TrFcw3XwNoNfaW/YhE+d4Y=;
+ b=IeQHgcdJ+eHco4sqQs9xaHHH0OvP1o3olWyi2xjTdv9dSUAVZu5XJF7UFgibZKmikQ8yh/
+ m6Wh3PRFMFRWIRaR4pBPHGdB0n5cWkF0QGeky4+5hBbC+dXwW5AmluPzGXfmYJuTIgfapL
+ YY90ArAqtwMgCxOhPfK5maRkz2uyTwY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1796396396;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=78DTRyApKSYs5kz1rXaM4TrFcw3XwNoNfaW/YhE+d4Y=;
+ b=XKc+W/ey8Is6K9sPOMlxZnTztHJxdLBOow1A7Uufi8IHn2rAQOpfBB6kAhD8ddNfVkWpRv
+ OaN99uYAPg0baLAA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1796396396;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=78DTRyApKSYs5kz1rXaM4TrFcw3XwNoNfaW/YhE+d4Y=;
+ b=IeQHgcdJ+eHco4sqQs9xaHHH0OvP1o3olWyi2xjTdv9dSUAVZu5XJF7UFgibZKmikQ8yh/
+ m6Wh3PRFMFRWIRaR4pBPHGdB0n5cWkF0QGeky4+5hBbC+dXwW5AmluPzGXfmYJuTIgfapL
+ YY90ArAqtwMgCxOhPfK5maRkz2uyTwY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1796396396;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=78DTRyApKSYs5kz1rXaM4TrFcw3XwNoNfaW/YhE+d4Y=;
+ b=XKc+W/ey8Is6K9sPOMlxZnTztHJxdLBOow1A7Uufi8IHn2rAQOpfBB6kAhD8ddNfVkWpRv
+ OaN99uYAPg0baLAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 054E61342D;
+ Fri,  4 Dec 2026 14:59:54 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id df3/JGrVEmtSZQAAD6G6ig
+ (envelope-from <pvorel@suse.cz>); Fri, 04 Dec 2026 14:59:54 +0000
+Date: Fri, 4 Dec 2026 15:59:44 +0100
+From: Petr Vorel <pvorel@suse.cz>
+To: Hongli Li <hongli.li@intel.com>
+Message-ID: <20261204145944.GA313272@pevik>
+References: <20261204093927.673808-1-hongli.li@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <b564f786dcdbe8277e74703f61c523075710b2a1@linux.dev>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
+In-Reply-To: <20261204093927.673808-1-hongli.li@intel.com>
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.50 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
+ MID_RHS_NOT_FQDN(0.50)[]; HAS_REPLYTO(0.30)[pvorel@suse.cz];
+ NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
+ MIME_TRACE(0.00)[0:+]; ARC_NA(0.00)[]; TO_DN_SOME(0.00)[];
+ RCVD_VIA_SMTP_AUTH(0.00)[]; MISSING_XM_UA(0.00)[];
+ RCVD_TLS_ALL(0.00)[]; RCPT_COUNT_FIVE(0.00)[5];
+ FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
+ DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+ RCVD_COUNT_TWO(0.00)[2]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:replyto,imap1.dmz-prg2.suse.org:helo]; 
+ REPLYTO_EQ_FROM(0.00)[]
+X-Spam-Score: -12.50
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] Call for support: keeping LTP maintained in 2027
+Subject: Re: [LTP] [PATCH] statx08: Skip FS_COMPR_FL if it can't be set
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -63,82 +116,65 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Cc: ltp@lists.linux.it
+Reply-To: Petr Vorel <pvorel@suse.cz>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+ ltp@lists.linux.it, Zhenghao Niu <zhenghaox.niu@intel.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Andrea,
+Hi all,
 
-First of all, thank you for being so open and honest about this.
-It takes a lot to say something like this publicly, and I think
-it says a lot about how much you care about the project.
+> stx_attributes_mask only tells that an attribute can be reported, not
+> that it can be set with FS_IOC_SETFLAGS.
 
-As one of the LTP maintainers, working with you has genuinely been
-a pleasure. The quality and volume of your contributions, the care
-you put into reviews, and your work creating and maintaining kirk
-have made a real difference, LTP is in the shape it's in today in
-no small part thanks to you.
+> Since commit 33f29fc7c67e ("fs/ntfs3: add fileattr support") in v7.2,
+> ntfs3 reports STATX_ATTR_COMPRESSED in stx_attributes_mask, but its
+> fileattr_set() rejects FS_COMPR_FL with EOPNOTSUPP:
 
-I'm not in a position to offer you a role myself, but I won't leave
-it at that. I'll talk to some senior kernel colleagues directly and
-do my best to bring more of them into the LTP review process, and
-I'll follow up here with what I hear back.
+>   statx08.c:115: TBROK: ioctl(3, FS_IOC_SETFLAGS, 52): EOPNOTSUPP (95)
 
-Whatever you decide, and wherever you land next, I'm grateful for
-everything you've done for LTP and for the standard you've set for
-the rest of us. The more of us who treat the review bottleneck as
-"our" problem rather than "yours," the better the odds of finding
-something that works, for you and for the project.
+> This also stops the .all_filesystems loop before tmpfs is tested.
 
-Thanks again, and looking forward to keeping at this together.
+> On EOPNOTSUPP, drop FS_COMPR_FL and retry.
 
--- 
-Regards,
-Li Wang
+First, thanks for catching this!
 
-On Fri, Dec 04, 2026 at 09:38:04AM +0000, andrea.cervesato@linux.dev wrote:
-> Hi all,
-> 
-> I am leaving SUSE at the end of 2026, and over the last months I have
-> had less time for LTP than I used to. LTP is co-maintained and the other
-> maintainers are doing great work, but review capacity has dropped and
-> patches now wait longer on the list. At the same time, the number of
-> AI-generated submissions keeps growing, and each of them needs careful
-> human review before it can be merged.
-> 
-> This is not something that will fix itself. If review capacity stays
-> where it is, the backlog will keep growing, contributors will wait
-> longer, and the quality of what gets merged will suffer. LTP is used by
-> many distributions, vendors and CI systems to catch kernel regressions,
-> so this affects everyone who depends on it.
-> 
-> I would like to keep working on LTP. In 2026 alone I authored almost a
-> quarter of all LTP commits and reviewed or acked over 250 patches, and I
-> created kirk, the current LTP test runner. To continue, I need a company
-> willing to hire me to do it. I am looking for a permanent position,
-> starting in 2027, where a part of my time goes to LTP, mainly:
-> 
-> - timely review of patches on the list
-> - triage of AI-generated contributions and guidelines for submitters
-> - keeping the test suite and the runners (including kirk) healthy
-> - new tests for recent kernel features
-> 
-> If your company relies on LTP, please consider this now rather than
-> later, and talk to your managers about it. Replies here or off-list are
-> both welcome, and so are other ideas on how to keep LTP well maintained.
-> 
-> Here you can find more information about me:
-> 
-> https://www.linkedin.com/in/andrea-cervesato-62baba92/
-> https://github.com/acerv/
-> 
-> Thanks,
-> Andrea Cervesato
-> 
-> -- 
-> Mailing list info: https://lists.linux.it/listinfo/ltp
+> Tested-by: Zhenghao Niu <zhenghaox.niu@intel.com>
+> Signed-off-by: Hongli Li <hongli.li@intel.com>
+> ---
+>  testcases/kernel/syscalls/statx/statx08.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
 
+> diff --git a/testcases/kernel/syscalls/statx/statx08.c b/testcases/kernel/syscalls/statx/statx08.c
+> index caced5d3d7..28fc2be148 100644
+> --- a/testcases/kernel/syscalls/statx/statx08.c
+> +++ b/testcases/kernel/syscalls/statx/statx08.c
+> @@ -111,6 +111,19 @@ static void caid_flags_setup(void)
+>  		attr |= FS_NODUMP_FL;
+
+>  	ret = ioctl(fd, FS_IOC_SETFLAGS, &attr);
+> +
+> +	/* e.g. ntfs3 reports FS_COMPR_FL but can't set it */
+> +	if (ret < 0 && errno == EOPNOTSUPP && supp_compr) {
+> +		tst_res(TCONF, "filesystem can't set FS_COMPR_FL");
+> +		supp_compr = 0;
+> +		attr &= ~FS_COMPR_FL;
+> +
+> +		if (!(supp_append || supp_immutable || supp_nodump))
+> +			tst_brk(TCONF, "no other attr to test, skip it");
+Wouldn't be better if the function return int and tst_brk was handled in
+setup()? I'd prefer to have tst_brk(TCONF) on single place.
+
+Kind regards,
+Petr
+
+> +
+> +		ret = ioctl(fd, FS_IOC_SETFLAGS, &attr);
+> +	}
+> +
+>  	if (ret < 0)
+>  		tst_brk(TBROK | TERRNO, "ioctl(%i, FS_IOC_SETFLAGS, %i)", fd, attr);
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
