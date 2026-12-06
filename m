@@ -1,106 +1,93 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85AA606A321
-	for <ltp@archiver.kernel.org>; Sun,  6 Dec 2026 09:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8F1606A31F
+	for <ltp@archiver.kernel.org>; Sun,  6 Dec 2026 18:19:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtDs91bq
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJ5cyXSf
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 4933C3EA669
-	for <ltp@archiver.kernel.org>; Sun,  6 Dec 2026 10:59:31 +0100 (CET)
-Received: from in-3.smtp.seeweb.it (in-3.smtp.seeweb.it [217.194.8.3])
+	by picard.linux.it (Postfix) with ESMTP id 75E363EB3AE
+	for <ltp@archiver.kernel.org>; Sun,  6 Dec 2026 19:19:48 +0100 (CET)
+Received: from in-5.smtp.seeweb.it (in-5.smtp.seeweb.it [217.194.8.5])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 2564B3E6EA4
- for <ltp@lists.linux.it>; Sat,  5 Dec 2026 13:41:09 +0100 (CET)
-Received: from mail-oi1-x235.google.com (mail-oi1-x235.google.com
- [IPv6:2607:f8b0:4864:20::235])
+ by picard.linux.it (Postfix) with ESMTPS id 2F4553E560A
+ for <ltp@lists.linux.it>; Sun,  6 Dec 2026 19:19:33 +0100 (CET)
+Received: from mail-dl2-x01.google.com (mail-dl2-x01.google.com
+ [IPv6:2607:f8b0:4864:38::1])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-3.smtp.seeweb.it (Postfix) with ESMTPS id 5D69A1A000BE
- for <ltp@lists.linux.it>; Sat,  5 Dec 2026 13:41:09 +0100 (CET)
-Received: by mail-oi1-x235.google.com with SMTP id
- 5614622812f47-57309bd40b1so801999b6e.3
- for <ltp@lists.linux.it>; Sat, 05 Dec 2026 04:41:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796474468; cv=none;
- d=google.com; s=arc-20260327;
- b=hJDxglNBMHLcjW6DtkAE9pviLu57g2LEojnxso8kKrppVXPqCZhdpXycD07I9h+r4m
- dH/61hX6lffaOA4pHZjyiVqVR2aPymy+4zWW9NlfeNQf+POkzmulHKmt1G/z2cuso1aa
- q/mxNWgiCXbGXimoNSRK2J/jU+Fw3serU4215NzNfi1tFxyR4XX18Yu3wB7ME8r95nBu
- WzXPq9FEY4ibN0ijtnBWk92RtB52/zpewO+B3xZXHFZ1Wli4//z+9Tp5NZLEb2qcmb+S
- GFLIHO4stnx6H5fhqgC4VSDWpsMKhHm+EG5rPv9TeOJBNemnA9ddtiQObQokjWU+CeKh
- T02w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=to:subject:message-id:date:from:mime-version:dkim-signature;
- bh=e8PdjfODR/y5YaY2umZjOgx3nFsMqcvzZVot8b9ccMo=;
- fh=jIKo1hFdWeW/af9jjkck5IdFVfFTrJOsbDYcSlwHmzw=;
- b=jqfJr6e3uKwpDL3r7QSYrol2njfQVOtwoHEN9W31A8mFDzrMXoWzt4GvEsu8wAHPg3
- xsUgBptAQj9sTVkIja8YqedxuE/Ixs9M+LkxqGKfaIa3eMmZUEWRzC4p8/gNS1scLDUC
- hvJYbSfT1bKkd4127Q/v2f6bmZlf0c507D5j59bfGVZdo/4MWaQHbNXpFi6KJaDtcMU+
- UqiqRyNMoFKZdaFg46sG+8iZetlsbmbiIvDj/bcPWosmfsGrszaSVF5yaHjicGbysDih
- EnV07a6IVTJ2Zt2twsRSuwHCKtgIUF64r8a+x56HWUlnsra9Nld2blxK5PGzrS21pQXw
- 9P5w==; darn=lists.linux.it
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ by in-5.smtp.seeweb.it (Postfix) with ESMTPS id 972C5600709
+ for <ltp@lists.linux.it>; Sun,  6 Dec 2026 19:19:33 +0100 (CET)
+Received: by mail-dl2-x01.google.com with SMTP id
+ a92af1059eb24-1b56273f6d0so334766c88.1
+ for <ltp@lists.linux.it>; Sun, 06 Dec 2026 10:19:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796474468; x=1797079268; darn=lists.linux.it;
- h=content-type:to:subject:message-id:date:from:mime-version:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=e8PdjfODR/y5YaY2umZjOgx3nFsMqcvzZVot8b9ccMo=;
- b=xtDs91bqndbGDHV4Y59pRp0HdPd/4HK9SXqklPuhD0UXnKhXZSrcVeMq57eG/qNvBu
- e4EyliTfWDNcT296JXciwq5n9cDCfZ92A9g5/Xx+FmAsZj1BsQUWoh0twwAQGuEDYQD9
- ufG9KYDzyC/dJ/F2wxK2QmTKmyCMmCdqGhvKNRJLh8fISOClk95cYR4MXWRv7Y3xIv/i
- upDl4OjDvPqSTUc+QSly7lRT1jZwO9TU68sl33o5ETrvmP1hKl1NsCcQxFeoUhpiAkLB
- SpMCHrznndyro6VON6dPc49H63tIRw8bcIDVA6XS0j/+MCokBq6lyZkMT1ykqiCA3CUT
- DiYQ==
+ d=gmail.com; s=20260707; t=1796581172; x=1797185972; darn=lists.linux.it;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=6gox8QHJXp+gZc+QRNe/iZgCXt/CyN5n/0HxtgEutaI=;
+ b=tJ5cyXSf9GmW1NXy70vPQNrl5dFaVw0NFuhOtj/SQn9tN+k3x8Ryaut6SN8V6tO916
+ oXeo/5MziF9HuWk6QXRHQJE5pY79ZMsgfK5i7fsX3g2wTjXfxAyHVLV4ZSh//PZTz3Vt
+ 88FldKKpFNq6vYeGRw1L4gdHrXCO/YaaBsc8LJP80emuwrRqsTnPSm3xJY5fVasqVwJQ
+ NVh6rBWs7zmZcd+ahUdC3pQUZ4qCT12DtfgvIjtb8JJ2y7J/twyx3J7UorDozwc7UtNX
+ 56GS6Sy2KN+PcmT2vxd8/CmO4l2Fp5uyrFSOsBIgvj0ExW9i6tsb/GWeYZxIHPUuYRo4
+ Z7OA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796474468; x=1797079268;
- h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=e8PdjfODR/y5YaY2umZjOgx3nFsMqcvzZVot8b9ccMo=;
- b=LpdneFGrkdnNNhw613pN9AYmuoUFUbN0mV1c4SwHrn4Jp7E5/naTb2+J8tc0ICFtFs
- KZm2Jupld3x06c++3FUoNrPeZAJZmQtLOvEF2ug3qZgqWJfFbEsmTkGRNZ6PGDPyUtT7
- y59WAF+ieGMhpoI7PNg6W8u3ikwpCGG96MPm/Aqt6vyhukvjyzDVipter4RKcPEGp7rP
- r1QuekhUglTgBNugIsvClDq7xplCdjBdaLg2F289xFofUcv2FWD6W/55w8C7IlfPVzFE
- oMsOPyRnkH2BIfGw1CH/F3aIn6v2ug+uNPqM5YkAVYj7naKahjfp8AimBEfbtJYvMCNX
- 4EVg==
-X-Gm-Message-State: APuU4Z/y7jK27FR5BnGiZDvxWd9H8pw0VbQQ6HBOqIXRxCH/bqqmHZ/G
- S8eEYiAWIYRO3jrldIjjTNQKMbU4nnWzL03CLHn4BDZeaily5GbMg7lS0ZKZZlsHBvh8KetZoa1
- OQ//jKyryr5G7cMDXbpDSc+YB/fY/oeARE8VR
-X-Gm-Gg: AZFdTZeThtFOQ/PFwsgTPn5GqYUtJObMr83Ptg/81375Rwy6w9MPLMNYK31xdjc7Q71
- oFNJzCGGdo6xZBPJ9vYMR0Prh7BbC9atBr+QpvOUIBtNH9aRsEakmL3axjEvTgfLqxE4e4KuJ92
- Sy4EoabC+EB9h0OVJFG6+kxwhtdq7205PQCwgD096lzLwqohz5kwdh3neELKG0MuXDBgArNgHF8
- l+Mnadxp3WfGRkCKt2vSBfUXBNAU3Izc60AvylG7uhNld3IXws4Xqh0jBZb1InSWCQ+xv0kLkpJ
- M++zNM5tCoDWlKkr+XczRgB5K5jpGI0Q66EhsOaswY6jnb4aGY+o86AcVZzNTPa7MAeuiAnj05M
- HkvX22/YQwNXDqfm6HK8yP6xRH9qYjCIf3L+YjvKvJHMS2ZHGWNb3rbk5IrSjOzYIindo
-X-Received: by 2002:a05:6808:67c6:b0:571:dd6a:378f with SMTP id
- 5614622812f47-57f208644d2mr4632402b6e.62.1796474467982; Sat, 05 Dec 2026
- 04:41:07 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST; 
- Sat, 5 Dec 2026 04:41:07 -0800
+ d=1e100.net; s=20260707; t=1796581172; x=1797185972;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=6gox8QHJXp+gZc+QRNe/iZgCXt/CyN5n/0HxtgEutaI=;
+ b=mDpXwhXwzE0IJuv7BNP/ohzEo6J4As00SyIkxbsJ1x4bJnx03cAQ8fv+sDVW5Pv2uB
+ Ej15O7BPWcVj7tSGdyhVWuFKdtC8l2Hd1fe5VyvX8vbFJwnd9thlBZPN+ItVY0s56HlQ
+ YuFzX9wdoTHHTqExeIu8sbIBBkBS/f9Bzl8zLFeNmaH4cqKhjm2OaMciqeLOtZ5LgcdQ
+ Bx9s2Nx6+ETzSjCAm6EGIxcI3VtUsmjuoPKWwY3dlc85VU7YgJiOghXvgzlzLfOb+s8o
+ 63q3OwbQfqvVYbYqGZrTHDKj4iCMaxLgJTn8kCsvw/XWkKhXUkQBWcoQTuhyrmRGHr3t
+ KAkg==
+X-Gm-Message-State: APuU4Z96jiXyZyjpEWwzVS3fhjEVdgujgoT2NSjQzVbA+UBmwVBsXEip
+ wbBv9BPXUoqJP6LjuIM/Qrat5rFCDPRCBR6qJp6lyV2C+WDM93FdX2tG
+X-Gm-Gg: AZFdTZfAuaSlzrnfITliPwUSatVmsst7mj41KItvoQokQrBfSOCrixuvxvbMr7T4h3U
+ pwuboot9Rhm1JFI9Z1yoFrlyZzh0riJ1HyEPe/K3YybqpjkIgRZFF0cx477iucupoJBu3sgOuKt
+ FV6kog6VHxgj91IfKOC+8+/yVrh9nc7qjNDG8Qrh0HQFI6Ks6boFjqbngGNd6+s/C7jO1Kisyd/
+ kq9eorm7Whp//mlZ9HkPov4AvV2mnLAYwh/pt5ycw+m8JVGY3sLYphZ2svhCjdgoEpRovQ6sgZF
+ Jf0PpD4mK5p1TLtdo7QrjpkdQv0ElLjmpUS46aoQjB4uV/HM0dxOFiDygblpkAG4ihYSNKEYpO9
+ EInB23XrIaQDKDTlM80GK2XRrZeTU2nHKqQNARNmdf4QF1h5hb5VauppjfImJBKCz4Yaq5CnIZK
+ A5TefQfLbKb64nIpVhUJirLLCcsWj9lpzFg1/ZeyLfjnOgk4tWhBQLSPsilgSVFw3S8rHkYzbjX
+ hMwgCk+sjm/QY2EBaORO5WuUDOOWhn5HCdpToP6Hkb9YSpGw94GMMcojQITI4cK66KLEwVpT/tQ
+ aklNxPSzmTl6njk5ANuHdlv37Y1nxvEvnwUtVqci+WI98HYz3CWRqBoj60tBldQ8mvarujVefHq
+ G06KkAPcc4gtTjp/JbdXQN6bcp+qmQ6pnWJJMjQA=
+X-Received: by 2002:a05:7022:f50c:b0:1b2:42db:8a1d with SMTP id
+ a92af1059eb24-1b5e09740d4mr4556160c88.29.1796581171678; 
+ Sun, 06 Dec 2026 10:19:31 -0800 (PST)
+Received: from
+ runnervm5g69j.ccoohvw3l0aeljd43f5ntog2kd.phxx.internal.cloudapp.net
+ ([57.154.6.3]) by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b5d646ce0fsm25637927c88.12.2026.12.06.10.19.31
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sun, 06 Dec 2026 10:19:31 -0800 (PST)
+From: linuxtestproject.agent@gmail.com
+To: Hongli Li <hongli.li@intel.com>
+Date: Sun,  6 Dec 2026 18:19:30 +0000
+Message-ID: <20261206181930.3895-1-linuxtestproject.agent@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261204093927.673808-1-hongli.li@intel.com>
+References: <20261204093927.673808-1-hongli.li@intel.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-Date: Sat, 5 Dec 2026 04:41:07 -0800
-X-Gm-Features: Aa3M54raF4yBW5Dpt1ABr8k64y2q_aXqnbisGre0ZJro4CXBNjMhMhTk3YY91hw
-Message-ID: <CAFsHQ-YnmhSOfUwoQxydsWcMnP8NmdSFEXXWc_g9VxdS3K48Vw@mail.gmail.com>
-To: Linux Test Project <ltp@lists.linux.it>
-X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_INVALID,DKIM_SIGNED,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-3.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-5.smtp.seeweb.it
 X-Virus-Status: Clean
-X-Mailman-Approved-At: Sun, 06 Dec 2026 10:59:14 +0100
-Subject: [LTP] [PATCH] mmap04: Account for implied read permission on RISC-V
+Subject: Re: [LTP] statx08: Skip FS_COMPR_FL if it can't be set
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -110,60 +97,27 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
+Cc: ltp@lists.linux.it
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Since Linux 7.0, ordinary writable mappings on RISC-V include VM_READ.
-This changes the read bit in /proc/self/maps for PROT_WRITE and
-PROT_WRITE | PROT_EXEC, for both private and shared mappings.
+Hi Hongli,
 
-Set the expected read bit for writable mappings on RISC-V kernels from
-7.0 onward. Keep the requested mmap protections and compare all four
-permission characters, including on kernels with the older behavior.
+On Fri Dec 4 17:39:27 2026 +0800, Hongli Li <hongli.li@intel.com> wrote:
+> statx08: Skip FS_COMPR_FL if it can't be set
 
-On riscv64 under QEMU, all 14 cases pass on Linux 6.12.117 and
-7.0.13. Before this change, four failed on 7.0.13. All 14 also pass
-on x86_64 Linux 7.0.0.
+Verdict - Reviewed
 
-Codex assisted with the change and its verification.
-
-Fixes: #1320
-Link: https://git.kernel.org/linus/6c7559f22b6f
-Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
 ---
- testcases/kernel/syscalls/mmap/mmap04.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Note:
 
-diff --git a/testcases/kernel/syscalls/mmap/mmap04.c
-b/testcases/kernel/syscalls/mmap/mmap04.c
-index 5b28180..c883b15 100644
---- a/testcases/kernel/syscalls/mmap/mmap04.c
-+++ b/testcases/kernel/syscalls/mmap/mmap04.c
-@@ -21,7 +21,7 @@ static char *addr2;
- static struct tcase {
- 	int prot;
- 	int flags;
--	char *exp_perms;
-+	char exp_perms[5];
- } tcases[] = {
- 	{PROT_NONE, MAP_ANONYMOUS | MAP_PRIVATE, "---p"},
- 	{PROT_NONE, MAP_ANONYMOUS | MAP_SHARED, "---s"},
-@@ -47,6 +47,12 @@ static void run(unsigned int i)
- 	unsigned int pagesize;
- 	int flag;
+The agent can sometimes produce false positives although often its
+findings are genuine. If you find issues with the review, please
+comment this email or ignore the suggestions.
 
-+#ifdef __riscv
-+	/* Since Linux 7.0, RISC-V sets VM_READ for writable mappings. */
-+	if ((tc->prot & PROT_WRITE) && tst_kvercmp(7, 0, 0) >= 0)
-+		tc->exp_perms[0] = 'r';
-+#endif
-+
- 	pagesize = SAFE_SYSCONF(_SC_PAGESIZE);
-
- 	/* To avoid new mapping getting merged with existing mappings, we first
--- 
-2.53.0
+Regards,
+LTP AI Reviewer
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
