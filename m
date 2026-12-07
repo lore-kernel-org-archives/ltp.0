@@ -1,93 +1,127 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BC0606A31D
-	for <ltp@archiver.kernel.org>; Mon,  7 Dec 2026 09:04:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234B5606A31F
+	for <ltp@archiver.kernel.org>; Mon,  7 Dec 2026 09:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQz7o/85
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=V9HKVMo+;
+	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fsnQ4YG5;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ztGGgePD;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=dSK75MT3
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 210763EA5C4
-	for <ltp@archiver.kernel.org>; Mon,  7 Dec 2026 10:04:26 +0100 (CET)
-Received: from in-5.smtp.seeweb.it (in-5.smtp.seeweb.it [217.194.8.5])
+	by picard.linux.it (Postfix) with ESMTP id 367EA3EA5BE
+	for <ltp@archiver.kernel.org>; Mon,  7 Dec 2026 10:36:24 +0100 (CET)
+Received: from in-3.smtp.seeweb.it (in-3.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::3])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id B99863C270D
- for <ltp@lists.linux.it>; Mon,  7 Dec 2026 10:04:11 +0100 (CET)
-Received: from mail-dl2-x08.google.com (mail-dl2-x08.google.com
- [IPv6:2607:f8b0:4864:38::8])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ by picard.linux.it (Postfix) with ESMTPS id 154B03E5255
+ for <ltp@lists.linux.it>; Mon,  7 Dec 2026 10:36:07 +0100 (CET)
+Received: from smtp-out2.suse.de (smtp-out2.suse.de
+ [IPv6:2a07:de40:b251:101:10:150:64:2])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-5.smtp.seeweb.it (Postfix) with ESMTPS id 45EC06005FF
- for <ltp@lists.linux.it>; Mon,  7 Dec 2026 10:04:11 +0100 (CET)
-Received: by mail-dl2-x08.google.com with SMTP id
- a92af1059eb24-1379d236149so669167c88.1
- for <ltp@lists.linux.it>; Mon, 07 Dec 2026 01:04:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796634249; x=1797239049; darn=lists.linux.it;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=8K5/loEWlC2J2cHwuSTFlGNLM4mIp97ljlTBQVaR7m0=;
- b=FQz7o/858zpUaRd0Ywl2PkoG3EYPEU6bphxuQ9vSbG7B0YW5CdmnyDeZjYCRM6wZZu
- 2zDr1BGZLDYJdlx5/UoHSWKkm4pL9HPbAoHiPts0+i6NT7aRjJ7Q/xiF/K+LwXVqNVcD
- 42fzCiATXY8Vx1V05P5H08PJpMxgbm9TcOuTP72wa4akKWAiKkHcDHkmtj+eRmwO9xsi
- EFgvusZNXBIXoKXqrFxay4GFGRhF6KNYgqMAuEewvwumymLn1sXrR82/420BQkKTp60a
- jAXVVwF7oc8OzPh6ZMl6LzSLRqGAJn5sHP4kDNt5E6nGuzfImaQoQ8wszig4dRIETzQH
- VrYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796634249; x=1797239049;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=8K5/loEWlC2J2cHwuSTFlGNLM4mIp97ljlTBQVaR7m0=;
- b=PrL6ZBzS2uC2BT2yJ1+E6kvSZAPXjWKQ9yV2APqQ0CZXpQofzZNtJ8IF3pxYdeNrzL
- yHH2hcfTDMKcS9KvJ5D97ZWCarpNvjSknUosKFllGxMnujJvQXMuB2vK5dOly0PpEcNs
- 0ylQtcWUVHpjfa8ZtrFGqNAep5rebGbFJEVuMbt3DZ2gsVGo8A8HA0by0y6+Cr4OMXo8
- TLZkABgyhs4lGjotXPC0KWBospim2JCH/4o89HO+PKBVaF7B5/K/kZawdF+tTlhz2t84
- 5ZbIJ/IQWdXWgE94folk4mXVjIsOHxiEmXnl9rgVhKdWc2QHxUJ9pGP75nOl4US6Q7p5
- xm/Q==
-X-Gm-Message-State: AB4q+uHxKbvgbOKxgTqvLHEy5+Po6Tdq1CvRhyjgYUv5dzqrYPcXI06V
- 7Kqd3mkUjBCCUWHurVeZrfhOBInyrKYRWew0azAHGZc9+fJ7aJcazoj3
-X-Gm-Gg: AZFdTZf8Lzt4HfY7U4OGPLoi8MbCsR3Oi8hVjoxpc6FOqFsRdzibuOWSPkCGv/jaMwy
- xoO1WGfLeRuGYdnivPf+DzK+3CdqM8Daa10ID4N6X/Mbp221swSCfhLRzm4IIMctUq8JgKHUXwF
- 37D6ATLs8YcVCSskLAQKLAKq8IwkynksEkQMfXm99lp9S1UTlYVhB/E26BPSJEkLkPipjrcTDta
- +wfsrivfjP7dg/1EKsRUSoVnquNa6S8O2LS8vGjwqOcRpS8ztsEzVlHQYyeZQdsopDhvCS/ICg8
- va7iW4ACdqJjmOhz8tOWthVeahwc8ecyRrwmQ85WPcvegxHPVXWsYRNAlgc71H5OIH1r5h+E7OL
- bP0mz9RzoHqJkmbG8CzaW/vOUdLc+ckqClxI8HXCRckFIhE/yagjw9NfKTmsHxNXG5zIMb4v0SU
- DoWGkSphCESAfQ6IC5I1LhjIvB4cccQNvmt88orZlCZI0GeX3xaUt58zUvrzClQoOI4Ejz9qNlE
- 0V2MdNv/i84WMVRZk8s4UCalH4Evmn6KNczMHzr8bFW2EWWSm2CnvZJINLbcOcHJOHzPwEzYdYe
- p1/rd9sSpxzbdE5h/VOF0ACBdroJCmaDvgdoZN5M6E8eJxCJY5NkvDxQ2sBqqq17JLnDDPvIkcS
- DjmdtDlmVMPOIswoEK6SA3CsCivtkeEvzIxuRvt8c/sMkb89ZEJ60J4NynXr6TAFf
-X-Received: by 2002:a05:7300:3119:b0:386:ad86:21a9 with SMTP id
- 5a478bee46e88-3875213a1f7mr11095438eec.13.1796634249263; 
- Mon, 07 Dec 2026 01:04:09 -0800 (PST)
-Received: from
- runnervm5g69j.i3usmqhibm1eljp2oaytz3rkbh.dx.internal.cloudapp.net
- ([172.184.211.35]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-387521c17a3sm43924654eec.11.2026.12.07.01.04.08
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 01:04:08 -0800 (PST)
-From: linuxtestproject.agent@gmail.com
-To: Hongli Li <hongli.li@intel.com>
-Date: Mon,  7 Dec 2026 09:04:07 +0000
-Message-ID: <20261207090407.3991-1-linuxtestproject.agent@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207054618.1311803-1-hongli.li@intel.com>
-References: <20261207054618.1311803-1-hongli.li@intel.com>
+ by in-3.smtp.seeweb.it (Postfix) with ESMTPS id A4F2A1A006B2
+ for <ltp@lists.linux.it>; Mon,  7 Dec 2026 10:36:06 +0100 (CET)
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
+ [IPv6:2a07:de40:b281:104:10:150:64:97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id 0B5AE76A0F;
+ Mon,  7 Dec 2026 09:20:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1796635215;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=LL4Md/HVr8yZyBcVVZrGxn2AXmo+bUPL6dXNbblvUwU=;
+ b=V9HKVMo+wcA1Ku16+u3Tl8C85oBHOwZT8EQ0QoPckNbu6ibYmFJosqDeDMLFYYpvvXfjZB
+ GSig3+vm/QcRisz/iPSKWn2tQZcwRE/Y08+EoYcI56dAkhnJm4qpVgOpH+BUFEn1WfkxjI
+ 42K6rXYdI+dES0ujsBbkoLGoFL3iV64=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1796635215;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=LL4Md/HVr8yZyBcVVZrGxn2AXmo+bUPL6dXNbblvUwU=;
+ b=fsnQ4YG5noHMrx9WfXFyk/KhHLTY8GkmtKlG5iiXkpKFsIDpHqEEKEEl9jf2vhiDH8OjrW
+ 4N/mwOg/UFF8znDw==
+Authentication-Results: smtp-out2.suse.de;
+ dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=ztGGgePD;
+ dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=dSK75MT3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1796635214;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=LL4Md/HVr8yZyBcVVZrGxn2AXmo+bUPL6dXNbblvUwU=;
+ b=ztGGgePDxVGeyE120XmmCx8XzQmiTCjsF25axSucZ3SRpYri5SPMiZ0aZ6pQdNgkm3+F0W
+ VcVYNNTbNjGZtM1p48tB62l5EH20G+jRDV+owalniKmitIjEPhO+fMrHN+H0vRnXj3MIE6
+ 8fq3SDTctl68N7Ela6UI03jyEaNUeXQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1796635214;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=LL4Md/HVr8yZyBcVVZrGxn2AXmo+bUPL6dXNbblvUwU=;
+ b=dSK75MT3+GYNxhEQn9HEXMGTt5hKnJqN1jk3mtQrH1pvn0iLsTpwdrly7tjU9FDJY45Kla
+ KPeKNZ+sIMuhkIDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id C69A11352B;
+ Mon,  7 Dec 2026 09:20:13 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id WcDTIU16FmtkKAAAD6G6ig
+ (envelope-from <pvorel@suse.cz>); Mon, 07 Dec 2026 09:20:13 +0000
+Date: Mon, 7 Dec 2026 10:20:08 +0100
+From: Petr Vorel <pvorel@suse.cz>
+To: Ramesh Chhetri <rameshch@linux.ibm.com>
+Message-ID: <20261207092008.GA338274@pevik>
+References: <20261027163542.13514-1-rameshch@linux.ibm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+Content-Disposition: inline
+In-Reply-To: <20261027163542.13514-1-rameshch@linux.ibm.com>
+X-Rspamd-Queue-Id: 0B5AE76A0F
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spamd-Result: default: False [-12.71 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
+ MID_RHS_NOT_FQDN(0.50)[]; HAS_REPLYTO(0.30)[pvorel@suse.cz];
+ R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+ NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
+ MX_GOOD(-0.01)[];
+ DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+ TO_DN_SOME(0.00)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ MIME_TRACE(0.00)[0:+];
+ RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from]; 
+ ARC_NA(0.00)[];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:dkim,suse.cz:replyto];
+ DKIM_TRACE(0.00)[suse.cz:+]; RCPT_COUNT_THREE(0.00)[3];
+ RCVD_COUNT_TWO(0.00)[2]; FROM_EQ_ENVFROM(0.00)[];
+ FROM_HAS_DN(0.00)[]; RCVD_TLS_ALL(0.00)[];
+ DWL_DNSWL_BLOCKED(0.00)[suse.cz:dkim];
+ RCVD_VIA_SMTP_AUTH(0.00)[];
+ RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+ MISSING_XM_UA(0.00)[]; REPLYTO_EQ_FROM(0.00)[]
+X-Spam-Score: -12.71
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-5.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-3.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] statx08: Skip FS_COMPR_FL if it can't be set
+Subject: Re: [LTP] [PATCH v2] syscalls/connect02: Handle IPV6_ADDRFORM
+ removal and listen() EINVAL
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -97,27 +131,94 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
+Reply-To: Petr Vorel <pvorel@suse.cz>
 Cc: ltp@lists.linux.it
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Hongli,
+Hi Ramesh,
 
-On Mon Dec 7 13:46:18 2026 +0800, Hongli Li <hongli.li@intel.com> wrote:
-> statx08: Skip FS_COMPR_FL if it can't be set
+> Upstream kernel commit 31c5ea8a3296 ("ipv6: Remove IPV6_ADDRFORM.") completely
+> removed IPV6_ADDRFORM socket option support from the Linux kernel, causing
+> setsockopt(SOL_IPV6, IPV6_ADDRFORM, ...) to return -ENOPROTOOPT.
 
-Verdict - Reviewed
+> In addition, commit 8cc3aef0cb19 ("tcp: Do not allow buggy transitions between
+> ehash and lhash2.") intentionally disallows converting an unhashed established
+> socket into a listening socket by returning -EINVAL from listen().
 
----
-Note:
+> Update connect02 to:
+> 1. Probe getsockopt(IPV6_ADDRFORM) on ENOPROTOOPT failure to distinguish true
+>    kernel removal from the known regression fixed by 82c9ae440857, reporting
+>    TCONF only if the option is truly absent.
+> 2. Report TCONF when listen() returns EINVAL due to the unhashed socket
+>    transition restriction.
 
-The agent can sometimes produce false positives although often its
-findings are genuine. If you find issues with the review, please
-comment this email or ignore the suggestions.
+> Signed-off-by: Ramesh Chhetri <rameshch@linux.ibm.com>
+> ---
+> V1 -> V2:
+> - Distinguish IPV6_ADDRFORM removal from CVE-2018-9568 regression (commit
+>   b6f6118901d1) via getsockopt() probe to retain TFAIL on buggy kernels.
+> - Report TCONF instead of TPASS when listen() returns EINVAL.
+> - Initialize 'family' to 0 and ensure sockets are closed on exit paths.
 
-Regards,
-LTP AI Reviewer
+>  testcases/kernel/syscalls/connect/connect02.c | 27 ++++++++++++++++++-
+>  1 file changed, 26 insertions(+), 1 deletion(-)
+
+> diff --git a/testcases/kernel/syscalls/connect/connect02.c b/testcases/kernel/syscalls/connect/connect02.c
+> index 079bc5bca..74e2022bb 100644
+> --- a/testcases/kernel/syscalls/connect/connect02.c
+> +++ b/testcases/kernel/syscalls/connect/connect02.c
+> @@ -91,6 +91,21 @@ static void run(void)
+>  			sizeof(optval)));
+
+>  		if (TST_RET == -1) {
+> +			if (TST_ERR == ENOPROTOOPT || TST_ERR == EOPNOTSUPP) {
+> +				int family = 0;
+> +				socklen_t optlen = sizeof(family);
+> +
+> +				if (getsockopt(fd, SOL_IPV6, IPV6_ADDRFORM,
+> +					&family, &optlen) == -1 && errno == ENOPROTOOPT) {
+> +					SAFE_CLOSE(confd1);
+> +					SAFE_CLOSE(fd);
+> +					tst_brk(TCONF | TTERRNO,
+> +						"IPV6_ADDRFORM is removed/unsupported by this kernel");
+> +				}
+> +			}
+> +
+> +			SAFE_CLOSE(confd1);
+> +			SAFE_CLOSE(fd);
+
+This is the needed fix, caused by 31c5ea8a3296.
+
+>  			tst_res(TFAIL | TTERRNO,
+>  				"setsockopt(IPV6_ADDRFORM) failed");
+>  			return;
+> @@ -104,7 +119,17 @@ static void run(void)
+>  			sizeof(reset_addr));
+>  		SAFE_BIND(fd, (struct sockaddr *)&bind_addr4,
+>  			sizeof(bind_addr4));
+> -		SAFE_LISTEN(fd, 5);
+> +		TEST(listen(fd, 5));
+> +		if (TST_RET == -1) {
+> +			SAFE_CLOSE(confd1);
+> +			SAFE_CLOSE(fd);
+> +
+> +			if (TST_ERR == EINVAL) {
+> +				tst_brk(TCONF,
+> +					"Transition from unhashed established socket to listening is disallowed");
+> +			}
+> +			tst_brk(TBROK | TTERRNO, "listen(fd,5) failed unexpectedly");
+> +		}
+
+IMHO this part, caused by 8cc3aef0cb19, is not needed. It would be needed only
+if one was testing exactly 8cc3aef0cb19 build, because 31c5ea8a3296 is the
+following commit. I vote for v2 without this part.
+
+Or am I missing something?
+
+Kind regards,
+Petr
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
