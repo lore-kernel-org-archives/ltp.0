@@ -1,83 +1,82 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841CD606A31A
-	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 21:46:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2B6606A31A
+	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 21:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TbmGFhLn
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wIaCeo/E
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 87FEE3E52E8
-	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 22:46:52 +0100 (CET)
-Received: from in-7.smtp.seeweb.it (in-7.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::7])
+	by picard.linux.it (Postfix) with ESMTP id A9D7C3E6055
+	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 22:53:11 +0100 (CET)
+Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it [217.194.8.2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 0B0B33CBDC4
- for <ltp@lists.linux.it>; Wed,  9 Dec 2026 22:46:37 +0100 (CET)
-Received: from mail-qk2-x02.google.com (mail-qk2-x02.google.com
- [IPv6:2607:f8b0:4864:34::2])
+ by picard.linux.it (Postfix) with ESMTPS id 129F93CBDC4
+ for <ltp@lists.linux.it>; Wed,  9 Dec 2026 22:52:56 +0100 (CET)
+Received: from mail-pj2-x06.google.com (mail-pj2-x06.google.com
+ [IPv6:2607:f8b0:4864:39::6])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-7.smtp.seeweb.it (Postfix) with ESMTPS id BDDB5200322
- for <ltp@lists.linux.it>; Wed,  9 Dec 2026 22:46:36 +0100 (CET)
-Received: by mail-qk2-x02.google.com with SMTP id
- d75a77b69052e-55b9d2bdd88so6070961cf.0
- for <ltp@lists.linux.it>; Wed, 09 Dec 2026 13:46:36 -0800 (PST)
+ by in-2.smtp.seeweb.it (Postfix) with ESMTPS id A20B7600684
+ for <ltp@lists.linux.it>; Wed,  9 Dec 2026 22:52:55 +0100 (CET)
+Received: by mail-pj2-x06.google.com with SMTP id
+ 98e67ed59e1d1-3b56fd1ac34so80389a91.1
+ for <ltp@lists.linux.it>; Wed, 09 Dec 2026 13:52:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796852795; x=1797457595; darn=lists.linux.it;
+ d=gmail.com; s=20260707; t=1796853174; x=1797457974; darn=lists.linux.it;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=h3N5xAwHj8dImrSwNwDndfRkHlnwjn9dWgaigIS228Q=;
- b=TbmGFhLnD4UunF3B39DLgtB+VYcZjBTKP8vUXgTX4IMG7ve8tRZR/yseGVsjv/KLVw
- Y8qtKYqkGp2PRlpUWnz7fwHi22+9vUt0QtXCwN+eyEK8unvwT0a6ImbM+yNe7Y2AQ+o8
- krBfZL+34OqVikyVUoyZlFZxFxrFNz2GcTuS0/DLV7X/Tj8xls3sJn1qQ+wimPCAJ9ys
- 82Ut1zvRerwETB5s0WTKf8zXz/J733wG30EfZh3p7yjoWAcOsU91ogyhM6q4nSU4lIbg
- HI5fdeSfIIre+1zQ07NVzBWKkwTXqUk/ETUPdtEKTytIjz7nxuteNIpDqiZI+OjtaY1I
- bMvQ==
+ bh=po39gfyyRCITe0tFx4LREKpvF5uSjwZCuC3lJtTJsDY=;
+ b=wIaCeo/EGEW67dU7WXSqBSvb2PS5DUEKyg1fxr+cT97m/uZ6CBj6ti8E40I5Gg8pgQ
+ KIJ2ZcxVD2Nh0rM2mZ1qWOENajSHidE6y95M1VoAixKttnPU4yFvzz6fALCRXHqNB7s1
+ MEKLKZ2CEPbfiaRvxIp9aEPU++fkAdmXNy8+3fcykeeOUj93hXPDQS03F7yKMTV019ml
+ nXFA9aleLhGT9v4rUKxBHaaCexCpdrGfjUcOhfL1vyId1WBYUJ0DHb/lGimoOHqK9L7t
+ Xuntm6KXSrlBHqHF6ixV7paYlmyZ6b0jhjRRMHSuTGLRF/CfFDzSKwO9pPqhxLrafwwK
+ 48FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796852795; x=1797457595;
+ d=1e100.net; s=20260707; t=1796853174; x=1797457974;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=h3N5xAwHj8dImrSwNwDndfRkHlnwjn9dWgaigIS228Q=;
- b=nb1tFbSteIRU+JJ+HuYeEcrTACUR6mNVj3hMYjOJsVNttw8Te94gqCJfLIwTrG7RAg
- 3JzoYkNKTgbysohOZEk5r51RzpsTMbgc3PRFqovXt41BB/mfTeaNQLuwzibZmWOPbJZP
- 3dk9wG4iS479DsTSD17u/+JeNAbR2m1v41wxSOOGtVvmq0UGXyksZMnw7yRt4HPqRfog
- RhsPNL9BRauwOGUVDsnO+5vQOYy8ggRTGa4+orjIEdvNb/1ZiCPiK8ykMSpvHyKAtLBv
- G13ItzpPiifLZqMbKOfuGpGMVOhjjkj0ymnfGYgQwUHmvYIs5ZIbYwqkiS8gmcyi66zp
- 1lvQ==
-X-Gm-Message-State: APuU4Z+k6oYoGfnbO3+aaFtLiGwJgpVkS1hcC1GUE5vZ8qtOL+GDyNPG
- q5daLvVO5AC3BwCvV/wCjeSJwMOFf4ZWFRutAPiiuWHwPYuRT7sXhje4
-X-Gm-Gg: AZFdTZfVW2hU7iend84apocAYg4a4xpBDHUt/1l5g5IxH76lact9zb8Tc5VPRjeb8VJ
- /fBck8Y/pyz1k+LYL6rLjy2/EAClRIpIxPmrtx+WQOrtPs82+wJgfWgwV7JUMFD/APAeqrUfIKA
- iNC1qEBhJap3JWEoTQWaW+HxseA7lbhNyuIwzHEivntSZWvzpD3tKV+uP4boPjoKzNng2Htlv5E
- +TBl4GP/QaEjFSHWvzNlftg5n3NTCQqojCxzjAskx36lFU2RWusdvOfgRIjH4ao4zpMSLCvMPJh
- DBao2rjZ+jHunVK446DJK28RgIX//vj4x9j2MAKjo3ttdkgGUBFQ6mgeCm3cPtls05Fdw9lvylv
- 4KnM7PXQUpiHXIxDFpF+2OBbgHffkWhiJhtqxMPvndE0DcTS01i+8lM/62lG2QOhujtA0a1TDeK
- 6fIHR3X9VpLF6SpQyKiv99IiKB93B6/jXjbkVrBVc73fghorZUFxO7NYTlEsFd1c0EysXavO777
- zghM2XM8XLVOtxMALo2ZlXRVnKXIoaspgj7EHT7nMMC8oA1POsyIJjjYoyaXRdcnYS2Rk5Hiu7b
- ox98LuIyqZJzBrikwDYnHqTTHIBnWZSx3KuZDWFcHnHRX86CTUf0kS5ZGcPPJw9Y/8KibNgXedl
- KYfEgYR81W090SxcStW2JLiLSIH+IVP9l+lo2XOBFTAkYqPInuzoR6LP+FLxI5w==
-X-Received: by 2002:a05:622a:1148:b0:55d:330f:e2d6 with SMTP id
- d75a77b69052e-55e7da09466mr54736621cf.26.1796852795270; 
- Wed, 09 Dec 2026 13:46:35 -0800 (PST)
+ bh=po39gfyyRCITe0tFx4LREKpvF5uSjwZCuC3lJtTJsDY=;
+ b=Gec/7UE/HqqzPgyUt/80vqZYpBaMsWZ/c0RzAomfl7+s2PSzN+RklvBHufJf7sHrKY
+ xgOtPC0OMrSvgr2EzRnxyW2tISdGExL17vQkq16T9SlDHMTxAb4jfI9OWPei0x2ykozO
+ CwXp1aBMDsl6FfULVTfwTLEFb6O02JrFCIsujOTh6dITk6t5/x0KZqQBayye5640ufgs
+ qQ3lSVOyBA1uBuP4G+0blKPHZmjWTgZEl/PjL4a7sc6MWheggYn5mwtyg3VVqEOizBLC
+ w7lDsi+HBcIsMgQbRZxQ5q8txxrbzhlOBn2N3YvN/Ytr6mozRRq99mel1CkpZbG2J0U6
+ shrg==
+X-Gm-Message-State: AB4q+uHwZQxwkMV/mqutGw2/23EEQ/lPN/ogp1pnlCUGYzKjD+QL+eAQ
+ TpkmY6G2oU1STnTqVQyfKhNF9kmqng5tkIus81ce32G47G7+MJfHdV/3
+X-Gm-Gg: AZFdTZerxRY3Fq3tSjRR+NMjt2ilqWuvYLCm0tiSXee1+Y16YcZ0jB+/FIGjtwU5K4N
+ xFmS2NnHz/Wu8IIeVg/s+5GneDFqrvS8e8SYzBBM97TYUov1DU3fjvdp4T5DZnJzMvllTQAnFbx
+ LFSnVKxt3tz/5tcLXVmxpLFk5NkA9Ng8ffSOVGKHmTAAPVhMrSPSnexSNWOZJ/wxqoiMDKGtPr6
+ 2jEOBWlK76dw/ywJeWCLWWfwSm7xMxwVxCW00ZPuMoLOWMKXyKXdmJs84sctMjs8Wvh20W4pqbm
+ 9TNIUZS2iJtODGF5Ezh3iYc7/LoL9Ils/uIfQhig423HKrD7sJmVqUyC3w3a8RxdoT9ehXQDPUI
+ ZUg2rQXflxg7BAT/n8ASs9aXPTM+2kjGCu4nO8LSzG0kFR3v9qI/Qe/60IPTEjF1nRgUiwN0dSz
+ vpnFMb+uy+Ovt3rnLywTvmrGkSNcCHINmMwZMPPoGN5IesXWHVXqhThaLNpWqwvm1ZEFZiNsbIC
+ hdruhlcCJTWaroIQI0yu6d2PUpxC2Qycb+mgDPyomsrrOB7QVUgcTJMz5ncjMzqtMoBh/LlUN8q
+ GXoWOen3LGCX5Lv2ou0MDt+EpgWPVIwIZ0v3JqdHNlcGrtP8C4RiYaG+Wd/ZQeshbpanbEw9sKh
+ cihnAN807f3gQ1lKywXDtzEAbKkkr3mlu4FuXN6KZ
+X-Received: by 2002:a17:90b:3d4e:b0:3b0:a757:e370 with SMTP id
+ 98e67ed59e1d1-3b89d162276mr377192a91.42.1796853173966; 
+ Wed, 09 Dec 2026 13:52:53 -0800 (PST)
 Received: from
- runnervm5g69j.mxlvfcbye4pe3n2imytr5efqfg.cx.internal.cloudapp.net
- ([172.193.11.4]) by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-55e7c4b571asm31702761cf.25.2026.12.09.13.46.34
+ runnervm5g69j.4ig13sp5bzye1ikfdjg1o52cqa.xx.internal.cloudapp.net
+ ([4.246.94.172]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b8a0558614sm284176a91.12.2026.12.09.13.52.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 13:46:35 -0800 (PST)
+ Wed, 09 Dec 2026 13:52:53 -0800 (PST)
 From: linuxtestproject.agent@gmail.com
-To: Avinesh Kumar <avinesh.kumar@suse.com>
-Date: Wed,  9 Dec 2026 21:46:34 +0000
-Message-ID: <20261209214634.4296-1-linuxtestproject.agent@gmail.com>
+To: Martin Doucha <mdoucha@suse.cz>
+Date: Wed,  9 Dec 2026 21:52:52 +0000
+Message-ID: <20261209215252.4219-1-linuxtestproject.agent@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209084053.376873-1-avinesh.kumar@suse.com>
-References: <20261209084053.376873-1-avinesh.kumar@suse.com>
+In-Reply-To: <20261209162445.40887-2-mdoucha@suse.cz>
+References: <20261209162445.40887-2-mdoucha@suse.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
@@ -86,10 +85,9 @@ X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
 	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-7.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] process_madvise01: Flush child's CPU before reclaiming
- its memory
+Subject: Re: [LTP] pids.sh: Fix cleanup race condition
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -104,12 +102,31 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Avinesh,
+Hi Martin,
 
-On Wed, 9 Dec 2026 09:40:52 +0100, Avinesh Kumar <avinesh.kumar@suse.com> wrote:
-> process_madvise01: Flush child's CPU before reclaiming its memory
+On Wed Dec 9 17:24:40 2026 +0100, Martin Doucha <mdoucha@suse.cz> wrote:
+> pids.sh: Fix cleanup race condition
 
-Verdict - Reviewed
+>  cleanup()
+>  {
+> -	killall -9 pids_task2 >/dev/null 2>&1
+> -	killall -9 pids_task1 >/dev/null 2>&1
+> +	killall -9 -w pids_task2 >/dev/null 2>&1
+> +	killall -9 -w pids_task1 >/dev/null 2>&1
+>  
+>  	cgroup_cleanup
+>  }
+
+In case9(), pids_task1 "$testpath/child1/$task_list" forks an orphaned child
+that is not a child of the test shell, so "wait $i" in stop_pids_tasks_path()
+returns immediately and "rmdir $testpath/child$i" still races with the
+exiting process before cleanup() runs. If that rmdir fails (or if case7,
+case8, or case9 exits early), "$testpath"/child* is left behind and
+cgroup_cleanup still fails because child cgroups remain. Run
+"killall -9 -w pids_task1 >/dev/null 2>&1" in stop_pids_tasks_path() as
+well, and remove "$testpath"/child* in cleanup() before cgroup_cleanup.
+
+Verdict - Needs revision
 
 ---
 Note:
