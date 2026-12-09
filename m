@@ -1,107 +1,95 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B1F606A31D
-	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 16:25:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841CD606A31A
+	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 21:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=EIlYpt6R;
-	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=C6RLWfAu;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=R8x0NOwB;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=bZMata62
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TbmGFhLn
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id C937D3E6CE6
-	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 17:25:17 +0100 (CET)
-Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::2])
+	by picard.linux.it (Postfix) with ESMTP id 87FEE3E52E8
+	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 22:46:52 +0100 (CET)
+Received: from in-7.smtp.seeweb.it (in-7.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::7])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 31B3B3C21B9
- for <ltp@lists.linux.it>; Wed,  9 Dec 2026 17:24:49 +0100 (CET)
-Received: from smtp-out2.suse.de (smtp-out2.suse.de
- [IPv6:2a07:de40:b251:101:10:150:64:2])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ by picard.linux.it (Postfix) with ESMTPS id 0B0B33CBDC4
+ for <ltp@lists.linux.it>; Wed,  9 Dec 2026 22:46:37 +0100 (CET)
+Received: from mail-qk2-x02.google.com (mail-qk2-x02.google.com
+ [IPv6:2607:f8b0:4864:34::2])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 9913160072C
- for <ltp@lists.linux.it>; Wed,  9 Dec 2026 17:24:48 +0100 (CET)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id 331A31FD6D;
- Wed,  9 Dec 2026 16:24:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1796833487; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
- mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
- bh=FMTihm05gv5hUz/l8GffhHkXINI+UfcgPyXECmoOiug=;
- b=EIlYpt6R4JwC14J7CahxYSku9LKf3Bfvkkx1mN5jydRAm+ow0fH0L0SENjbc8Rb8Umwjk3
- gpbVkjIGzXX4m0rvILRPeAH3VXH9yO0NkbZUgI9AIXkzCdFu7tzAiR9VKPiSBDLI6WIQZF
- zhKhmfJTTL/1UQ5KlLomaB4GYl5hqdY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1796833487;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
- mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
- bh=FMTihm05gv5hUz/l8GffhHkXINI+UfcgPyXECmoOiug=;
- b=C6RLWfAuDcjJFlX9av9EaKjU81hSSmRJMQV9ywO108SOKzd5/FtXeEqnuulBWOb86WmwVd
- 0dwxtd04Xkp/2iAg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1796833486; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
- mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
- bh=FMTihm05gv5hUz/l8GffhHkXINI+UfcgPyXECmoOiug=;
- b=R8x0NOwBT3I64WaSpaUijTqeBSwQxEsZ2Vf4aHskHlgeHEekDTIxOJlQXZ+WADMFnvdUk6
- Q3XP+BaGYbYOA+FLIzkCEW2tJV83ONLwNAiKUvrOhbAtgYBoGIwCSDZYpOAfULwPofq0Xp
- FPcvRm6NR5j/GTKBRYKMJAmcApiK3pA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1796833486;
- h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:
- mime-version:mime-version: content-transfer-encoding:content-transfer-encoding;
- bh=FMTihm05gv5hUz/l8GffhHkXINI+UfcgPyXECmoOiug=;
- b=bZMata62UzrMzACxtgFprvOZqmo779YysG8oggN8J78BN+MSyBGBu5ipLSnrqJ3fS1G+un
- 4yrlGw5EK+hWJhDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id F114D134C6;
- Wed,  9 Dec 2026 16:24:45 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id EO5WMs2AGWsDOwAAD6G6ig
- (envelope-from <mdoucha@suse.cz>); Wed, 09 Dec 2026 16:24:45 +0000
-From: Martin Doucha <mdoucha@suse.cz>
-To: chrubis@suse.cz,
-	avinesh.kumar@suse.com,
-	ltp@lists.linux.it
-Date: Wed,  9 Dec 2026 17:24:39 +0100
-Message-ID: <20261209162445.40887-1-mdoucha@suse.cz>
-X-Mailer: git-send-email 2.55.0
+ by in-7.smtp.seeweb.it (Postfix) with ESMTPS id BDDB5200322
+ for <ltp@lists.linux.it>; Wed,  9 Dec 2026 22:46:36 +0100 (CET)
+Received: by mail-qk2-x02.google.com with SMTP id
+ d75a77b69052e-55b9d2bdd88so6070961cf.0
+ for <ltp@lists.linux.it>; Wed, 09 Dec 2026 13:46:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796852795; x=1797457595; darn=lists.linux.it;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=h3N5xAwHj8dImrSwNwDndfRkHlnwjn9dWgaigIS228Q=;
+ b=TbmGFhLnD4UunF3B39DLgtB+VYcZjBTKP8vUXgTX4IMG7ve8tRZR/yseGVsjv/KLVw
+ Y8qtKYqkGp2PRlpUWnz7fwHi22+9vUt0QtXCwN+eyEK8unvwT0a6ImbM+yNe7Y2AQ+o8
+ krBfZL+34OqVikyVUoyZlFZxFxrFNz2GcTuS0/DLV7X/Tj8xls3sJn1qQ+wimPCAJ9ys
+ 82Ut1zvRerwETB5s0WTKf8zXz/J733wG30EfZh3p7yjoWAcOsU91ogyhM6q4nSU4lIbg
+ HI5fdeSfIIre+1zQ07NVzBWKkwTXqUk/ETUPdtEKTytIjz7nxuteNIpDqiZI+OjtaY1I
+ bMvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796852795; x=1797457595;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=h3N5xAwHj8dImrSwNwDndfRkHlnwjn9dWgaigIS228Q=;
+ b=nb1tFbSteIRU+JJ+HuYeEcrTACUR6mNVj3hMYjOJsVNttw8Te94gqCJfLIwTrG7RAg
+ 3JzoYkNKTgbysohOZEk5r51RzpsTMbgc3PRFqovXt41BB/mfTeaNQLuwzibZmWOPbJZP
+ 3dk9wG4iS479DsTSD17u/+JeNAbR2m1v41wxSOOGtVvmq0UGXyksZMnw7yRt4HPqRfog
+ RhsPNL9BRauwOGUVDsnO+5vQOYy8ggRTGa4+orjIEdvNb/1ZiCPiK8ykMSpvHyKAtLBv
+ G13ItzpPiifLZqMbKOfuGpGMVOhjjkj0ymnfGYgQwUHmvYIs5ZIbYwqkiS8gmcyi66zp
+ 1lvQ==
+X-Gm-Message-State: APuU4Z+k6oYoGfnbO3+aaFtLiGwJgpVkS1hcC1GUE5vZ8qtOL+GDyNPG
+ q5daLvVO5AC3BwCvV/wCjeSJwMOFf4ZWFRutAPiiuWHwPYuRT7sXhje4
+X-Gm-Gg: AZFdTZfVW2hU7iend84apocAYg4a4xpBDHUt/1l5g5IxH76lact9zb8Tc5VPRjeb8VJ
+ /fBck8Y/pyz1k+LYL6rLjy2/EAClRIpIxPmrtx+WQOrtPs82+wJgfWgwV7JUMFD/APAeqrUfIKA
+ iNC1qEBhJap3JWEoTQWaW+HxseA7lbhNyuIwzHEivntSZWvzpD3tKV+uP4boPjoKzNng2Htlv5E
+ +TBl4GP/QaEjFSHWvzNlftg5n3NTCQqojCxzjAskx36lFU2RWusdvOfgRIjH4ao4zpMSLCvMPJh
+ DBao2rjZ+jHunVK446DJK28RgIX//vj4x9j2MAKjo3ttdkgGUBFQ6mgeCm3cPtls05Fdw9lvylv
+ 4KnM7PXQUpiHXIxDFpF+2OBbgHffkWhiJhtqxMPvndE0DcTS01i+8lM/62lG2QOhujtA0a1TDeK
+ 6fIHR3X9VpLF6SpQyKiv99IiKB93B6/jXjbkVrBVc73fghorZUFxO7NYTlEsFd1c0EysXavO777
+ zghM2XM8XLVOtxMALo2ZlXRVnKXIoaspgj7EHT7nMMC8oA1POsyIJjjYoyaXRdcnYS2Rk5Hiu7b
+ ox98LuIyqZJzBrikwDYnHqTTHIBnWZSx3KuZDWFcHnHRX86CTUf0kS5ZGcPPJw9Y/8KibNgXedl
+ KYfEgYR81W090SxcStW2JLiLSIH+IVP9l+lo2XOBFTAkYqPInuzoR6LP+FLxI5w==
+X-Received: by 2002:a05:622a:1148:b0:55d:330f:e2d6 with SMTP id
+ d75a77b69052e-55e7da09466mr54736621cf.26.1796852795270; 
+ Wed, 09 Dec 2026 13:46:35 -0800 (PST)
+Received: from
+ runnervm5g69j.mxlvfcbye4pe3n2imytr5efqfg.cx.internal.cloudapp.net
+ ([172.193.11.4]) by smtp.gmail.com with ESMTPSA id
+ d75a77b69052e-55e7c4b571asm31702761cf.25.2026.12.09.13.46.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 13:46:35 -0800 (PST)
+From: linuxtestproject.agent@gmail.com
+To: Avinesh Kumar <avinesh.kumar@suse.com>
+Date: Wed,  9 Dec 2026 21:46:34 +0000
+Message-ID: <20261209214634.4296-1-linuxtestproject.agent@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209084053.376873-1-avinesh.kumar@suse.com>
+References: <20261209084053.376873-1-avinesh.kumar@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.80 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; MID_CONTAINS_FROM(1.00)[];
- NEURAL_HAM_LONG(-1.00)[-1.000]; R_MISSING_CHARSET(0.50)[];
- NEURAL_HAM_SHORT(-0.20)[-0.996]; MIME_GOOD(-0.10)[text/plain];
- TO_MATCH_ENVRCPT_ALL(0.00)[]; FROM_HAS_DN(0.00)[];
- DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
- ARC_NA(0.00)[]; TO_DN_NONE(0.00)[]; FROM_EQ_ENVFROM(0.00)[];
- RCPT_COUNT_THREE(0.00)[3]; RCVD_COUNT_TWO(0.00)[2];
- RCVD_TLS_ALL(0.00)[]; RCVD_VIA_SMTP_AUTH(0.00)[];
- MIME_TRACE(0.00)[0:+];
- DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email]
-X-Spam-Score: -11.80
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-7.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: [LTP] [PATCH] pids.sh: Fix cleanup race condition
+Subject: Re: [LTP] process_madvise01: Flush child's CPU before reclaiming
+ its memory
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,54 +99,27 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
+Cc: ltp@lists.linux.it
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Fix a race condition between child processes exiting after being killed
-and deleting cgroup directories where the children were assigned.
-If the main test script tries to delete a cgroup directory before
-all children in it have finished exiting, cleanup will fail
-on the corresponding cgroup being busy. Wait for all children to exit.
+Hi Avinesh,
 
-Signed-off-by: Martin Doucha <mdoucha@suse.cz>
+On Wed, 9 Dec 2026 09:40:52 +0100, Avinesh Kumar <avinesh.kumar@suse.com> wrote:
+> process_madvise01: Flush child's CPU before reclaiming its memory
+
+Verdict - Reviewed
+
 ---
+Note:
 
-The main problem is that the test creates children in multiple subgroups
-but only waits for children in the top level test cgroup. The other
-children get killed by killall and the main script doesn't wait()
-for them to exit.
+The agent can sometimes produce false positives although often its
+findings are genuine. If you find issues with the review, please
+comment this email or ignore the suggestions.
 
-The LTP library cleanup through tst_cgctl currently doesn't handle
-subgroups and even if it did, it'd complain that some children exited
-during task drain.
-
-This is the safer variant which will kill and wait for all processes
-assigned to cgroups one by one. I've kept the killall commands just
-in case the test fails while one of the subprocesses runs outside
-the test cgroups.
-
- testcases/kernel/controllers/pids/pids.sh | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/testcases/kernel/controllers/pids/pids.sh b/testcases/kernel/controllers/pids/pids.sh
-index dd27b5616..0c042e3cf 100755
---- a/testcases/kernel/controllers/pids/pids.sh
-+++ b/testcases/kernel/controllers/pids/pids.sh
-@@ -34,6 +34,10 @@ EOF
- 
- cleanup()
- {
-+	for path in $(find "$testpath" -type d); do
-+		stop_pids_tasks_path "$path"
-+	done
-+
- 	killall -9 pids_task2 >/dev/null 2>&1
- 	killall -9 pids_task1 >/dev/null 2>&1
- 
--- 
-2.55.0
-
+Regards,
+LTP AI Reviewer
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
