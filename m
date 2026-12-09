@@ -2,93 +2,55 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33B2606A31D
-	for <ltp@archiver.kernel.org>; Tue,  8 Dec 2026 21:01:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=linYy42L
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED39606A320
+	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 01:31:27 +0000 (UTC)
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id ED8B13EA58B
-	for <ltp@archiver.kernel.org>; Tue,  8 Dec 2026 22:01:47 +0100 (CET)
-Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::2])
+	by picard.linux.it (Postfix) with ESMTP id 3D9063EA6F8
+	for <ltp@archiver.kernel.org>; Wed,  9 Dec 2026 02:31:25 +0100 (CET)
+Received: from in-6.smtp.seeweb.it (in-6.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::6])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (secp384r1))
+ key-exchange X25519 server-signature ECDSA (secp384r1) server-digest SHA384)
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 38C9A3E287A
- for <ltp@lists.linux.it>; Tue,  8 Dec 2026 22:01:31 +0100 (CET)
-Received: from mail-dy2-x09.google.com (mail-dy2-x09.google.com
- [IPv6:2607:f8b0:4864:36::9])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ by picard.linux.it (Postfix) with ESMTPS id E2C0B3E1343
+ for <ltp@lists.linux.it>; Wed,  9 Dec 2026 02:31:08 +0100 (CET)
+Received: from out28-122.mail.aliyun.com (out28-122.mail.aliyun.com
+ [115.124.28.122])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 1CAC0600269
- for <ltp@lists.linux.it>; Tue,  8 Dec 2026 22:01:31 +0100 (CET)
-Received: by mail-dy2-x09.google.com with SMTP id
- 5a478bee46e88-38752b8f3c5so46266eec.0
- for <ltp@lists.linux.it>; Tue, 08 Dec 2026 13:01:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796763689; x=1797368489; darn=lists.linux.it;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=FMRClPJid0yem+MnCnFFnk/6jEFLC461GTQuSbujExk=;
- b=linYy42LtO7Iqi5o9xL/aKjP3m7nSEueD2rMR8fDCdDnsbKwnaDLqW+nShXVZf0L2C
- DfW+yvpkqPrDTuLyDCo1B2umIOvHc7V+DQqpX8/NYwOIyNyRY3GSYcrmEHjbH9dA0uz7
- hA03DinPL0sYpSBI6q/eM0lpf8oCfApl+7fQxbp9ykioMNth51HsZysxqWp8V5ntA3SO
- 7NIk4HMbeCpKCg5RJT4D+BbtSpTT1T9NzDF41xEoQsQ8LzElJE6u4WTPXl7n50hvbCLU
- 6sc9xWwhDucXCSM2w+JB1jAOWu0xqm6hDZ5632+nTP4Zbo8j/WTPRJT5jlxUGG8ID3fu
- dMzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796763689; x=1797368489;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=FMRClPJid0yem+MnCnFFnk/6jEFLC461GTQuSbujExk=;
- b=e6+o3cFQH2RKvgTDkGhf7BOcOb9w+illGS/RePx3BKgbQq87f1M2lg5pHAa8ww0nMw
- AAvyQdZQMQXcR6Sg781760aBuoShZlMHkAKpIcW/6OpfsrF/24Z/bmP3sbNGs1HKWgz8
- 7pHym/NKpBSH7DoElujA05iRC8DZTJeVejpQF0g+w01jk+CtApxzQQQdIophylerK7b8
- jI4hm8Ci6h3EeJUyXeBam1qgxMthjv+PtJR9zWCXB2goiIF/hD+VuVl4jH1o04vuRHFi
- W1dbgc/00OQuPNDD3JjhjdIfGrz+F3AgvBI9AgAgLs/jO9VyFOs3dh0idh1+ArmKW7f7
- 8P0A==
-X-Gm-Message-State: AB4q+uFAffvtQ/dV5z9p/l/gTmxL8I55bsIvZK2r7m/S0CdRy0vY7vO3
- AVG2Bg9tbI+7xmCnB+StJbJQhTzjO7lQIglxfs0eu0ffFUaYCm0LAF/J
-X-Gm-Gg: AZFdTZdk52sBDsgboEI4ECgoP4lJbRABRcjzEurKigYvKj80fxe4QL0LwxqwK4JLVAT
- E0QVMzdROQNBplzk1duO351WPrAeJG0/oyGN9Lq1YTLW/Bv2/w1GFkY7mek5qBbN8HtmPMJXHuJ
- aHdTozvzOqpvZBgOOnxnRcae5kSOHoI5YjB4vbJgtaK0L6y0FWF/t9p3FJGcFA8ZWkxB3qK72lZ
- SO7snf5LRKP9JuWbsuHywyHk+MuXJAYL9jd+taoHlMQkCcZwkQGZiFfAXfRkxMJW7nxfmHiyHOJ
- nAdKCvB2VVQ3RBfCXNkdomqQJ2TPhX/bjG9cPUX3nfDruixiYVRo43rLR+ci3cvT8Y4IbEOFPnJ
- pOFwl8ouSlFkQF/Eu1z4jlf9h2kcDXvpxIXeqoqbkrplh2gHJoDBAGqVU2yMV3SZSl7ujDNhdBm
- 36bqu/xqPb7CW0uLFuxzJy4xbgkGOR65CNEdVYmzzRGLbt4dlY36Fg/6LJ2t9jS+j2bqUGz4hhk
- 4s+Nz33kCQd8+eCiikfQ2sKZh0MSzRXeQ42chL7rfjiyrY93Ftotrwjdlx3O6ryiVcxz1tH8XvA
- eOeBGPJzgBtUwBdT3FEpPEGHvn8REWMfiW5gi0ZHlVO+d/RPUBNU7xPkdTZHA8jPdlcpcbYDlMu
- 8MEMuhQuD8ba1DnlF/G76V1gTDzXf26+auLjW7I98sl4=
-X-Received: by 2002:a05:7300:ff44:b0:386:abe8:32b0 with SMTP id
- 5a478bee46e88-389bc548492mr548052eec.8.1796763689279; 
- Tue, 08 Dec 2026 13:01:29 -0800 (PST)
-Received: from
- runnervm5g69j.3egthvm4pswexd2yon1wkpvdha.dx.internal.cloudapp.net
- ([172.185.33.116]) by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389bef6b06bsm456370eec.12.2026.12.08.13.01.28
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 13:01:28 -0800 (PST)
-From: linuxtestproject.agent@gmail.com
-To: Wei Gao <wegao@suse.com>
-Date: Tue,  8 Dec 2026 21:01:27 +0000
-Message-ID: <20261208210127.4825-1-linuxtestproject.agent@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208142832.7670-2-wegao@suse.com>
-References: <20261208142832.7670-2-wegao@suse.com>
+ by in-6.smtp.seeweb.it (Postfix) with ESMTPS id 28F601400060
+ for <ltp@lists.linux.it>; Wed,  9 Dec 2026 02:31:03 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07436259|-1; CH=green;
+ DM=|CONTINUE|false|;
+ DS=CONTINUE|ham_system_inform|0.0705609-0.00630877-0.92313;
+ FP=16231735334577881465|0|0|0|0|-1|-1|-1;
+ HT=maildocker-contentspam033037006180; MF=yehuaisheng@open-hieco.net; NM=1;
+ PH=DS; RN=3; RT=3; SR=0; TI=SMTPD_---.kJXMako_1796779858; 
+Received: from 172.18.25.140(mailfrom:yehuaisheng@open-hieco.net
+ fp:SMTPD_---.kJXMako_1796779858 cluster:ay29) by smtp.aliyun-inc.com;
+ Wed, 09 Dec 2026 09:30:59 +0800
+Message-ID: <8807cc61-5563-414b-b0d5-2b07115e495f@open-hieco.net>
+Date: Wed, 9 Dec 2026 09:30:58 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+To: Petr Vorel <pvorel@suse.cz>, ltp@lists.linux.it
+References: <20261207152210.417149-1-pvorel@suse.cz>
+ <20261207152210.417149-4-pvorel@suse.cz>
+Content-Language: en-US
+From: Huaisheng Ye <yehuaisheng@open-hieco.net>
+In-Reply-To: <20261207152210.417149-4-pvorel@suse.cz>
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-6.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] lib: Add tst_attach_loopdev()
+Subject: Re: [LTP] [PATCH 3/3] Rename lapi/name_to_handle_at.h ->
+ tst_allocate_file_handle.h
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -98,27 +60,104 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Cc: ltp@lists.linux.it
-Content-Type: text/plain; charset="us-ascii"
+Cc: Amir Goldstein <amir73il@gmail.com>
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Wei,
 
-On Tue Dec 8 14:27:52 2026 +0000, Wei Gao <wegao@suse.com> wrote:
-> lib: Add tst_attach_loopdev()
+On 12/7/2026 11:22 PM, Petr Vorel wrote:
+> Reflect the reality file does not contain fallbacks any more:
+> * Move header out of lapi/.
+> * Rename header by function name.
+>
+> Signed-off-by: Petr Vorel <pvorel@suse.cz>
+> ---
+> I'd prefer if there was some common header where it could be added.
+> But I haven't found one, let's postpone cleanup for later.
+>
+> Kind regards,
+> Petr
+>
+>   .../name_to_handle_at.h => tst_allocate_file_handle.h}      | 6 +++---
+>   testcases/kernel/syscalls/fanotify/fanotify.h               | 2 +-
+>   testcases/kernel/syscalls/fanotify/fanotify13.c             | 2 +-
+>   testcases/kernel/syscalls/fanotify/fanotify15.c             | 2 +-
+>   testcases/kernel/syscalls/fanotify/fanotify16.c             | 2 +-
+>   testcases/kernel/syscalls/fanotify/fanotify22.c             | 2 +-
+>   testcases/kernel/syscalls/fanotify/fanotify27.c             | 2 +-
+>   .../kernel/syscalls/name_to_handle_at/name_to_handle_at01.c | 2 +-
+>   .../kernel/syscalls/name_to_handle_at/name_to_handle_at02.c | 2 +-
+>   .../kernel/syscalls/name_to_handle_at/name_to_handle_at03.c | 2 +-
+>   .../kernel/syscalls/open_by_handle_at/open_by_handle_at01.c | 2 +-
+>   .../kernel/syscalls/open_by_handle_at/open_by_handle_at02.c | 2 +-
+>   12 files changed, 14 insertions(+), 14 deletions(-)
+>   rename include/{lapi/name_to_handle_at.h => tst_allocate_file_handle.h} (89%)
+>
+> diff --git a/include/lapi/name_to_handle_at.h b/include/tst_allocate_file_handle.h
+> similarity index 89%
+> rename from include/lapi/name_to_handle_at.h
+> rename to include/tst_allocate_file_handle.h
+> index e5e29011bf..106a0aa4b5 100644
+> --- a/include/lapi/name_to_handle_at.h
+> +++ b/include/tst_allocate_file_handle.h
+> @@ -4,8 +4,8 @@
+>    * Author: Viresh Kumar <viresh.kumar@linaro.org>
+>    */
+>   
+> -#ifndef LAPI_NAME_TO_HANDLE_AT_H__
+> -#define LAPI_NAME_TO_HANDLE_AT_H__
+> +#ifndef TST_ALLOCATE_FILE_HANDLE_H__
+> +#define TST_ALLOCATE_FILE_HANDLE_H__
+>   
+>   #include <sys/syscall.h>
+>   #include "config.h"
+> @@ -41,4 +41,4 @@ allocate_file_handle(int dfd, const char *pathname)
+>   	return fhp;
+>   }
+>   
+> -#endif /* LAPI_NAME_TO_HANDLE_AT_H__ */
+> +#endif /* TST_ALLOCATE_FILE_HANDLE_H__ */
+> diff --git a/testcases/kernel/syscalls/fanotify/fanotify.h b/testcases/kernel/syscalls/fanotify/fanotify.h
+> index 9eca183941..9f2e261ddd 100644
+> --- a/testcases/kernel/syscalls/fanotify/fanotify.h
+> +++ b/testcases/kernel/syscalls/fanotify/fanotify.h
+> @@ -13,7 +13,7 @@
+>   #include <errno.h>
+>   #include "lapi/fanotify.h"
+>   #include "lapi/fcntl.h"
+> -#include "lapi/name_to_handle_at.h"
+> +#include "tst_allocate_file_handle.h"
+>   
+>   static inline int safe_fanotify_init(const char *file, const int lineno,
+>   	unsigned int flags, unsigned int event_f_flags)
+> diff --git a/testcases/kernel/syscalls/fanotify/fanotify13.c b/testcases/kernel/syscalls/fanotify/fanotify13.c
+> index da8f99591d..2e193acc94 100644
+> --- a/testcases/kernel/syscalls/fanotify/fanotify13.c
+> +++ b/testcases/kernel/syscalls/fanotify/fanotify13.c
+> @@ -38,7 +38,7 @@
+>   #include <errno.h>
+>   #include <unistd.h>
+>   #include "tst_test.h"
+> -#include "lapi/name_to_handle_at.h"
+> +#include "tst_allocate_file_handle.h"
 
-Verdict - Reviewed
+Hi Petr,
 
----
-Note:
+Could we drop this unconditional include of 
+"tst_allocate_file_handle.h"? When HAVE_SYS_FANOTIFY_H is
+defined, fanotify.h already includes it; otherwise, the 
+fanotify-specific code that needs it is
+excluded. So this direct include appears redundant.
 
-The agent can sometimes produce false positives although often its
-findings are genuine. If you find issues with the review, please
-comment this email or ignore the suggestions.
+Thanks,
+Huaisheng Ye
 
-Regards,
-LTP AI Reviewer
+>   
+>   #ifdef HAVE_SYS_FANOTIFY_H
+>   #include "fanotify.h"
+>
+
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
