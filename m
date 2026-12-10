@@ -2,117 +2,131 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5A5606A31A
-	for <ltp@archiver.kernel.org>; Thu, 10 Dec 2026 10:23:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E1D1606A31A
+	for <ltp@archiver.kernel.org>; Thu, 10 Dec 2026 10:23:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=EqP8J7qI;
-	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MrXkSVFY;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=GrDIlG4T;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YFswZpsJ
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=eyAwJcki;
+	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MHSS8LMA;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=eyAwJcki;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=MHSS8LMA
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id AAF283E9077
-	for <ltp@archiver.kernel.org>; Thu, 10 Dec 2026 11:23:17 +0100 (CET)
-Received: from in-6.smtp.seeweb.it (in-6.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::6])
+	by picard.linux.it (Postfix) with ESMTP id C60173E990E
+	for <ltp@archiver.kernel.org>; Thu, 10 Dec 2026 11:23:36 +0100 (CET)
+Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 4916B3C01F8
- for <ltp@lists.linux.it>; Thu, 10 Dec 2026 11:22:49 +0100 (CET)
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+ by picard.linux.it (Postfix) with ESMTPS id 2FA4F3E9DFA
+ for <ltp@lists.linux.it>; Thu, 10 Dec 2026 11:22:54 +0100 (CET)
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-6.smtp.seeweb.it (Postfix) with ESMTPS id BEAF81400055
- for <ltp@lists.linux.it>; Thu, 10 Dec 2026 11:22:48 +0100 (CET)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+ by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 9B0F7600830
+ for <ltp@lists.linux.it>; Thu, 10 Dec 2026 11:22:53 +0100 (CET)
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org
+ [IPv6:2a07:de40:b281:104:10:150:64:97])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-out2.suse.de (Postfix) with ESMTPS id F067520025;
- Thu, 10 Dec 2026 10:22:46 +0000 (UTC)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id A4B312236C;
+ Thu, 10 Dec 2026 10:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1796898168; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ t=1796898167; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Vd3yorFQ+i4RVVeMmRk2Xxf4vsuzmvlKUQcKDjc1jgU=;
- b=EqP8J7qIjFrp+/hB4Av9cP9A3II/eDh8IsR6sMI0fl89HKyVrmaV0dK+VCPHuDwH6I1MPN
- 8Zkpf4xsuC5RkBALvuBt4CUFWzBVmWalzwNt+tlALgHopobYiwdQk9zGVf0kH06abhrp4m
- s1gu7OR0aD+jjiIPXbN4GOGLdb2MROA=
+ bh=Ld7Xql3kAkL740uP4d9NFOQaBz9rsep5I27LoQLlkRo=;
+ b=eyAwJckirhYlz2TvxROPobXq4LyLmv+r1QmNpxuT8ingv5TESy77GHagf8vpFOITNvXRSM
+ jfHq77yOIgGQQV2Z3joPULsyUTuws4brVoMCIDtsox2NYWhE8zJsW1KMosOqOzc38Utg0Y
+ 4vyQMjA9beFIyVfrDHBsn4hjCuCID44=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1796898168;
+ s=susede2_ed25519; t=1796898167;
  h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Vd3yorFQ+i4RVVeMmRk2Xxf4vsuzmvlKUQcKDjc1jgU=;
- b=MrXkSVFYe1iOfDI9/f1p29k10HrBSyQcPj6U05S/pKRqbnC6e4/2oznYO2sKNvr45kEhMp
- zTyjsutdNjnMsSAQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
+ bh=Ld7Xql3kAkL740uP4d9NFOQaBz9rsep5I27LoQLlkRo=;
+ b=MHSS8LMA7Y0D2iO9L1Pa1+5NL8ueCicMlAcKqRH1fMRXh8wjqSo9HkR2XFvhifXuk+6wWn
+ dhpfrluUG0ND8+Bg==
+Authentication-Results: smtp-out1.suse.de;
+ dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=eyAwJcki;
+ dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=MHSS8LMA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1796898166; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+ t=1796898167; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Vd3yorFQ+i4RVVeMmRk2Xxf4vsuzmvlKUQcKDjc1jgU=;
- b=GrDIlG4TWYxH9j+Ay0Gi2JNPO47XZFlf6BNEvRWd9p9POAKNMeTSHRh/ei8YFdyVzJK2Z7
- CCHjnG1wMq1151t9fLjnJ5Z2gDZamSB9be0ceNEB0GmAMBkQKMUgJuv1QDhw8XuX8SOVP/
- /gbQRM8XTjpAl9sqQFtfKMam35C7Hro=
+ bh=Ld7Xql3kAkL740uP4d9NFOQaBz9rsep5I27LoQLlkRo=;
+ b=eyAwJckirhYlz2TvxROPobXq4LyLmv+r1QmNpxuT8ingv5TESy77GHagf8vpFOITNvXRSM
+ jfHq77yOIgGQQV2Z3joPULsyUTuws4brVoMCIDtsox2NYWhE8zJsW1KMosOqOzc38Utg0Y
+ 4vyQMjA9beFIyVfrDHBsn4hjCuCID44=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1796898166;
+ s=susede2_ed25519; t=1796898167;
  h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
  mime-version:mime-version:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Vd3yorFQ+i4RVVeMmRk2Xxf4vsuzmvlKUQcKDjc1jgU=;
- b=YFswZpsJH+X9D5YxAwp0VlYKfsaUoKTQ3Obg5KO0ZfeCj6/HvEV0PFUEd8irHtH3HCwBRo
- RwBjcGZ80Vv+uUBg==
+ bh=Ld7Xql3kAkL740uP4d9NFOQaBz9rsep5I27LoQLlkRo=;
+ b=MHSS8LMA7Y0D2iO9L1Pa1+5NL8ueCicMlAcKqRH1fMRXh8wjqSo9HkR2XFvhifXuk+6wWn
+ dhpfrluUG0ND8+Bg==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6633613A58;
- Thu, 10 Dec 2026 10:22:46 +0000 (UTC)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 15A1C13A5B;
+ Thu, 10 Dec 2026 10:22:47 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id FndhOHV9GmvaagAAD6G6ig:T2
- (envelope-from <pvorel@suse.cz>); Thu, 10 Dec 2026 10:22:46 +0000
+ by imap1.dmz-prg2.suse.org with ESMTPSA id FndhOHV9GmvaagAAD6G6ig:T4
+ (envelope-from <pvorel@suse.cz>); Thu, 10 Dec 2026 10:22:47 +0000
 From: Petr Vorel <pvorel@suse.cz>
 To: ltp@lists.linux.it
-Date: Thu, 10 Dec 2026 11:22:37 +0100
-Message-ID: <20261210102239.194330-2-pvorel@suse.cz>
+Date: Thu, 10 Dec 2026 11:22:39 +0100
+Message-ID: <20261210102239.194330-4-pvorel@suse.cz>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210102239.194330-1-pvorel@suse.cz>
 References: <20261210102239.194330-1-pvorel@suse.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Score: -10.30
-X-Spamd-Result: default: False [-10.30 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; SUSPICIOUS_RECIPS(1.50)[];
+X-Spamd-Result: default: False [-2.92 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_SPAM(4.29)[97.85%]; SUSPICIOUS_RECIPS(1.50)[];
  NEURAL_HAM_LONG(-1.00)[-1.000]; MID_CONTAINS_FROM(1.00)[];
  R_MISSING_CHARSET(0.50)[]; NEURAL_HAM_SHORT(-0.20)[-1.000];
- MIME_GOOD(-0.10)[text/plain]; ARC_NA(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[];
- FREEMAIL_CC(0.00)[suse.cz,open-hieco.net,gmail.com];
- TO_MATCH_ENVRCPT_ALL(0.00)[]; TO_DN_SOME(0.00)[];
- MIME_TRACE(0.00)[0:+];
- DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email];
- TAGGED_RCPT(0.00)[]; RCVD_TLS_ALL(0.00)[];
- RCVD_COUNT_TWO(0.00)[2]; FROM_HAS_DN(0.00)[];
- FROM_EQ_ENVFROM(0.00)[]; RCPT_COUNT_FIVE(0.00)[6];
+ MIME_GOOD(-0.10)[text/plain]; BAD_REP_POLICIES(0.10)[];
+ MX_GOOD(-0.01)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim,suse.cz:email,linaro.org:email];
+ ARC_NA(0.00)[]; MIME_TRACE(0.00)[0:+];
+ SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+ R_DKIM_ALLOW(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+ RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from]; 
+ TO_DN_SOME(0.00)[];
  DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+ DKIM_TRACE(0.00)[suse.cz:+]; RCVD_TLS_ALL(0.00)[];
+ RCVD_COUNT_TWO(0.00)[2];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,linaro.org:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+ FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
+ FREEMAIL_CC(0.00)[suse.cz,open-hieco.net,gmail.com];
+ RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+ RCVD_VIA_SMTP_AUTH(0.00)[]; TAGGED_RCPT(0.00)[];
+ RCPT_COUNT_FIVE(0.00)[6];
+ RBL_NIXSPAM_FAIL(0.00)[2a07:de40:b281:104:10:150:64:97:query timed out];
  FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -2.92
 X-Spam-Level: 
+X-Rspamd-Queue-Id: A4B312236C
 X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-6.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: [LTP] [PATCH v2 1/3] fanotify: Use name_to_handle_at() fallback
+Subject: [LTP] [PATCH v2 3/3] Rename lapi/name_to_handle_at.h ->
+ tst_allocate_file_handle.h
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -127,161 +141,126 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Helps when LTP built with older headers than kernel support.
+Reflect the reality file does not contain fallbacks any more:
+* Move header out of lapi/.
+* Rename header by function name.
 
-Follow-up: 7a5ccf18d6 ("syscalls: Add tests for name_to_handle_at()")
 Acked-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: Petr Vorel <pvorel@suse.cz>
 Signed-off-by: Petr Vorel <petr.vorel@gmail.com>
 ---
- testcases/kernel/syscalls/fanotify/fanotify.h   | 4 +---
- testcases/kernel/syscalls/fanotify/fanotify13.c | 4 ----
- testcases/kernel/syscalls/fanotify/fanotify15.c | 4 ----
- testcases/kernel/syscalls/fanotify/fanotify16.c | 4 ----
- testcases/kernel/syscalls/fanotify/fanotify22.c | 5 -----
- testcases/kernel/syscalls/fanotify/fanotify27.c | 4 ----
- 6 files changed, 1 insertion(+), 24 deletions(-)
+ .../name_to_handle_at.h => tst_allocate_file_handle.h}      | 6 +++---
+ testcases/kernel/syscalls/fanotify/fanotify.h               | 2 +-
+ .../kernel/syscalls/name_to_handle_at/name_to_handle_at01.c | 2 +-
+ .../kernel/syscalls/name_to_handle_at/name_to_handle_at02.c | 2 +-
+ .../kernel/syscalls/name_to_handle_at/name_to_handle_at03.c | 2 +-
+ .../kernel/syscalls/open_by_handle_at/open_by_handle_at01.c | 2 +-
+ .../kernel/syscalls/open_by_handle_at/open_by_handle_at02.c | 2 +-
+ 7 files changed, 9 insertions(+), 9 deletions(-)
+ rename include/{lapi/name_to_handle_at.h => tst_allocate_file_handle.h} (89%)
 
+diff --git a/include/lapi/name_to_handle_at.h b/include/tst_allocate_file_handle.h
+similarity index 89%
+rename from include/lapi/name_to_handle_at.h
+rename to include/tst_allocate_file_handle.h
+index e5e29011bf..106a0aa4b5 100644
+--- a/include/lapi/name_to_handle_at.h
++++ b/include/tst_allocate_file_handle.h
+@@ -4,8 +4,8 @@
+  * Author: Viresh Kumar <viresh.kumar@linaro.org>
+  */
+ 
+-#ifndef LAPI_NAME_TO_HANDLE_AT_H__
+-#define LAPI_NAME_TO_HANDLE_AT_H__
++#ifndef TST_ALLOCATE_FILE_HANDLE_H__
++#define TST_ALLOCATE_FILE_HANDLE_H__
+ 
+ #include <sys/syscall.h>
+ #include "config.h"
+@@ -41,4 +41,4 @@ allocate_file_handle(int dfd, const char *pathname)
+ 	return fhp;
+ }
+ 
+-#endif /* LAPI_NAME_TO_HANDLE_AT_H__ */
++#endif /* TST_ALLOCATE_FILE_HANDLE_H__ */
 diff --git a/testcases/kernel/syscalls/fanotify/fanotify.h b/testcases/kernel/syscalls/fanotify/fanotify.h
-index 7977b4aa44..9eca183941 100644
+index 9eca183941..9f2e261ddd 100644
 --- a/testcases/kernel/syscalls/fanotify/fanotify.h
 +++ b/testcases/kernel/syscalls/fanotify/fanotify.h
-@@ -13,6 +13,7 @@
+@@ -13,7 +13,7 @@
  #include <errno.h>
  #include "lapi/fanotify.h"
  #include "lapi/fcntl.h"
-+#include "lapi/name_to_handle_at.h"
+-#include "lapi/name_to_handle_at.h"
++#include "tst_allocate_file_handle.h"
  
  static inline int safe_fanotify_init(const char *file, const int lineno,
  	unsigned int flags, unsigned int event_f_flags)
-@@ -66,8 +67,6 @@ static inline int safe_fanotify_mark(const char *file, const int lineno,
- #define SAFE_FANOTIFY_INIT(fan, mode)  \
- 	safe_fanotify_init(__FILE__, __LINE__, (fan), (mode))
+diff --git a/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at01.c b/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at01.c
+index db6951e1a0..a0a5bd760a 100644
+--- a/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at01.c
++++ b/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at01.c
+@@ -14,7 +14,7 @@
  
--#ifdef HAVE_NAME_TO_HANDLE_AT
--
- /*
-  * Helper function used to obtain fsid and file_handle for a given path.
-  * Used by test files correlated to FAN_REPORT_FID functionality.
-@@ -125,7 +124,6 @@ static inline int fanotify_save_fid(const char *path,
+ #define _GNU_SOURCE
+ #include <sys/stat.h>
+-#include "lapi/name_to_handle_at.h"
++#include "tst_allocate_file_handle.h"
  
- 	return ret;
- }
--#endif /* HAVE_NAME_TO_HANDLE_AT */
+ #define TEST_FILE "test_file"
+ #define TEST_DIR "test_dir"
+diff --git a/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at02.c b/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at02.c
+index 53e26f2ace..0874f9039b 100644
+--- a/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at02.c
++++ b/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at02.c
+@@ -8,7 +8,7 @@
+  */
  
- #define INIT_FANOTIFY_GROUP_TYPE(t) \
- 	{ FAN_ ## t, "FAN_" #t }
-diff --git a/testcases/kernel/syscalls/fanotify/fanotify13.c b/testcases/kernel/syscalls/fanotify/fanotify13.c
-index a43fae8d6c..fdeee585b6 100644
---- a/testcases/kernel/syscalls/fanotify/fanotify13.c
-+++ b/testcases/kernel/syscalls/fanotify/fanotify13.c
-@@ -56,7 +56,6 @@
- #define TST_VARIANT_OVL_LOWER (tst_variant & 1)
- #define TST_VARIANT_OVL_WATCH (tst_variant > 2)
+ #define _GNU_SOURCE
+-#include "lapi/name_to_handle_at.h"
++#include "tst_allocate_file_handle.h"
  
--#if defined(HAVE_NAME_TO_HANDLE_AT)
- struct event_t {
- 	unsigned long long expected_mask;
- };
-@@ -479,9 +478,6 @@ static struct tst_test test = {
- 	}
- };
+ #define TEST_FILE "test_file"
  
--#else
--	TST_TEST_TCONF("System does not have required name_to_handle_at() support");
--#endif
- #else
- 	TST_TEST_TCONF("System does not have required fanotify support");
- #endif
-diff --git a/testcases/kernel/syscalls/fanotify/fanotify15.c b/testcases/kernel/syscalls/fanotify/fanotify15.c
-index 62974481eb..a943f3b60e 100644
---- a/testcases/kernel/syscalls/fanotify/fanotify15.c
-+++ b/testcases/kernel/syscalls/fanotify/fanotify15.c
-@@ -44,7 +44,6 @@
- #define FILE1 TEST_DIR"/file1"
- #define FILE2 TEST_DIR"/file2"
+diff --git a/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at03.c b/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at03.c
+index 2d18d59fc5..83744cc253 100644
+--- a/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at03.c
++++ b/testcases/kernel/syscalls/name_to_handle_at/name_to_handle_at03.c
+@@ -5,7 +5,7 @@
  
--#if defined(HAVE_NAME_TO_HANDLE_AT)
- struct event_t {
- 	unsigned long long mask;
- 	struct fanotify_fid_t *fid;
-@@ -308,9 +307,6 @@ static struct tst_test test = {
- 	}
- };
+ #define _GNU_SOURCE
+ #include <sys/stat.h>
+-#include "lapi/name_to_handle_at.h"
++#include "tst_allocate_file_handle.h"
  
--#else
--	TST_TEST_TCONF("System does not have required name_to_handle_at() support");
--#endif
- #else
- 	TST_TEST_TCONF("System does not have required fanotify support");
- #endif
-diff --git a/testcases/kernel/syscalls/fanotify/fanotify16.c b/testcases/kernel/syscalls/fanotify/fanotify16.c
-index 16fa1ef38d..d45ea94a3e 100644
---- a/testcases/kernel/syscalls/fanotify/fanotify16.c
-+++ b/testcases/kernel/syscalls/fanotify/fanotify16.c
-@@ -42,7 +42,6 @@
+ #define TEST_FILE "test_file"
  
- #define BUF_SIZE 256
+diff --git a/testcases/kernel/syscalls/open_by_handle_at/open_by_handle_at01.c b/testcases/kernel/syscalls/open_by_handle_at/open_by_handle_at01.c
+index 4621ac699c..b47365c7b9 100644
+--- a/testcases/kernel/syscalls/open_by_handle_at/open_by_handle_at01.c
++++ b/testcases/kernel/syscalls/open_by_handle_at/open_by_handle_at01.c
+@@ -14,7 +14,7 @@
  
--#ifdef HAVE_NAME_TO_HANDLE_AT
- struct event_t {
- 	unsigned long long mask;
- 	struct fanotify_fid_t *fid;
-@@ -817,9 +816,6 @@ static struct tst_test test = {
- 	.needs_root = 1
- };
+ #define _GNU_SOURCE
+ #include <sys/stat.h>
+-#include "lapi/name_to_handle_at.h"
++#include "tst_allocate_file_handle.h"
  
--#else
--	TST_TEST_TCONF("system does not have required name_to_handle_at() support");
--#endif
- #else
- 	TST_TEST_TCONF("system doesn't have required fanotify support");
- #endif
-diff --git a/testcases/kernel/syscalls/fanotify/fanotify22.c b/testcases/kernel/syscalls/fanotify/fanotify22.c
-index 7edf753106..ae30ff3b39 100644
---- a/testcases/kernel/syscalls/fanotify/fanotify22.c
-+++ b/testcases/kernel/syscalls/fanotify/fanotify22.c
-@@ -44,8 +44,6 @@
- #define BAD_DIR BASE_DIR"/bad_dir"
- #define BAD_LINK BASE_DIR"/bad_link"
+ #define TEST_FILE "test_file"
+ #define TEST_DIR "test_dir"
+diff --git a/testcases/kernel/syscalls/open_by_handle_at/open_by_handle_at02.c b/testcases/kernel/syscalls/open_by_handle_at/open_by_handle_at02.c
+index 5958827f2e..a6b2756c71 100644
+--- a/testcases/kernel/syscalls/open_by_handle_at/open_by_handle_at02.c
++++ b/testcases/kernel/syscalls/open_by_handle_at/open_by_handle_at02.c
+@@ -10,7 +10,7 @@
+ #define _GNU_SOURCE
+ #include <linux/capability.h>
+ #include "tst_capability.h"
+-#include "lapi/name_to_handle_at.h"
++#include "tst_allocate_file_handle.h"
  
--#ifdef HAVE_NAME_TO_HANDLE_AT
--
- static char event_buf[BUF_SIZE];
- static int fd_notify;
- 
-@@ -418,9 +416,6 @@ static struct tst_test test = {
- 	}
- };
- 
--#else
--	TST_TEST_TCONF("system does not have required name_to_handle_at() support");
--#endif
- #else
- 	TST_TEST_TCONF("system doesn't have required fanotify support");
- #endif
-diff --git a/testcases/kernel/syscalls/fanotify/fanotify27.c b/testcases/kernel/syscalls/fanotify/fanotify27.c
-index 50cf9f9ee9..3a7e4d3887 100644
---- a/testcases/kernel/syscalls/fanotify/fanotify27.c
-+++ b/testcases/kernel/syscalls/fanotify/fanotify27.c
-@@ -34,7 +34,6 @@
- #define FILE_B MOUNT_PATH "/file_b"
- #define EVENT_BUF_LEN 4096
- 
--#if defined(HAVE_NAME_TO_HANDLE_AT)
- static int fanotify_fd = -1;
- static int file_fd = -1;
- static struct fanotify_fid_t victim_fid;
-@@ -153,9 +152,6 @@ static struct tst_test test = {
- 	}
- };
- 
--#else
--	TST_TEST_TCONF("System does not have required name_to_handle_at() support");
--#endif
- #else
- 	TST_TEST_TCONF("System does not have required fanotify support");
- #endif
+ #define TEST_FILE "test_file"
+ #define FOO_SYMLINK "foo_symlink"
 -- 
 2.53.0
 
