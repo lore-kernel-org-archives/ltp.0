@@ -1,61 +1,54 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABE0606A325
-	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 10:40:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JsmP6Z96
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029D0606A31A
+	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 11:11:52 +0000 (UTC)
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 210233E9C9F
-	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 11:39:59 +0100 (CET)
-Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it [217.194.8.4])
+	by picard.linux.it (Postfix) with ESMTP id A0C733E9CC4
+	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 12:11:50 +0100 (CET)
+Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it [217.194.8.2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id DF2FE3E96E8
- for <ltp@lists.linux.it>; Fri, 11 Dec 2026 11:39:43 +0100 (CET)
-Received: from mta0.migadu.com (out-123.mta0.migadu.com
- [IPv6:2001:41d0:1004:224b::7b])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ by picard.linux.it (Postfix) with ESMTPS id 25F543E5DD6
+ for <ltp@lists.linux.it>; Fri, 11 Dec 2026 12:11:35 +0100 (CET)
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com
+ [115.124.28.49])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-4.smtp.seeweb.it (Postfix) with ESMTPS id 646E61000975
- for <ltp@lists.linux.it>; Fri, 11 Dec 2026 11:39:41 +0100 (CET)
-X-Envelope-To: ltp@lists.linux.it
-DKIM-Signature: a=rsa-sha256; bh=CYRz5C04i9571rQhzI3rA2aB7YRlmsqgswaNhjmDxms=; 
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796985581; v=1; x=1797590381;
- b=JsmP6Z96bNVHD2lh72UDmgjFkO5kWUW1IqSj7aKS15Mm0ciOYAEt/e9egQNLlYLfWuxaEM+t
- kUDwZixOyOzFhnXHQMeENF0ECx5i8dN1tM4ju+dQ126zEd5omRVVre1ar6XQni7HU2IneDagBLt
- 5lyFrxkwbcRJg5edrvpYwke4=
-X-Envelope-To: ltp@lists.linux.it
-Received: by smtp.migadu.com with ESMTPS id d417a4cec8e877f7;
- Fri, 11 Dec 2026 10:39:41 +0000
-X-Mizu-Trace-ID: d417a4cec8e877f7
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 11 Dec 2026 18:39:37 +0800
-From: Li Wang <li.wang@linux.dev>
-To: Martin Doucha <mdoucha@suse.cz>
-Message-ID: <axvS6ZJy0ONpUwbS@linux.dev>
-Mail-Followup-To: Martin Doucha <mdoucha@suse.cz>,
- Avinesh Kumar <avinesh.kumar@suse.com>, yehuaisheng@open-hieco.net,
- ltp@lists.linux.it
-References: <20261209084053.376873-1-avinesh.kumar@suse.com>
- <axpw7c4wbEnOLQ7t@linux.dev>
- <f6e50ea8-990e-46fb-8e93-7b9babf60ac5@suse.cz>
+ by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 832446008CE
+ for <ltp@lists.linux.it>; Fri, 11 Dec 2026 12:11:31 +0100 (CET)
+X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07463804|-1; CH=green;
+ DM=|CONTINUE|false|;
+ DS=CONTINUE|ham_system_inform|0.0311176-0.000326259-0.968556;
+ FP=5566915921354659959|0|0|0|0|-1|-1|-1; HT=maildocker-contentspam033037071049;
+ MF=yehuaisheng@open-hieco.net; NM=1; PH=DS; RN=4; RT=4; SR=0;
+ TI=SMTPD_---.kLjvjH8_1796987486; 
+Received: from 172.18.25.140(mailfrom:yehuaisheng@open-hieco.net
+ fp:SMTPD_---.kLjvjH8_1796987486 cluster:ay29) by smtp.aliyun-inc.com;
+ Fri, 11 Dec 2026 19:11:27 +0800
+Message-ID: <34493a7b-5146-4f55-8cb3-dbf519858545@open-hieco.net>
+Date: Fri, 11 Dec 2026 19:11:26 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <f6e50ea8-990e-46fb-8e93-7b9babf60ac5@suse.cz>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+To: Martin Doucha <mdoucha@suse.cz>, Avinesh Kumar <avinesh.kumar@suse.com>,
+ ltp@lists.linux.it, li.wang@linux.dev
+References: <20261209084053.376873-1-avinesh.kumar@suse.com>
+ <axpw7c4wbEnOLQ7t@linux.dev> <f6e50ea8-990e-46fb-8e93-7b9babf60ac5@suse.cz>
+ <axvS6ZJy0ONpUwbS@linux.dev>
+Content-Language: en-US
+From: Huaisheng Ye <yehuaisheng@open-hieco.net>
+In-Reply-To: <axvS6ZJy0ONpUwbS@linux.dev>
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
 X-Virus-Status: Clean
 Subject: Re: [LTP] [PATCH] process_madvise01: Flush child's CPU before
  reclaiming its memory
@@ -68,41 +61,42 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Cc: ltp@lists.linux.it
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-> > > --- a/testcases/kernel/syscalls/process_madvise/process_madvise01.c
-> > > +++ b/testcases/kernel/syscalls/process_madvise/process_madvise01.c
-> > > @@ -43,6 +43,14 @@ static void child_alloc(void)
-> > >   	memset(*data_ptr, 'a', MEM_CHILD);
-> > > +	/*
-> > > +	 * Freshly touched folios wait in this CPU's lru_add batch and are not
-> > > +	 * on the LRU yet, so process_madvise() skips them. Its own
-> > > +	 * lru_add_drain() only flushes the caller's CPU, hence drain ours.
-> > > +	 */
-> > > +	if (madvise(*data_ptr, MEM_CHILD, MADV_COLD))
-> > > +		tst_brk(TBROK | TERRNO, "madvise(MADV_COLD) failed");
-> > > +
-> > 
-> > MADV_COLD was introduced in Linux 5.4. Since LTP supports older kernels,
-> > I initially wondered whether this needed an unsupported-advice check.
-> > 
-> > Otherwise, this improvement approach looks sensible.
-> > 
-> > Cc'ing Huaisheng (mm expert) to see if he has any further comments.
-> 
-> The test already requires kernel v5.10+ so the madvise() flag support is
-> covered there. I've also tested how x86_64 behaves with small buffer with
-> and without the madvise() call. The call does prevent the issue without
-> causing swap-out by itself.
-
-Good point, patch merged, thanks!
-
--- 
-Regards,
-Li Wang
-
--- 
-Mailing list info: https://lists.linux.it/listinfo/ltp
+CgpPbiAxMi8xMS8yMDI2IDY6MzkgUE0sIExpIFdhbmcgd3JvdGU6Cj4+Pj4gLS0tIGEvdGVzdGNh
+c2VzL2tlcm5lbC9zeXNjYWxscy9wcm9jZXNzX21hZHZpc2UvcHJvY2Vzc19tYWR2aXNlMDEuYwo+
+Pj4+ICsrKyBiL3Rlc3RjYXNlcy9rZXJuZWwvc3lzY2FsbHMvcHJvY2Vzc19tYWR2aXNlL3Byb2Nl
+c3NfbWFkdmlzZTAxLmMKPj4+PiBAQCAtNDMsNiArNDMsMTQgQEAgc3RhdGljIHZvaWQgY2hpbGRf
+YWxsb2Modm9pZCkKPj4+PiAgICAJbWVtc2V0KCpkYXRhX3B0ciwgJ2EnLCBNRU1fQ0hJTEQpOwo+
+Pj4+ICsJLyoKPj4+PiArCSAqIEZyZXNobHkgdG91Y2hlZCBmb2xpb3Mgd2FpdCBpbiB0aGlzIENQ
+VSdzIGxydV9hZGQgYmF0Y2ggYW5kIGFyZSBub3QKPj4+PiArCSAqIG9uIHRoZSBMUlUgeWV0LCBz
+byBwcm9jZXNzX21hZHZpc2UoKSBza2lwcyB0aGVtLiBJdHMgb3duCj4+Pj4gKwkgKiBscnVfYWRk
+X2RyYWluKCkgb25seSBmbHVzaGVzIHRoZSBjYWxsZXIncyBDUFUsIGhlbmNlIGRyYWluIG91cnMu
+Cj4+Pj4gKwkgKi8KPj4+PiArCWlmIChtYWR2aXNlKCpkYXRhX3B0ciwgTUVNX0NISUxELCBNQURW
+X0NPTEQpKQo+Pj4+ICsJCXRzdF9icmsoVEJST0sgfCBURVJSTk8sICJtYWR2aXNlKE1BRFZfQ09M
+RCkgZmFpbGVkIik7Cj4+Pj4gKwo+Pj4gTUFEVl9DT0xEIHdhcyBpbnRyb2R1Y2VkIGluIExpbnV4
+IDUuNC4gU2luY2UgTFRQIHN1cHBvcnRzIG9sZGVyIGtlcm5lbHMsCj4+PiBJIGluaXRpYWxseSB3
+b25kZXJlZCB3aGV0aGVyIHRoaXMgbmVlZGVkIGFuIHVuc3VwcG9ydGVkLWFkdmljZSBjaGVjay4K
+Pj4+Cj4+PiBPdGhlcndpc2UsIHRoaXMgaW1wcm92ZW1lbnQgYXBwcm9hY2ggbG9va3Mgc2Vuc2li
+bGUuCj4+Pgo+Pj4gQ2MnaW5nIEh1YWlzaGVuZyAobW0gZXhwZXJ0KSB0byBzZWUgaWYgaGUgaGFz
+IGFueSBmdXJ0aGVyIGNvbW1lbnRzLgo+PiBUaGUgdGVzdCBhbHJlYWR5IHJlcXVpcmVzIGtlcm5l
+bCB2NS4xMCsgc28gdGhlIG1hZHZpc2UoKSBmbGFnIHN1cHBvcnQgaXMKPj4gY292ZXJlZCB0aGVy
+ZS4gSSd2ZSBhbHNvIHRlc3RlZCBob3cgeDg2XzY0IGJlaGF2ZXMgd2l0aCBzbWFsbCBidWZmZXIg
+d2l0aAo+PiBhbmQgd2l0aG91dCB0aGUgbWFkdmlzZSgpIGNhbGwuIFRoZSBjYWxsIGRvZXMgcHJl
+dmVudCB0aGUgaXNzdWUgd2l0aG91dAo+PiBjYXVzaW5nIHN3YXAtb3V0IGJ5IGl0c2VsZi4KPiBH
+b29kIHBvaW50LCBwYXRjaCBtZXJnZWQsIHRoYW5rcyEKPgoKVGhpcyBwYXRjaCBsb29rcyBnb29k
+IHRvIG1lLgpSZXZpZXdlZC1ieTogSHVhaXNoZW5nIFllIDx5ZWh1YWlzaGVuZ0BvcGVuLWhpZWNv
+Lm5ldD4KCkJ1dCBjb3VsZCB0aGUgY2hpbGQgcHJvY2VzcyBtaWdyYXRlIHRvIGFub3RoZXIgQ1BV
+IGJldHdlZW4gbWVtc2V0KCkgYW5kIAptYWR2aXNlKCk/CklmIHRoYXQncyBwb3NzaWJsZSwgbWF5
+YmUgdGhlIGNoaWxkIHNob3VsZCBiZSBwaW5uZWQgdG8gYSBzaW5nbGUgQ1BVLgoKQ2hpbGQ6CiDC
+oCDCoCBzY2hlZF9zZXRhZmZpbml0eSgpwqAgwqAvLyBQaW4gY2hpbGQgdG8gYSBzaW5nbGUgQ1BV
+CiDCoCDCoCDCoCDCoCDCoCB8CiDCoCDCoCDCoCDCoCDCoCB2CiDCoCDCoCBtZW1zZXQoKcKgIMKg
+IMKgIMKgIMKgIMKgIMKgIC8vIFRvdWNoIG1lbW9yeSwgdGhlbiBmb2xpb3MgZW50ZXIgdGhpcyBD
+UFUncyAKTFJVIGJhdGNoCiDCoCDCoCDCoCDCoCDCoCB8CiDCoCDCoCDCoCDCoCDCoCB2CiDCoCDC
+oCBtYWR2aXNlKE1BRFZfQ09MRCnCoCDCoCAvLyBLZXJuZWwgY2FsbHMgbHJ1X2FkZF9kcmFpbigp
+IHRvIGRyYWluIHRoZSAKY3VycmVudCBDUFUncyBMUlUgYmF0Y2gKIMKgIMKgIMKgIMKgIMKgIHwK
+IMKgIMKgIMKgIMKgIMKgIHYKIMKgIMKgIFZlcmlmeSBtZW1vcnkgY29udGVudHMgYW5kIHN3YXBf
+YWZ0ZXIKClRoYW5rcywKSHVhaXNoZW5nIFllCgoKCi0tIApNYWlsaW5nIGxpc3QgaW5mbzogaHR0
+cHM6Ly9saXN0cy5saW51eC5pdC9saXN0aW5mby9sdHAK
