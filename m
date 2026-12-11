@@ -2,59 +2,96 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A8E606A699
-	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 08:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7400606A33A
+	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 09:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Oz9nlWo+
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=liQII4iS
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 9FB5A3E6C87
-	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 09:43:07 +0100 (CET)
-Received: from in-5.smtp.seeweb.it (in-5.smtp.seeweb.it [217.194.8.5])
+	by picard.linux.it (Postfix) with ESMTP id 385243E9C8C
+	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 10:19:17 +0100 (CET)
+Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 687343C06AD
- for <ltp@lists.linux.it>; Fri, 11 Dec 2026 09:42:52 +0100 (CET)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ by picard.linux.it (Postfix) with ESMTPS id 647863C025A
+ for <ltp@lists.linux.it>; Fri, 11 Dec 2026 10:19:01 +0100 (CET)
+Received: from mail-wm1-x331.google.com (mail-wm1-x331.google.com
+ [IPv6:2a00:1450:4864:20::331])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-5.smtp.seeweb.it (Postfix) with ESMTPS id 9A03560049F
- for <ltp@lists.linux.it>; Fri, 11 Dec 2026 09:42:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
- Content-Type; bh=LZiRH3Dx+4plNnGHwzZs2DapZpDmE4dHP85cjgpppso=;
- b=Oz9nlWo+99mzTOAPFcMTLlxocU0A0yp4PKHiV9lV/6xfmKgLZ98V/U7dzCL0vd
- dtOKAqhx9YauauT8ld0nW0zqhGh+EsehNoVjE00Lj+dw4MUEX3PR9urpszSnj+HC
- bltjCds0nU2mSytmj3QXR0c5AZFmfrtt7ihTZQ6qnuUK4=
-Message-ID: <ccddce23-666d-4a39-be8c-7da8a2e1d463@163.com>
-Date: Fri, 11 Dec 2026 16:42:27 +0800
+ by in-4.smtp.seeweb.it (Postfix) with ESMTPS id F2905100095F
+ for <ltp@lists.linux.it>; Fri, 11 Dec 2026 10:19:00 +0100 (CET)
+Received: by mail-wm1-x331.google.com with SMTP id
+ 5b1f17b1804b1-4bc1b6e4ef0so6275375e9.3
+ for <ltp@lists.linux.it>; Fri, 11 Dec 2026 01:19:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796980740; x=1797585540; darn=lists.linux.it;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=AY8pQHo82LGc6HjNi939xcDo/q47wr9An5vYB6VKzIA=;
+ b=liQII4iSZRcuAc2hhoNvXy3IDF7AZSJiKNGPAzVbQ/TQqEpa2DdAdaVU+OQ4Nre/tb
+ pExYUCMseV0DFbxQS+l21zzXgqqrjGxnvhB1NTJuzZp9ZxWXmrajG9pl0Ir4DnJBfHTP
+ +1AeFVX0XqfCTCblSd7LtZEY80W92vg2wN4f8NPjWCIl9lsopzeZapzzrn+rTqngP710
+ UFdISjcq/GCyZhItiEq7uLWOX7imrjfqFFNCOsa+pIvl01uGgPQb4BjVC+ivqFdXIJRS
+ jh4a7G70EVNTU6zY/C5Oa6aXymMYr3BFq+BMsfxuB0mRfR/S27VPVmx+7CluqmHUI6RT
+ gxGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796980740; x=1797585540;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=AY8pQHo82LGc6HjNi939xcDo/q47wr9An5vYB6VKzIA=;
+ b=0r3iwRqHiFPnzGXxM3mj8ix6+Iz8PdvHZm23WlwLgl4xIpOtt8Nkbs9JY+e61hnI9P
+ ga/Pg043CpNHxdM6AzGmYjX9Ez7yncopSTEee1tsbpWKPjmqAbxesDbuBDUbMZeEsiTc
+ 9GNfaM076gWPFtgvh7acM/nD7e0BweTqcih+7N+w77KSBtqhRMTW3l/7rnZH9ROQrq/B
+ Ds+UZpUD8GAsamUn6AX/42vyvftqC4rw5SonsSyfjgneYvtc2XzDBd62JQKj2Y0wWZTZ
+ XzA0OAhZuIjdQ4s32HAZ2ZdmmhQCa74uQliYOCSo71e+baOSv6NwB/JHAZrMkuz/IFSg
+ P+0A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF0MA8oLSMF3nI427YZAfdCPkv6JRjxtNTHv0xR14/elCbKdeMt/UEYrx0yC/ppDKmHKXI=@lists.linux.it
+X-Gm-Message-State: APuU4Z9lLl18hBcuEZxfXdujyYNQ4cpos5GlQehzjqvlZ4jfCChp+mRF
+ DwpzMk2iDzqK4ZwWUUDXkZPWSXQHDQfQ8+pQ+wlsGxnWkyKyhPHvvxwd
+X-Gm-Gg: AZFdTZcPtvDQolN0endjIRvVXg0VPyGuQyMk+ur8BzZIsRN4rYI2wKHgvjt7y67GL++
+ lQMX2PCcvTzkjBV6FRQsBIEHMIAS98AF5jqgCDdRTxOeVbGvlU6YhRXuxaYx9ckOILRsfgXyZEj
+ VyIHilm/ZuMRgjmebjeC02Jfd0RjX5/5J2gFwFbKvhGM/jhozHWu9EKXkRNEeF/WJu+QQ8lwEwx
+ gwWEatvxFg9zLg1nDxXrGQWtPOITSU5m7dxKFavSTbHxKNnU6P/EgZULjLm69oGWT+8MG+adk4t
+ 8URWJ5V4qq2Cmh087DJyy/R8AC2JLTOwOE5nM6J8CHzRHecgC3tnZffn47dTCH7g0oqrhC1hAiC
+ MJlj5pb4wDlPaDj3cnVpwYygJkNztwfodc0YmNISruv2eY1fRlVsc6hcIUDYezL+cR+dqSWHd6L
+ v+RiLfPtsOaIP9HSZKWYhvlM2mTzFYevKl4q1n/UsyN/vmzALBh2diRB4KCYw2aea7xXUBiSwzI
+ /asGVP9ZMNLcetvPYDj/7crJOQAz45Ysw52fDjDUrDRq7vNHg7xladDsM7IAWr1DuNoefCOn5m3
+ DCTYCHJsZWpVum6Eg5CwSBjHxEogFj5x2jH88D8L+Dcxgi6v1kvbb4QR0Gm97BE6rALZdowVFcP
+ 0djdglh0V0sw=
+X-Received: by 2002:a05:600c:474e:b0:4bb:6687:5386 with SMTP id
+ 5b1f17b1804b1-4bc27a1ffb6mr35235855e9.19.1796980740099; 
+ Fri, 11 Dec 2026 01:19:00 -0800 (PST)
+Received: from pevik (gw1.ms-free.net. [185.243.124.10])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc2a7ab67bsm28082735e9.13.2026.12.11.01.18.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 01:18:59 -0800 (PST)
+Date: Fri, 11 Dec 2026 10:18:57 +0100
+From: Petr Vorel <petr.vorel@gmail.com>
+To: Martin Doucha <mdoucha@suse.cz>
+Message-ID: <20261211091857.GA222709@pevik>
+References: <20261210155250.47587-1-mdoucha@suse.cz>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
- Xuewen Wang <wangxuewen@kylinos.cn>, chrubis@suse.cz, pvorel@suse.cz,
- andrea.cervesato@suse.com, li.wang@linux.dev
-References: <20261030031919.3383729-1-wangxuewen@kylinos.cn>
- <44998399-12f5-4063-aec1-92272badd8a0@kernel.org>
-From: Xuewen Wang <wangxuewen_ky@163.com>
-In-Reply-To: <44998399-12f5-4063-aec1-92272badd8a0@kernel.org>
-X-CM-TRANSID: _____wDXtiNztxtrjdYQOA--.26553S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAr45ZF45uF4DCw15Zr17trb_yoWrKrW7pr
- ZIgwnIkFyDt3sFyr1Ivws29ryrAws3JFWDXr4rC34jyan8C3s2qrWY9r1jvay8Crs3Jw40
- vrWYvF95Ar15ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRXdb8UUUUU=
-X-CM-SenderInfo: pzdqw5pxhzv0xbn1qiywtou0bp/xtbCzRWslWsbt3W9agAA3E
-X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Disposition: inline
+In-Reply-To: <20261210155250.47587-1-mdoucha@suse.cz>
+X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-5.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] [PATCH v1] madvise13: Add test for MADV_COLLAPSE
+Subject: Re: [LTP] [PATCH v3 1/2] pids.sh: Use waitpid to wait for detached
+ subprocesses
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -64,98 +101,35 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
+Reply-To: Petr Vorel <petr.vorel@gmail.com>
 Cc: ltp@lists.linux.it
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-CgrlnKggMjAyNi8xMi8xMCAxOTowMSwgVmxhc3RpbWlsIEJhYmthIChTVVNFKSDlhpnpgZM6Cj4g
-T24gMTAvMzAvMjYgMDQ6MTksIFh1ZXdlbiBXYW5nIHdyb3RlOgo+PiBBZGQgYSB0ZXN0IHZlcmlm
-eWluZyB0aGF0IE1BRFZfQ09MTEFQU0Ugc3luY2hyb25vdXNseSBjb2xsYXBzZXMKPj4gUE1ELXNp
-emVkIHdpbmRvd3Mgb2YgYmFzZSBwYWdlcyBpbnRvIFBNRC1tYXBwZWQgYW5vbnltb3VzIFRIUHMs
-Cj4+IGNvdmVyaW5nIHRoZSBlcnJvciBwYXRocyAoRUlOVkFMLCBFTk9NRU0pLCB0aGUgbm8tb3Ag
-cmFuZ2VzIGFuZCB0aGUKPj4gY2xhbXBpbmcgb2YgYSBwYWdlLWFsaWduZWQgYnV0IG5vdCBQTUQt
-YWxpZ25lZCByYW5nZS4KPj4KPj4ga2h1Z2VwYWdlZCBpcyBxdWllc2NlZCBmb3IgdGhlIGR1cmF0
-aW9uIG9mIHRoZSBydW4sIGFzIGl0IGNhbgo+PiBsZWdhbGx5IGNvbGxhcHNlIHRoZSBUSFAtZWxp
-Z2libGUgd2luZG93cyBiZWZvcmUgdGhlIHRlc3QgZG9lcy4KPj4KPj4gVGVzdGVkIG9uIHg4Nl82
-NCBhbmQgYXJtNjQsIFRIUCBzeXNmcyBtb2RlIGFsd2F5cy9tYWR2aXNlL25ldmVyOiAyOC8yOCBU
-UEFTUwo+PiBvbiA2LjYuMTYwIGFuZCA3LjMuMC1yYzMsIGluY2x1ZGluZyAxMnggLWkgMTAwIHdp
-dGgga2h1Z2VwYWdlZAo+PiBzY2FuX3NsZWVwX21pbGxpc2Vjcz0xIGFuZCBtVEhQIGVuYWJsZWQu
-Cj4+Cj4+IFNpZ25lZC1vZmYtYnk6IFh1ZXdlbiBXYW5nIDx3YW5neHVld2VuQGt5bGlub3MuY24+
-Cj4gCj4gSSB3YXMgYXNrZWQgdG8gY2hlY2sgdGhpcyBhbmQgc2luY2UgSSdtIHVuZm9ydHVuYXRl
-bHkgdG9vIGJ1c3kgd2l0aCBBSQo+IGhvdGZpeGVzLCBJIHdpbGwgZG8gdGhlIHVuc3BlYWthYmxl
-IHRoaXMgdGltZSBhbmQgcGFzdGUgdW5maWx0ZXJlZCBjbGF1ZGUKPiByZXZpZXcsIHdpdGggdGhl
-IGhvcGUgdGhhdCBpdCdzIHN0aWxsIGJldHRlciB0aGFuIG5vdGhpbmcuIEZyb20gbXkgbGltaXRl
-ZAo+IGV4cGVyaWVuY2Ugd2l0aCBMVFAgaXQncyBiZXN0IHRvIGF2b2lkIGZhbHNlIHBvc2l0aXZl
-IGZhaWx1cmVzLCBhbmQgaXQgZm91bmQKPiBzb21lIHBvc3NpYmxlLgo+IAo+IFNvcnJ5IGluIGFk
-dmFuY2UuCj4gCj4gPHNsb3A+Cj4gCj4gMSkga2h1Z2VwYWdlZCBpcyBub3QgcmVhbGx5IHF1aWVz
-Y2VkLCBvbmx5IGRlbGF5ZWQuIHNjYW5fc2xlZXBfbWlsbGlzZWNzCj4gICAgIG9mIDMwMDAwIGp1
-c3Qgc3BhY2VzIHRoZSBzY2FucyAzMCBzZWNvbmRzIGFwYXJ0LCBhbmQgdGhlIHdyaXRlIHRvIHRo
-ZQo+ICAgICBmaWxlIGl0c2VsZiB3YWtlcyBraHVnZXBhZ2VkIHVwIGZvciBhbiBpbW1lZGlhdGUg
-cGFzcy4gQSBydW4gdGhhdAo+ICAgICB0YWtlcyBsb25nZXIgdGhhbiAzMCBzZWNvbmRzIChsYXJn
-ZSAtaSwgc2xvdyBtYWNoaW5lKSBjYW4gc3RpbGwgZ2V0Cj4gICAgIGEgc2NhbiBpbiB0aGUgbWlk
-ZGxlIG9mIGFuIGl0ZXJhdGlvbi4gV2l0aCBUSFAgZW5hYmxlZCBhcyBhbHdheXMgb3IKPiAgICAg
-bWFkdmlzZSwgdHdvIGNoZWNrcyBjYW4gdGhlbiBmYWlsIHNwdXJpb3VzbHk6Cj4gCj4gICAgIC0g
-InJhbmdlIGNsYW1wZWQgdG8gYW4gZW1wdHkgc2V0IiBleHBlY3RzIDAgZm9yIHRoZSBzZWNvbmQg
-Y2xhbXAKPiAgICAgICB3aW5kb3csIHdoaWNoIGlzIGZ1bGx5IHBvcHVsYXRlZCBhbmQgVk1fSFVH
-RVBBR0UgYXQgdGhhdCBwb2ludAo+IAo+ICAgICAtICJwYXJ0aWFsIHdpbmRvdyBza2lwcGVkIGJ5
-IGNsYW1waW5nIiBleHBlY3RzIDAgZm9yIHRoZSBmaXJzdCBjbGFtcAo+ICAgICAgIHdpbmRvdywg
-d2hpY2gga2h1Z2VwYWdlZCBtYXkgY29sbGFwc2Ugd2l0aCB0aGUgZGVmYXVsdAo+ICAgICAgIG1h
-eF9wdGVzX25vbmUgb2YgNTExCj4gCj4gICAgIFRoZSByYWNlIHdpbmRvdyBpcyBuYXJyb3csIGJ1
-dCB0aGUgY29tbWl0IG1lc3NhZ2UgYW5kIHRoZSBjb21tZW50Cj4gICAgIHByb21pc2UgbW9yZSB0
-aGFuIHRoZSBrbm9iIGRlbGl2ZXJzLgo+IAo+ICAgICBPbiB2Ni4xOCBhbmQgbGF0ZXIgdGhlcmUg
-aXMgYSBwZXItcHJvY2VzcyB3YXkgdG8ga2VlcCBraHVnZXBhZ2VkIG91dAo+ICAgICB3aXRob3V0
-IGFmZmVjdGluZyBNQURWX0NPTExBUFNFOgo+IAo+IAlwcmN0bChQUl9TRVRfVEhQX0RJU0FCTEUs
-IDEsIFBSX1RIUF9ESVNBQkxFX0VYQ0VQVF9BRFZJU0VELCAwLCAwKTsKPiAKPiAgICAgSW4gdGhp
-cyBtb2RlIGtodWdlcGFnZWQgYW5kIHBhZ2UgZmF1bHRzIGxlYXZlIGFsb25lIGV2ZXJ5IFZNQSB0
-aGF0Cj4gICAgIGlzIG5vdCBWTV9IVUdFUEFHRSwgd2hpbGUgYSBmb3JjZWQgY29sbGFwc2UgaXMg
-dHJlYXRlZCBhcyBhbiBleHBsaWNpdAo+ICAgICBhZHZpY2UgYW5kIHN0aWxsIHdvcmtzLiBUaGUg
-cGxhaW4gUFJfU0VUX1RIUF9ESVNBQkxFIChmbGFncyAwKSBpcyBub3QKPiAgICAgdXNhYmxlLCBh
-cyBpdCBibG9ja3MgTUFEVl9DT0xMQVBTRSB0b28uIGtodWdlcGFnZWQga2VlcHMgd29ya2luZyBm
-b3IKPiAgICAgdGhlIHJlc3Qgb2YgdGhlIHN5c3RlbSwgc28gbm8gc3lzZnMgdHVuaW5nIGlzIG5l
-ZWRlZC4KPiAKPiAgICAgRm9yIHRoZSB0ZXN0IGl0IHdvdWxkIG1lYW46Cj4gCj4gICAgIC0gTm8g
-TUFEVl9IVUdFUEFHRSBvbiB0aGUgd2luZG93cy4gSXQgd291bGQgbWFrZSB0aGVtIGVsaWdpYmxl
-IGZvcgo+ICAgICAgIGtodWdlcGFnZWQgYWdhaW4gYW5kIE1BRFZfQ09MTEFQU0UgZG9lcyBub3Qg
-bmVlZCBpdC4KPiAKPiAgICAgLSBObyBNQURWX05PSFVHRVBBR0UgZm9yIHBvcHVsYXRpbmcgd2l0
-aCBiYXNlIHBhZ2VzIGVpdGhlci4gUGFnZQo+ICAgICAgIGZhdWx0cyBpbnN0YWxsIGJhc2UgcGFn
-ZXMgaW4gdGhpcyBtb2RlIGFscmVhZHkgKG1USFAgc2l6ZXMKPiAgICAgICBpbmNsdWRlZCkuIE5v
-dGUgdGhhdCBtYWR2aXNlIGNhbm5vdCBicmluZyBhIFZNQSBiYWNrIHRvIHRoZSBuZXV0cmFsCj4g
-ICAgICAgc3RhdGU6IG9ubHkgTUFEVl9IVUdFUEFHRSBjbGVhcnMgVk1fTk9IVUdFUEFHRSwgYW5k
-IGl0IHNldHMKPiAgICAgICBWTV9IVUdFUEFHRS4gTUFEVl9OT0hVR0VQQUdFIHdvdWxkIHN0YXkg
-b25seSBpbiB0aGUgc3VidGVzdCB0aGF0Cj4gICAgICAgY2hlY2tzIGZvciBFSU5WQUwuCj4gCj4g
-ICAgIC0gVGhlIHdpbmRvd3MgYXJlIG5vIGxvbmdlciBzcGxpdCBpbnRvIHRoZWlyIG93biBWTUFz
-IGJ5IHRob3NlCj4gICAgICAgbWFkdmlzZSBjYWxscywgc28gdGhlIHBlci1WTUEgQW5vbkh1Z2VQ
-YWdlcyBjaGVjayBuZWVkcyBhbm90aGVyCj4gICAgICAgd2F5IHRvIGlzb2xhdGUgdGhlbSwgZS5n
-LiBQUk9UX05PTkUgZ2FwcyBiZXR3ZWVuIHRoZSB3aW5kb3dzLgo+IAo+ICAgICAtIFRoZSBmbGFn
-IHdhcyBhZGRlZCBieSBjb21taXQgOWRjMjFiYmQ2MmVkICgicHJjdGw6IGV4dGVuZAo+ICAgICAg
-IFBSX1NFVF9USFBfRElTQUJMRSB0byBvcHRpb25hbGx5IGV4Y2x1ZGUgVk1fSFVHRVBBR0UiKSwg
-YW5kIG9sZGVyCj4gICAgICAga2VybmVscyByZWplY3QgYSBub24temVybyBhcmczIHdpdGggRUlO
-VkFMLiBGb3IgNi4xIC0gNi4xNyB0aGUgdGVzdAo+ICAgICAgIHdvdWxkIG5lZWQgYSBmYWxsYmFj
-aywgZWl0aGVyIHRoZSBjdXJyZW50IHNjYW5fc2xlZXBfbWlsbGlzZWNzCj4gICAgICAgYXBwcm9h
-Y2ggb3Igc2V0dGluZyAiZW5hYmxlZCIgdG8gbmV2ZXIgdmlhIC5zYXZlX3Jlc3RvcmUuIFRoZQo+
-ICAgICAgIGxhdHRlciBpcyByZWxpYWJsZSwgYXMgaXQgbWFrZXMgdGhlIGFub255bW91cyBWTUFz
-IGluZWxpZ2libGUgZm9yCj4gICAgICAga2h1Z2VwYWdlZCByZWdhcmRsZXNzIG9mIHRpbWluZywg
-YnV0IGl0IGlzIHN5c3RlbS13aWRlIGZvciB0aGUKPiAgICAgICBkdXJhdGlvbiBvZiB0aGUgdGVz
-dC4gU2luY2UgdjYuOCB0aGUgcGVyLXNpemUKPiAgICAgICBodWdlcGFnZXMtPHNpemU+a0IvZW5h
-YmxlZCBmaWxlcyBhbHNvIGhhdmUgdG8gYmUgdGFrZW4gY2FyZSBvZiwgYXMKPiAgICAgICBhIHNp
-emUgc2V0IHRvIGFsd2F5cyBvciBtYWR2aXNlIHRoZXJlIChhbmQgbm90IGluaGVyaXQpIHN0YXlz
-Cj4gICAgICAgZW5hYmxlZCBldmVuIHdpdGggdGhlIHRvcC1sZXZlbCBuZXZlci4KPiAKPiAyKSBN
-QURWX0NPTExBUFNFIGNhbiBsZWdpdGltYXRlbHkgZmFpbCB3aXRoIEVOT01FTSAoaHVnZSBwYWdl
-IGFsbG9jYXRpb24KPiAgICAgZmFpbGVkKSwgRUJVU1kgKG1lbWNnIGNoYXJnZSBmYWlsZWQpIG9y
-IEVBR0FJTiAoYSBwYWdlIHdhcyBsb2NrZWQsCj4gICAgIHBpbm5lZCBvciBub3Qgb24gdGhlIExS
-VSkuIFRoZSB0ZXN0IHJlcG9ydHMgYWxsIG9mIHRoZXNlIGFzIFRGQUlMLgo+ICAgICAubWluX21l
-bV9hdmFpbCA9IDE2IGRvZXMgbm90IGd1YXJhbnRlZSB0aGF0IGEgZnJlZSBQTUQtc2l6ZWQgcGFn
-ZSBjYW4KPiAgICAgYmUgZm91bmQgb24gYSBmcmFnbWVudGVkIG1hY2hpbmUsIHNvIGF0IGxlYXN0
-IEVOT01FTSBzaG91bGQgcHJvYmFibHkKPiAgICAgbm90IGJlIGEgZmFpbHVyZS4KPiAKPiAzKSBN
-aW5vciB0aGluZ3M6Cj4gCj4gICAgIC0gVGhlIGNvbW1lbnQgbWVudGlvbnMgaHVnZXBhZ2Vfdm1h
-X2NoZWNrKCksIHdoaWNoIGlzIGNhbGxlZAo+ICAgICAgIHRocF92bWFfYWxsb3dhYmxlX29yZGVy
-cygpIHRoZXNlIGRheXMuIFRoZSBkZXNjcmliZWQgYmVoYXZpb3IgaXMKPiAgICAgICB1bmNoYW5n
-ZWQuCj4gCj4gICAgIC0gU2V2ZXJhbCBtYWR2aXNlKCkgY2FsbHMgaW4gdGhlIGNsYW1wIHBhcnQg
-YXJlIG5vdCBjaGVja2VkLgo+IAo+ICAgICAtIFRoZSBvbmUgcGFnZSBob2xlIHB1bmNoZWQgYWZ0
-ZXIgdGhlIFdJTl9FTVBUWSB3aW5kb3cgc3RheXMgdGhlcmUKPiAgICAgICBmb3IgdGhlIGZvbGxv
-d2luZyBpdGVyYXRpb25zLiBJZiBhbnl0aGluZyBnZXRzIG1hcHBlZCBpbnRvIGl0LCB0aGUKPiAg
-ICAgICBFTk9NRU0gY2hlY2sgd291bGQgZ2V0IEVJTlZBTCBpbnN0ZWFkLgoKSGkgVmxhc3RpbWls
-LAoKCgpUaGFua3MgZm9yIHRha2luZyBhIGxvb2sgYW5kIHNoYXJpbmcgdGhlIGZlZWRiYWNrLiBJ
-J20gY2hlY2tpbmcgdGhlCgppc3N1ZXMgcmFpc2VkIGFuZCB1cGRhdGluZyB0aGUgcGF0Y2guIEkn
-bGwgc2VuZCBhIHYyIG9uY2UgaXQncyByZWFkeS4KCgoKVGhhbmtzLAoKWHVld2VuCgoKLS0gCk1h
-aWxpbmcgbGlzdCBpbmZvOiBodHRwczovL2xpc3RzLmxpbnV4Lml0L2xpc3RpbmZvL2x0cAo=
+Hi Martin,
+
+> Some test cases spawn detached processes in the test cgroups. Regular
+> wait command only reaps descendants of the calling shell. Use waitpid
+> to reap processes which regular wait cannot find.
+
+waitpid is not not part of busybox, therefore this requires util-linux.
+But since this is a fallback, I'm ok that test will not be fixed on minimal
+environments.
+
+Thanks for fixing, whole patch merged.
+
+Kind regards,
+Petr
+
+> +++ b/testcases/kernel/controllers/pids/pids.sh
+> @@ -82,6 +82,7 @@ stop_pids_tasks_path()
+>  	for i in $(cat "$path/$task_list"); do
+>  		kill -9 $i 2>/dev/null
+>  		wait $i 2>/dev/null
+> +		[ $? -eq 127 ] && waitpid -e $i 2>/dev/null
+>  	done
+>  }
+
+-- 
+Mailing list info: https://lists.linux.it/listinfo/ltp
