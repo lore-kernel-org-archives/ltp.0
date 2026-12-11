@@ -1,57 +1,114 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 029D0606A31A
-	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 11:11:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F82D606A31D
+	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 12:06:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=0eo+V7O9;
+	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LgCjZXHW;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=MGc+I/Ip;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=fbgr7dJI
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id A0C733E9CC4
-	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 12:11:50 +0100 (CET)
-Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it [217.194.8.2])
+	by picard.linux.it (Postfix) with ESMTP id CADE83E9CA3
+	for <ltp@archiver.kernel.org>; Fri, 11 Dec 2026 13:06:23 +0100 (CET)
+Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 25F543E5DD6
- for <ltp@lists.linux.it>; Fri, 11 Dec 2026 12:11:35 +0100 (CET)
-Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com
- [115.124.28.49])
+ by picard.linux.it (Postfix) with ESMTPS id 145CA3CC895
+ for <ltp@lists.linux.it>; Fri, 11 Dec 2026 13:06:08 +0100 (CET)
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 832446008CE
- for <ltp@lists.linux.it>; Fri, 11 Dec 2026 12:11:31 +0100 (CET)
-X-Alimail-AntiSpam: AC=CONTINUE; BC=0.07463804|-1; CH=green;
- DM=|CONTINUE|false|;
- DS=CONTINUE|ham_system_inform|0.0311176-0.000326259-0.968556;
- FP=5566915921354659959|0|0|0|0|-1|-1|-1; HT=maildocker-contentspam033037071049;
- MF=yehuaisheng@open-hieco.net; NM=1; PH=DS; RN=4; RT=4; SR=0;
- TI=SMTPD_---.kLjvjH8_1796987486; 
-Received: from 172.18.25.140(mailfrom:yehuaisheng@open-hieco.net
- fp:SMTPD_---.kLjvjH8_1796987486 cluster:ay29) by smtp.aliyun-inc.com;
- Fri, 11 Dec 2026 19:11:27 +0800
-Message-ID: <34493a7b-5146-4f55-8cb3-dbf519858545@open-hieco.net>
-Date: Fri, 11 Dec 2026 19:11:26 +0800
+ by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 9D5166008E5
+ for <ltp@lists.linux.it>; Fri, 11 Dec 2026 13:06:07 +0100 (CET)
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-out2.suse.de (Postfix) with ESMTPS id B52491FCE4;
+ Fri, 11 Dec 2026 12:06:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1796990767;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=bLEUBCukO7CC/Qq+VUow16HC0vs2PnzM29bpo9rYNOE=;
+ b=0eo+V7O9gvFS6lXpw5wwdQfigQ6/MjeHF3WBhN5EYgrJcSxd74BYVrLDSiqaMyijAWRevp
+ VIHBPSn5giHH+0+XIc7BbPymnSyByekqWUVPyUBnDaF+SKQa/XTrFDh2XOzUZdP0Kg40Fd
+ flRALT4shS5JFcJ5kdjEjQ8Wel+pGOo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1796990767;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=bLEUBCukO7CC/Qq+VUow16HC0vs2PnzM29bpo9rYNOE=;
+ b=LgCjZXHWLaWpJPB7SHT78AJegRsgY7JRj1lLK0PViINf0u8lExPNGXGYMdOMOE2xD41jcK
+ bkW2O9unZ0YMTnDA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+ t=1796990765;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=bLEUBCukO7CC/Qq+VUow16HC0vs2PnzM29bpo9rYNOE=;
+ b=MGc+I/IprWAM+NDQGtmSXtc2wzOc3+80fcSwEKBLMQT60J5viRxo18mSpFnCKFcjKyUJXe
+ lscGT6WTf3S8r10YUOTassd5yuoUwixnx9sfi00fqZBrGeGRCH3zojncv21kMH1PpgEmWi
+ TVIMm347TyP1KoxnWb9uqgIqylEZI9A=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+ s=susede2_ed25519; t=1796990765;
+ h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
+ cc:cc:mime-version:mime-version:content-type:content-type:
+ in-reply-to:in-reply-to:references:references;
+ bh=bLEUBCukO7CC/Qq+VUow16HC0vs2PnzM29bpo9rYNOE=;
+ b=fbgr7dJIUK66/axDi8+vo/cj8QN7TY/hpi8fwkORSbT/sUF0N/aAxg9CvOktQ2sR5yKodL
+ K9OIAsWxQQ7OZCAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 66A0D1344D;
+ Fri, 11 Dec 2026 12:06:05 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+ by imap1.dmz-prg2.suse.org with ESMTPSA id P9ZMCy3nG2sBbQAAD6G6ig
+ (envelope-from <pvorel@suse.cz>); Fri, 11 Dec 2026 12:06:05 +0000
+Date: Fri, 11 Dec 2026 13:05:48 +0100
+From: Petr Vorel <pvorel@suse.cz>
+To: Wake Liu <wakel@google.com>
+Message-ID: <20261211120548.GA582810@pevik>
+References: <20261211065850.736362-1-wakel@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Martin Doucha <mdoucha@suse.cz>, Avinesh Kumar <avinesh.kumar@suse.com>,
- ltp@lists.linux.it, li.wang@linux.dev
-References: <20261209084053.376873-1-avinesh.kumar@suse.com>
- <axpw7c4wbEnOLQ7t@linux.dev> <f6e50ea8-990e-46fb-8e93-7b9babf60ac5@suse.cz>
- <axvS6ZJy0ONpUwbS@linux.dev>
-Content-Language: en-US
-From: Huaisheng Ye <yehuaisheng@open-hieco.net>
-In-Reply-To: <axvS6ZJy0ONpUwbS@linux.dev>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+Content-Disposition: inline
+In-Reply-To: <20261211065850.736362-1-wakel@google.com>
+X-Spam-Score: -12.50
+X-Spamd-Result: default: False [-12.50 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ BAYES_HAM(-3.00)[99.99%]; NEURAL_HAM_LONG(-1.00)[-1.000];
+ MID_RHS_NOT_FQDN(0.50)[]; HAS_REPLYTO(0.30)[pvorel@suse.cz];
+ NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
+ RCVD_VIA_SMTP_AUTH(0.00)[]; ARC_NA(0.00)[];
+ MIME_TRACE(0.00)[0:+]; MISSING_XM_UA(0.00)[];
+ TO_DN_SOME(0.00)[]; RCVD_TLS_ALL(0.00)[];
+ RCPT_COUNT_TWO(0.00)[2]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+ FROM_HAS_DN(0.00)[];
+ DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+ FROM_EQ_ENVFROM(0.00)[];
+ DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:replyto,imap1.dmz-prg2.suse.org:helo]; 
+ RCVD_COUNT_TWO(0.00)[2]; REPLYTO_EQ_FROM(0.00)[]
+X-Spam-Level: 
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] [PATCH] process_madvise01: Flush child's CPU before
- reclaiming its memory
+Subject: Re: [LTP] [PATCH] connect02: Report TCONF when IPV6_ADDRFORM or
+ re-listen is rejected
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -61,42 +118,21 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Reply-To: Petr Vorel <pvorel@suse.cz>
+Cc: ltp@lists.linux.it
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-CgpPbiAxMi8xMS8yMDI2IDY6MzkgUE0sIExpIFdhbmcgd3JvdGU6Cj4+Pj4gLS0tIGEvdGVzdGNh
-c2VzL2tlcm5lbC9zeXNjYWxscy9wcm9jZXNzX21hZHZpc2UvcHJvY2Vzc19tYWR2aXNlMDEuYwo+
-Pj4+ICsrKyBiL3Rlc3RjYXNlcy9rZXJuZWwvc3lzY2FsbHMvcHJvY2Vzc19tYWR2aXNlL3Byb2Nl
-c3NfbWFkdmlzZTAxLmMKPj4+PiBAQCAtNDMsNiArNDMsMTQgQEAgc3RhdGljIHZvaWQgY2hpbGRf
-YWxsb2Modm9pZCkKPj4+PiAgICAJbWVtc2V0KCpkYXRhX3B0ciwgJ2EnLCBNRU1fQ0hJTEQpOwo+
-Pj4+ICsJLyoKPj4+PiArCSAqIEZyZXNobHkgdG91Y2hlZCBmb2xpb3Mgd2FpdCBpbiB0aGlzIENQ
-VSdzIGxydV9hZGQgYmF0Y2ggYW5kIGFyZSBub3QKPj4+PiArCSAqIG9uIHRoZSBMUlUgeWV0LCBz
-byBwcm9jZXNzX21hZHZpc2UoKSBza2lwcyB0aGVtLiBJdHMgb3duCj4+Pj4gKwkgKiBscnVfYWRk
-X2RyYWluKCkgb25seSBmbHVzaGVzIHRoZSBjYWxsZXIncyBDUFUsIGhlbmNlIGRyYWluIG91cnMu
-Cj4+Pj4gKwkgKi8KPj4+PiArCWlmIChtYWR2aXNlKCpkYXRhX3B0ciwgTUVNX0NISUxELCBNQURW
-X0NPTEQpKQo+Pj4+ICsJCXRzdF9icmsoVEJST0sgfCBURVJSTk8sICJtYWR2aXNlKE1BRFZfQ09M
-RCkgZmFpbGVkIik7Cj4+Pj4gKwo+Pj4gTUFEVl9DT0xEIHdhcyBpbnRyb2R1Y2VkIGluIExpbnV4
-IDUuNC4gU2luY2UgTFRQIHN1cHBvcnRzIG9sZGVyIGtlcm5lbHMsCj4+PiBJIGluaXRpYWxseSB3
-b25kZXJlZCB3aGV0aGVyIHRoaXMgbmVlZGVkIGFuIHVuc3VwcG9ydGVkLWFkdmljZSBjaGVjay4K
-Pj4+Cj4+PiBPdGhlcndpc2UsIHRoaXMgaW1wcm92ZW1lbnQgYXBwcm9hY2ggbG9va3Mgc2Vuc2li
-bGUuCj4+Pgo+Pj4gQ2MnaW5nIEh1YWlzaGVuZyAobW0gZXhwZXJ0KSB0byBzZWUgaWYgaGUgaGFz
-IGFueSBmdXJ0aGVyIGNvbW1lbnRzLgo+PiBUaGUgdGVzdCBhbHJlYWR5IHJlcXVpcmVzIGtlcm5l
-bCB2NS4xMCsgc28gdGhlIG1hZHZpc2UoKSBmbGFnIHN1cHBvcnQgaXMKPj4gY292ZXJlZCB0aGVy
-ZS4gSSd2ZSBhbHNvIHRlc3RlZCBob3cgeDg2XzY0IGJlaGF2ZXMgd2l0aCBzbWFsbCBidWZmZXIg
-d2l0aAo+PiBhbmQgd2l0aG91dCB0aGUgbWFkdmlzZSgpIGNhbGwuIFRoZSBjYWxsIGRvZXMgcHJl
-dmVudCB0aGUgaXNzdWUgd2l0aG91dAo+PiBjYXVzaW5nIHN3YXAtb3V0IGJ5IGl0c2VsZi4KPiBH
-b29kIHBvaW50LCBwYXRjaCBtZXJnZWQsIHRoYW5rcyEKPgoKVGhpcyBwYXRjaCBsb29rcyBnb29k
-IHRvIG1lLgpSZXZpZXdlZC1ieTogSHVhaXNoZW5nIFllIDx5ZWh1YWlzaGVuZ0BvcGVuLWhpZWNv
-Lm5ldD4KCkJ1dCBjb3VsZCB0aGUgY2hpbGQgcHJvY2VzcyBtaWdyYXRlIHRvIGFub3RoZXIgQ1BV
-IGJldHdlZW4gbWVtc2V0KCkgYW5kIAptYWR2aXNlKCk/CklmIHRoYXQncyBwb3NzaWJsZSwgbWF5
-YmUgdGhlIGNoaWxkIHNob3VsZCBiZSBwaW5uZWQgdG8gYSBzaW5nbGUgQ1BVLgoKQ2hpbGQ6CiDC
-oCDCoCBzY2hlZF9zZXRhZmZpbml0eSgpwqAgwqAvLyBQaW4gY2hpbGQgdG8gYSBzaW5nbGUgQ1BV
-CiDCoCDCoCDCoCDCoCDCoCB8CiDCoCDCoCDCoCDCoCDCoCB2CiDCoCDCoCBtZW1zZXQoKcKgIMKg
-IMKgIMKgIMKgIMKgIMKgIC8vIFRvdWNoIG1lbW9yeSwgdGhlbiBmb2xpb3MgZW50ZXIgdGhpcyBD
-UFUncyAKTFJVIGJhdGNoCiDCoCDCoCDCoCDCoCDCoCB8CiDCoCDCoCDCoCDCoCDCoCB2CiDCoCDC
-oCBtYWR2aXNlKE1BRFZfQ09MRCnCoCDCoCAvLyBLZXJuZWwgY2FsbHMgbHJ1X2FkZF9kcmFpbigp
-IHRvIGRyYWluIHRoZSAKY3VycmVudCBDUFUncyBMUlUgYmF0Y2gKIMKgIMKgIMKgIMKgIMKgIHwK
-IMKgIMKgIMKgIMKgIMKgIHYKIMKgIMKgIFZlcmlmeSBtZW1vcnkgY29udGVudHMgYW5kIHN3YXBf
-YWZ0ZXIKClRoYW5rcywKSHVhaXNoZW5nIFllCgoKCi0tIApNYWlsaW5nIGxpc3QgaW5mbzogaHR0
-cHM6Ly9saXN0cy5saW51eC5pdC9saXN0aW5mby9sdHAK
+Hi Wake Liu,
+
+Thanks for your patch, merged.
+
+FYI there was earlier patch for this, but your was better that's why I merged
+it. But could you please next time check also ML?
+
+Kind regards,
+Petr
+
+-- 
+Mailing list info: https://lists.linux.it/listinfo/ltp
