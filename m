@@ -2,95 +2,103 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF65606A31D
-	for <ltp@archiver.kernel.org>; Mon, 14 Dec 2026 08:21:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00336606A31D
+	for <ltp@archiver.kernel.org>; Mon, 14 Dec 2026 09:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lH3bEk7g
+	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=ofQz8qrH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MTO7rN/3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lists.linux.it;
+ i=@lists.linux.it; q=dns/txt; s=picard; t=1797241365; h=to : date :
+ message-id : in-reply-to : references : mime-version : subject :
+ list-id : list-unsubscribe : list-archive : list-post : list-help :
+ list-subscribe : from : reply-to : cc : content-type :
+ content-transfer-encoding : sender : from;
+ bh=j2iPEoN74n/WMUdnWasXgAXm8nUqXeaQdFdl07mH9hs=;
+ b=ofQz8qrHwKFRipnpxT8Lm/2AmbV0s9GIL3YhCn4hr3H7fPC5QFQMcCkHOv5mtyf4A/EXc
+ +puX4egtyccdamKHioOKomrL2vToYtm+jlrXBU0FLfThzV7cvpKH/5MB7/mphEswN4MF9LV
+ nAuFNNLqeat3d4DXREWOiHWrPKj5vx8=
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id D20533E9AEA
-	for <ltp@archiver.kernel.org>; Mon, 14 Dec 2026 09:21:04 +0100 (CET)
-Received: from in-6.smtp.seeweb.it (in-6.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::6])
+	by picard.linux.it (Postfix) with ESMTP id 261663E2647
+	for <ltp@archiver.kernel.org>; Mon, 14 Dec 2026 10:42:45 +0100 (CET)
+Received: from in-5.smtp.seeweb.it (in-5.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::5])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 45D1B3E2A41
- for <ltp@lists.linux.it>; Mon, 14 Dec 2026 09:20:48 +0100 (CET)
-Received: from mail-qk2-x0b.google.com (mail-qk2-x0b.google.com
- [IPv6:2607:f8b0:4864:34::b])
+ by picard.linux.it (Postfix) with ESMTPS id 3A7723E2647
+ for <ltp@lists.linux.it>; Mon, 14 Dec 2026 10:42:23 +0100 (CET)
+Received: from mail-wr1-x433.google.com (mail-wr1-x433.google.com
+ [IPv6:2a00:1450:4864:20::433])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-6.smtp.seeweb.it (Postfix) with ESMTPS id E7E621400C6C
- for <ltp@lists.linux.it>; Mon, 14 Dec 2026 09:20:47 +0100 (CET)
-Received: by mail-qk2-x0b.google.com with SMTP id
- af79cd13be357-93f1c16a058so198856685a.1
- for <ltp@lists.linux.it>; Mon, 14 Dec 2026 00:20:47 -0800 (PST)
+ by in-5.smtp.seeweb.it (Postfix) with ESMTPS id 873BA6005D4
+ for <ltp@lists.linux.it>; Mon, 14 Dec 2026 10:42:22 +0100 (CET)
+Received: by mail-wr1-x433.google.com with SMTP id
+ ffacd0b85a97d-492690dd5daso2344042f8f.1
+ for <ltp@lists.linux.it>; Mon, 14 Dec 2026 01:42:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797236447; x=1797841247; darn=lists.linux.it;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=3c8YinkawUjRp4m/LM/Hx9dNnUrZaNgt4z3954GW+CY=;
- b=lH3bEk7g/Ozh0Q3FOD21eLHFLsxTY+q/+7sEISM16yXqD9pAv5dkrvkdPZV9iZCK7T
- ruB29uFFjICh0OJS25rhjluEX9WSQyqwuTP+6s+PZI4rhf26tfTGXWb0wCmwiBzN/cOL
- 9n0KANraXZT5/92TSVXrzz2uqmNtSpiBCmW2HI+CFvM5K067qa+TLBtAwpbCaZp4xykL
- JDemOlRXwFs+DD13DcUO6GWlCbrk/USX0XpQdGRc9xz/3yIDSNv/LKObni3QniOlZiia
- 2TDPV4PnrnRjuPMcYDR6fOC1B/xtLJoicBLZKr40yM4IR95al/7OEf/QuizNkzIvE+8a
- tdTg==
+ d=suse.com; s=google; t=1797241342; x=1797846142; darn=lists.linux.it;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=mdzMwzoV05CeXWa4srmW39Gk2LlRo+QoizZfVRar6i8=;
+ b=MTO7rN/3yvqQrY6GrGCMMuRiP/Bumpw2TwoBwTMiivTF9ogqNum6LjAAEZ8EOeMq3Q
+ YbsiVwWviGYJnbfKU+UXUgS3k+gBy2hdHoIXJ3oEnclROoaq0z5Vo/MRZ9ui0nUpVecM
+ daw1DE+VQR2pWLLQ8jKHZrhvxsq4YPNiRlHH3NGeeo5in6Jct75ut8I0aaSVdsiuHN1M
+ qW2hwX9fEAlCylaEqrkAXca8cMb+EmGS9TJzfUVW5s8+eCpWyKm/j+88l94NkbLn2QAd
+ 2xYDnChRetvUiE+SMPB/SOogwI479FqXuOSSFcEr7zniB9CYG8lIpjI296fM068Qh6kP
+ SrCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797236447; x=1797841247;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=3c8YinkawUjRp4m/LM/Hx9dNnUrZaNgt4z3954GW+CY=;
- b=J4+t9PU5F26vE4QFUoYK4EWXoEJktg39d+LohJJ5Bu9/sDE00Jmc5Q/LjXlluYy0Wb
- mE8lWxcpeOy7nsJyhiGT4njnfGH+c3XG9e/opUXdtpflMtDkKJGnIZnA+UNBHbk3lW9Z
- ZD2kMU64JcfY59nMgtL8G8h9q3JnzguUZuhHtWSnCcX/ViiEO/ybVBrlIImW8UA8WGxw
- 7g9C+f1LWHnUX9u3Y4nyqV8uaTXyXUax4WXuYfpXhjlyswCNxk9rIhw90jhqmwYM9I3b
- v8Yv+IRgIcwqRelt1c4bps9MvcM0ieKNpzvSGFeGXJgP8zsJgt6YzP4uIyH35ZjssHC0
- iYMQ==
-X-Gm-Message-State: APuU4Z/ssqPCFDDWL59QI6m4ujwE+9uBqoTC72q2CVNfIY3OYkidt5w3
- fIcdUCk8UDU8RpMwq8jKId04VJ7Ou3qbTjfejy3+jwtMzXQzLs8j/CBs
-X-Gm-Gg: AZFdTZeNO1HVoO9MPPo3hM30Z6xIZmMisR+JadG/CQcXiPFlA2UmU2w9fD8RrRQ1BZv
- Lkq21eIJ3evIa78N+J8YLRk7Y6FPnIAp7hDe96kDtQKY97E7D3YsWq1MZNjS96jonUcnxbmGQog
- gcx3Ps2J2WRrAdEpFhzMaP6DIigH5UB6V8ZfrmpKMipnw/vH9v0JTCReFhZYZmHVJlPbHnUI6VA
- Q3lMDbnVDB5yu+Ft9VJLC+oDr9T0D4fhJ8+b7tQJVOD1Ro2KVpBkg0SBbVEgR2q52YzDjrofphp
- MhrvphFAnUdgeeLxfR66VyBdcn5CdmFFD1VvttFxF/AWsD6nICFfzpUhknd8GA1M32wEyV5qBd/
- Zb2i0BVwmVYzQCm2PlGxUITyGifpMxyAO/XsVdJrxkCzSSUFvH0H+Od484zKIRgD4eJksDtmiBC
- 2aSEbWDg2NWWl+r2me5vo0ghIddgLxtbUA0v3VwAFKRg86b9NKSm0x1P1uj7f3ZVfClEn6o/XUe
- hR9NRJuOpsq+PFwkfaR9Y5NouzpUPTBH7Kd4juY1FljpfQNUMxTqtbQvBMykoB1gw9zDGGb5O9Z
- KQfZM4WpwuVW6KjM7IJ3sLailntgUya29ZCe92W/Jw2lo+fiQnrB033YmDQTGqBTCj5BK/0A/yz
- RtsXJHopHiOR6cT1Yn44zB9kv6sI56GRrIK3NdTmTfsKM+zowdoixZIfWbzaKwfSwezwb4xwyWv
- ZPHFhQH/LN
-X-Received: by 2002:a05:620a:25cd:b0:949:5e26:e92c with SMTP id
- af79cd13be357-94afdf4e24dmr1227219785a.72.1797236446704; 
- Mon, 14 Dec 2026 00:20:46 -0800 (PST)
-Received: from
- runnervm5g69j.hk4rerhorxlebcqzusea32m0le.cx.internal.cloudapp.net
- ([20.161.85.130]) by smtp.gmail.com with ESMTPSA id
- 6a1803df08f44-92407c64a28sm30758586d6.34.2026.12.14.00.20.46
+ d=1e100.net; s=20260707; t=1797241342; x=1797846142;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mdzMwzoV05CeXWa4srmW39Gk2LlRo+QoizZfVRar6i8=;
+ b=ZdOO3AbPJtMxMB00My4SPPVVO/xzdF9ro3NKccnpvqJPiivrFH4g7E3ZnB93C9MnsQ
+ IaGcR60wLAXcdEcmBAjzUzYqGuGpZzorNXGhNrMU1PUss4o6rNkIReyVmbjERjVKDnQz
+ lhyrw8PL4bPmPgTBSOaMfhUFjmlM6cPiyVW4cJqs/pBiWbftTHK6J88wLVm1pcPWAGt8
+ imP2G7zbXVjB3Jerl9PpZ7VgkdFzl+Wu8ihZ6+yW69P5lGk0lWfLG3S/g6/m1SbqRlCa
+ 3a4lFiQnEFDKcFWb7/G6/rnY95Hg4qXEdLqNZvwl7C73A4Oio20MVIcAmjhgdAmt1DqX
+ TGfg==
+X-Gm-Message-State: AB4q+uG1fnyrw42OxiXF6+3pQZQNi9NGcrvY9yaDG12qwEWhNKQrG4P4
+ XJaKv3TfPiTexnJyOWbqmIlTnMm6KvkRIh+Vl09YooSqmvW9Si21vPEf4pBQBqUqQis=
+X-Gm-Gg: AZFdTZdPJDIa/XERmOlM+u4qGOati2kiZx+mAEFK7KnAHe3GPc34u+zjnNSL6vfs1V2
+ V479/OL1L10hy272Udhx50zifW1fzmJMa+EsNSfpJmlJpFPYN2FXIWk+q9qlPEv3LYRGBDDzPys
+ /PyfQzBVvuTja+8gVOm0ZuC9DNC/P2IPjZoHLZNH0fB7I5CuJ8uknUOe+GcRRK9efLOnyNScy2Q
+ DLpWk1eJGeU5VkIq4gWQdxADvC9PlN+zFznI1NRCFpybFFtrhZNQCoRB3u5yZy2D5DxGRPJMATo
+ +qJiPYKHiFTjTt5L5e8SFOHLpTEoSuB0ipx8kl1EqcLUPnZnQRfuEoWdbOxYYyAVI8m+GCPdCOE
+ Bcox2CBNBEBYRiNCJ9NA9U64c8q7CLx9pm0B9atkLOSu7KKbRKe/EoE9of0frcgyxCwRItopkFT
+ KBf2hT5Pr+Yw+8rbTIzdcHryPEpEwWb4TMGrSXfX7dV2Fam90Zm8BVbFxQHtMWs75Blj8jV/xFx
+ 74WqP0CUeoyiz7Fae57ydpltdWgkg+BVDH5RE8nt0CUkfo3m95NMF9qD3Qzp6/MPtDmu1MLTOnv
+ /bf8xLB+IK1TBHOHaU0R/N6V+4SY
+X-Received: by 2002:a5d:5d01:0:b0:4e2:96e7:3480 with SMTP id
+ ffacd0b85a97d-4e5587fe38amr10362264f8f.22.1797241341723; 
+ Mon, 14 Dec 2026 01:42:21 -0800 (PST)
+Received: from localhost ([176.114.240.8]) by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e64a1518b4sm7879658f8f.1.2026.12.14.01.42.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 00:20:46 -0800 (PST)
-From: linuxtestproject.agent@gmail.com
-To: Wei Gao <wegao@suse.com>
-Date: Mon, 14 Dec 2026 08:20:45 +0000
-Message-ID: <20261214082045.4275-1-linuxtestproject.agent@gmail.com>
+ Mon, 14 Dec 2026 01:42:21 -0800 (PST)
+To: wakel@google.com
+Date: Mon, 14 Dec 2026 10:42:20 +0100
+Message-ID: <179724133797.57441.8842099368956458814.ltpq@suse.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214015120.14848-1-wegao@suse.com>
-References: <20261214015120.14848-1-wegao@suse.com>
+In-Reply-To: <20261123123351.1496233-1-wakel@google.com>
+References: <20261119134825.294248-1-wakel@google.com>
+ <20261123123351.1496233-1-wakel@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-6.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-5.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] landlock08: Fix sporadic EADDRINUSE failures and port
- endianness
+Subject: Re: [LTP] [PATCH] lib/tst_test.c: Scale default tmpfs size with
+ filesystem block size
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -100,27 +108,112 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Cc: ltp@lists.linux.it
+From: Avinesh Kumar via ltp <ltp@lists.linux.it>
+Reply-To: Avinesh Kumar <avinesh.kumar@suse.com>
+Cc: ltp@lists.linux.it, kaleshsingh@google.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Wei,
+Hi Wake,
 
-On Mon Dec 14, 2026, Wei Gao wrote:
-> landlock08: Fix sporadic EADDRINUSE failures and port endianness
+> When .dev_min_size is not set, limit_tmpfs_mount_size() mounts tmpfs
+> with a fixed 32MB size limit. Because tmpfs allocates space in whole
+> filesystem blocks (kernel PAGE_SIZE), 32MB provides 8192 blocks with
+> 4KB pages, but only 2048 blocks with 16KB pages and 512 blocks with
+> 64KB pages.
+>
+> After commit 3c212bef5d11 ("inode01: Drop redundant 512MB dev_min_size
+> requirement"), inode01 creates 5460 non-empty files in parallel across
+> 5 workers and fails with ENOSPC on tmpfs when the kernel uses 16KB or
+> 64KB pages.
+>
+> Query the actual tmpfs block size via memfd_create() and fstatvfs()
+> (falling back to getpagesize() when unavailable) rather than deriving
+> it from getpagesize(), as the kernel page size can also differ from the
+> page size reported to userspace. Scale the default 32MB limit by
+> MAX(block_size / 4096, 1) to keep a consistent 8192-block budget across
+> all page configurations.
+>
+> Fixes: 21c8759f445f ("lib: adjust the tmpfs size according to .dev_min_size and MemAvailable")
+> Fixes: 3c212bef5d11 ("inode01: Drop redundant 512MB dev_min_size requirement")
+> Suggested-by: Avinesh Kumar <avinesh.kumar@suse.com>
+> Signed-off-by: Wake Liu <wakel@google.com>
+> ---
+> Context: https://lore.kernel.org/ltp/20261117125658.1743505-1-wakel@google.com/
+>
+>  lib/tst_test.c | 27 ++++++++++++++++++++++++++-
+>  1 file changed, 26 insertions(+), 1 deletion(-)
+>
+> diff --git a/lib/tst_test.c b/lib/tst_test.c
+> index 10ff73397..957635e02 100644
+> --- a/lib/tst_test.c
+> +++ b/lib/tst_test.c
+> @@ -1257,6 +1257,31 @@ int tst_creat_unlinked(const char *path, int flags, mode_t mode)
+>  	return fd;
+>  }
+>  
+> +/*
+> + * tmpfs allocates space in filesystem blocks (kernel PAGE_SIZE), which may
+> + * exceed 4KB or differ from the page size reported to userspace. Query the
+> + * actual tmpfs block size via memfd_create() + fstatvfs() so the default
+> + * mount size keeps an 8192-block budget across all page configurations.
+> + */
+> +static unsigned long get_tmpfs_block_size(void)
+> +{
+> +	struct statvfs st;
+> +	int fd = -1;
+> +
+> +	if (__NR_memfd_create != __LTP__NR_INVALID_SYSCALL)
+> +		fd = syscall(__NR_memfd_create, "ltp_tmpfs", 0);
+I am not sure if we need memfd probe here.
 
-Verdict - Reviewed
+> +
+> +	if (fd >= 0) {
+> +		int ret = fstatvfs(fd, &st);
+> +
+> +		SAFE_CLOSE(fd);
+> +		if (!ret && st.f_bsize > 0)
+> +			return st.f_bsize;
+> +	}
+> +
+> +	return getpagesize();
+> +}
+> +
+>  static const char *limit_tmpfs_mount_size(const char *mnt_data,
+>  		char *buf, size_t buf_size, const char *fs_type)
+>  {
+> @@ -1266,7 +1291,7 @@ static const char *limit_tmpfs_mount_size(const char *mnt_data,
+>  		return mnt_data;
+>  
+>  	if (!tst_test->dev_min_size)
+> -		tmpfs_size = 32;
+> +		tmpfs_size = 32 * MAX(get_tmpfs_block_size() / 4096, 1UL);
 
----
-Note:
+This changes the default tmpfs size for every .mount_device /
+.all_filesystems test without .dev_min_size, not only inode01. On
+64KB-page systems it grows to 512MB.
 
-The agent can sometimes produce false positives although often its
-findings are genuine. If you find issues with the review, please
-comment this email or ignore the suggestions.
+Tests that fill the filesystem now use up to 16x more RAM. For
+example, fallocate05 runs tst_fill_fs() on the mount, so with 64K
+pages it writes 512MB into tmpfs instead of 32MB.
 
-Regards,
-LTP AI Reviewer
+And the memory check below scales with it:
+
+	if ((tst_available_mem() / 1024) < (tmpfs_size * 2))
+		tst_brk(TCONF, "No enough memory for tmpfs use");
+
+It now needs 1GB of MemAvailable with 64K pages instead of 64MB. So
+this change might TCONF on smaller machines with 64KB or 16KB pages.
+
+I think we need to limit the fix to inode01.
+
+>  	else
+>  		tmpfs_size = tdev.size;
+>  
+
+--
+Avinesh
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
