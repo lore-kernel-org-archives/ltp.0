@@ -2,118 +2,95 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272DB606A32C
-	for <ltp@archiver.kernel.org>; Mon, 14 Dec 2026 07:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF65606A31D
+	for <ltp@archiver.kernel.org>; Mon, 14 Dec 2026 08:21:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=g5v7ZRaO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QWxDVMXs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lists.linux.it;
- i=@lists.linux.it; q=dns/txt; s=picard; t=1797232826; h=in-reply-to :
- references : mime-version : date : message-id : to : subject : list-id
- : list-unsubscribe : list-archive : list-post : list-help :
- list-subscribe : from : reply-to : cc : content-type :
- content-transfer-encoding : sender : from;
- bh=Intpgy1XjYHzFBJrQWaYfPxIr8zdHP/3NmzdmOOmjvE=;
- b=g5v7ZRaOWntSJgkh9QvUIpCKgYHu7Urk+peI2RsXwH6D2AkaberlIv4IqI6zDXdxl2D+c
- 4e+nTE3o5sij6oon1lXtCcETS4otmVeY1IVb2clErowvFSbKaA8EbjzI1UCYhCBLXLA5bjR
- H/l1WuFSEyNAFcJ0i6dHN53D4MMNJ/4=
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lH3bEk7g
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 6F3DC3E9AC1
-	for <ltp@archiver.kernel.org>; Mon, 14 Dec 2026 08:20:26 +0100 (CET)
-Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it [217.194.8.4])
+	by picard.linux.it (Postfix) with ESMTP id D20533E9AEA
+	for <ltp@archiver.kernel.org>; Mon, 14 Dec 2026 09:21:04 +0100 (CET)
+Received: from in-6.smtp.seeweb.it (in-6.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::6])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 11DAD3CADE8
- for <ltp@lists.linux.it>; Mon, 14 Dec 2026 08:20:06 +0100 (CET)
-Received: from mail-yx1-xb132.google.com (mail-yx1-xb132.google.com
- [IPv6:2607:f8b0:4864:20::b132])
+ by picard.linux.it (Postfix) with ESMTPS id 45D1B3E2A41
+ for <ltp@lists.linux.it>; Mon, 14 Dec 2026 09:20:48 +0100 (CET)
+Received: from mail-qk2-x0b.google.com (mail-qk2-x0b.google.com
+ [IPv6:2607:f8b0:4864:34::b])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-4.smtp.seeweb.it (Postfix) with ESMTPS id 99E761000248
- for <ltp@lists.linux.it>; Mon, 14 Dec 2026 08:20:06 +0100 (CET)
-Received: by mail-yx1-xb132.google.com with SMTP id
- 956f58d0204a3-6804a308d57so2371906d50.3
- for <ltp@lists.linux.it>; Sun, 13 Dec 2026 23:20:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797232805; cv=none;
- d=google.com; s=arc-20260327;
- b=cZQUr9RGa84eWs4OATaRJ5E8SnGUVdEwQcJmdDrfushQdu8lCntzzudydXsUcl5geD
- 5kMJiaxdfZyqqLsCFbBbEVxUGLVUGNUlRUm4P6soWi0ypaawOLX2hLLdznQzc5tkzhcv
- 7sqy7o4g4DUFEa0xzy9k9ugnegBkdReQ7S1pE57lg95zh8R23BDxXDR4AWQJhk6SlOuI
- 9OwsAxWT6GHwna5OksZhqXnlPexrapZhxq+1Ksuvv21uV1v8LfDuCg49573ebqzBQTr1
- tbn4glemFSEqVnrOSNLoASQSuE+puQ7SwLJ7IE0IzYNClVp+uOt/nFAeoKt7smXn0Dak
- YWkQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com;
- s=arc-20260327; 
- h=cc:to:subject:message-id:date:from:mime-version:references
- :in-reply-to:dkim-signature;
- bh=4LAMCIw9osWR3Stj6war66FwROjABw16a+TGkOGle4w=;
- fh=N9bUlhF3ThpKYITf0XF/maeL4tEEMgTPBOdm0GXjzqI=;
- b=BAKMT+SOuH5Vtb7R9GS77JCYlDgWa1jvn8grhUHFGbcRVXBEbb2sLwcWbbAsfNhLdD
- Kcr8lbr8Y8TjJl4jVMKdlQLk4OuRIBr+PDXthYee3ci8Gz3FW4Dia1CqJJZaNWLN5eja
- mREBnFlc9R16xUnEuDcmMDKJ4cIKj7WIxVRTFuI7aXM0pXNbkXCIqGXAjCaRLBWPbiTr
- B4YxhngtoRjf3bwr7tfQMNDkzDNnI/5N+P/fiC9+4bR5FK1pkEWLOgzXPVECUrJ0cfhc
- I5UiOM/t9+lyPpO1PTM3+L+cQilQBITP5BSdvQ2oSIQ/n4Rd5a3RmdwntTud7DYEgk/o
- O9AQ==; darn=lists.linux.it
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ by in-6.smtp.seeweb.it (Postfix) with ESMTPS id E7E621400C6C
+ for <ltp@lists.linux.it>; Mon, 14 Dec 2026 09:20:47 +0100 (CET)
+Received: by mail-qk2-x0b.google.com with SMTP id
+ af79cd13be357-93f1c16a058so198856685a.1
+ for <ltp@lists.linux.it>; Mon, 14 Dec 2026 00:20:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797232805; x=1797837605; darn=lists.linux.it;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=4LAMCIw9osWR3Stj6war66FwROjABw16a+TGkOGle4w=;
- b=QWxDVMXsBPgYAIDlDLfte8mMGjG+CQOxpIyJan/uMjJAXMOKphCMKNayGa3vs+enmt
- mA/e0h++IkVGb6FA9Q8hrUn+fah/R9HwjkItmwbe+IE1tW2KH3LBtbMBSDfBcIbUim+H
- z3RFIUGhG1dYB4XBFDSVcTOlHHOKoidmEToHmv5zRoWYLLGfmoAZDSdQdyiXazSEeEeF
- VE/Fhi1I5VRp8p3R/vMZ80/iSmhmXOinHl16+Goz1H+eOKl19Nj2b8em/gjS6nzH+Tdb
- mb2BAeMBd0LLjj6tD0woWo0VqCh7MolbEEpfiV90YFOIHEROYZmuAxcdPEWZ/M6jZOrC
- wXow==
+ d=gmail.com; s=20260707; t=1797236447; x=1797841247; darn=lists.linux.it;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=3c8YinkawUjRp4m/LM/Hx9dNnUrZaNgt4z3954GW+CY=;
+ b=lH3bEk7g/Ozh0Q3FOD21eLHFLsxTY+q/+7sEISM16yXqD9pAv5dkrvkdPZV9iZCK7T
+ ruB29uFFjICh0OJS25rhjluEX9WSQyqwuTP+6s+PZI4rhf26tfTGXWb0wCmwiBzN/cOL
+ 9n0KANraXZT5/92TSVXrzz2uqmNtSpiBCmW2HI+CFvM5K067qa+TLBtAwpbCaZp4xykL
+ JDemOlRXwFs+DD13DcUO6GWlCbrk/USX0XpQdGRc9xz/3yIDSNv/LKObni3QniOlZiia
+ 2TDPV4PnrnRjuPMcYDR6fOC1B/xtLJoicBLZKr40yM4IR95al/7OEf/QuizNkzIvE+8a
+ tdTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797232805; x=1797837605;
- h=content-type:cc:to:subject:message-id:date:from:mime-version
- :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=4LAMCIw9osWR3Stj6war66FwROjABw16a+TGkOGle4w=;
- b=YcD17f/dWk/6yFbyaqLWfC/ScWGoGn8hp8KLlEXxVNr3vFi/hmsJ5rWKtqUQ+ZX7k8
- 2FBBw6xOhcXhccFsjscQ4wNm11YI0GbVlJHoqEbdf8R8qrhlZTpCTh19PAhd0aM5GOSl
- sfDiD6WwRhpBC8oudIybeS5sZBpwSY8eEyDkHnvveZMzFM45E0fKbJJhJbcBCJbAjg0H
- v+ws9eZNltGAN476sdJt0aDdpeUavUcniyBNIt2S9YAQE3OnRqd1d2eaFshENPXegbgt
- AG717UVoylYboJeflkiVA9YISJdPOiDaXRD2+Z/mPpuceCeaTU4UnCC+wiRpc93Ff64a
- ppCA==
-X-Gm-Message-State: AB4q+uEmqvMTRGUOvbehsOv8xy1+FXViiXWlqIdTjp8+0R5ZqfMU+nY2
- Lh6eogDcwunyttzPR2yID7gQn2t6W+8o1XfTRswrQUbF5fs0Lj7I4Hjytf166UgXqPpKBmUFnHl
- ZNXL+Dbbve5mQfFFWuTaAgkPFPBHH9POAc1Q/xzg0
-X-Gm-Gg: AZFdTZep7llPH9U7YmP3p7ln61IeNYx5JFNH9Ypc0UUNWEQDE/9gyNTmQimYiRHwhGf
- JfnGsCSaCIUr/xIqblhcqjEaiC3GC45m9jWZpU9P39dzQEr9TqIU5NvLnA3/u5Tkf1LCKIUzhH3
- jXP6NKFei+BrT1RFp6gfxogJn701igFsfLZPA3GGQdPu0TtOYijtU/shWLQnPrp+ioMkBiv2U6K
- c0Roxnkq2ysf1hK4484zz8guBl3Ziuj/emiBtrNwMs5AGlc5uPKf2VWRuXPs+0u234sfCkrvwpU
- /hE68VDMCreqMHKzU8aryPCeZpLb8BpaBRvsQW6KduYmSHDrar5c7mTb/s5Ie5+X9KvT56Sl6nH
- 8HAloaQJ/EUEcrsjzTmcSF/Mi8/lGbu7izk71J48SWCa1OzbQWrCVr0fw1o4GsE4JXN7xCVH7zY
- ul76xXpu2GImX07h+zQbVMh3Rd1F4KbiFGx0h1BfJ1b2uf+LGL/iNK4IYq8o5QxTlpCwGOLahvM
- IqyvRFi99nLxXjesxKRpJONlh5N/UxitLG1AnQ=
-X-Received: by 2002:a05:690e:43d3:b0:680:6420:773e with SMTP id
- 956f58d0204a3-68067e3f8a3mr1328951d50.71.1797232804833; Sun, 13 Dec 2026
- 23:20:04 -0800 (PST)
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 14 Dec 2026 07:20:03 +0000
-In-Reply-To: <20261211120548.GA582810@pevik>
-References: <20261211065850.736362-1-wakel@google.com>
- <20261211120548.GA582810@pevik>
+ d=1e100.net; s=20260707; t=1797236447; x=1797841247;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=3c8YinkawUjRp4m/LM/Hx9dNnUrZaNgt4z3954GW+CY=;
+ b=J4+t9PU5F26vE4QFUoYK4EWXoEJktg39d+LohJJ5Bu9/sDE00Jmc5Q/LjXlluYy0Wb
+ mE8lWxcpeOy7nsJyhiGT4njnfGH+c3XG9e/opUXdtpflMtDkKJGnIZnA+UNBHbk3lW9Z
+ ZD2kMU64JcfY59nMgtL8G8h9q3JnzguUZuhHtWSnCcX/ViiEO/ybVBrlIImW8UA8WGxw
+ 7g9C+f1LWHnUX9u3Y4nyqV8uaTXyXUax4WXuYfpXhjlyswCNxk9rIhw90jhqmwYM9I3b
+ v8Yv+IRgIcwqRelt1c4bps9MvcM0ieKNpzvSGFeGXJgP8zsJgt6YzP4uIyH35ZjssHC0
+ iYMQ==
+X-Gm-Message-State: APuU4Z/ssqPCFDDWL59QI6m4ujwE+9uBqoTC72q2CVNfIY3OYkidt5w3
+ fIcdUCk8UDU8RpMwq8jKId04VJ7Ou3qbTjfejy3+jwtMzXQzLs8j/CBs
+X-Gm-Gg: AZFdTZeNO1HVoO9MPPo3hM30Z6xIZmMisR+JadG/CQcXiPFlA2UmU2w9fD8RrRQ1BZv
+ Lkq21eIJ3evIa78N+J8YLRk7Y6FPnIAp7hDe96kDtQKY97E7D3YsWq1MZNjS96jonUcnxbmGQog
+ gcx3Ps2J2WRrAdEpFhzMaP6DIigH5UB6V8ZfrmpKMipnw/vH9v0JTCReFhZYZmHVJlPbHnUI6VA
+ Q3lMDbnVDB5yu+Ft9VJLC+oDr9T0D4fhJ8+b7tQJVOD1Ro2KVpBkg0SBbVEgR2q52YzDjrofphp
+ MhrvphFAnUdgeeLxfR66VyBdcn5CdmFFD1VvttFxF/AWsD6nICFfzpUhknd8GA1M32wEyV5qBd/
+ Zb2i0BVwmVYzQCm2PlGxUITyGifpMxyAO/XsVdJrxkCzSSUFvH0H+Od484zKIRgD4eJksDtmiBC
+ 2aSEbWDg2NWWl+r2me5vo0ghIddgLxtbUA0v3VwAFKRg86b9NKSm0x1P1uj7f3ZVfClEn6o/XUe
+ hR9NRJuOpsq+PFwkfaR9Y5NouzpUPTBH7Kd4juY1FljpfQNUMxTqtbQvBMykoB1gw9zDGGb5O9Z
+ KQfZM4WpwuVW6KjM7IJ3sLailntgUya29ZCe92W/Jw2lo+fiQnrB033YmDQTGqBTCj5BK/0A/yz
+ RtsXJHopHiOR6cT1Yn44zB9kv6sI56GRrIK3NdTmTfsKM+zowdoixZIfWbzaKwfSwezwb4xwyWv
+ ZPHFhQH/LN
+X-Received: by 2002:a05:620a:25cd:b0:949:5e26:e92c with SMTP id
+ af79cd13be357-94afdf4e24dmr1227219785a.72.1797236446704; 
+ Mon, 14 Dec 2026 00:20:46 -0800 (PST)
+Received: from
+ runnervm5g69j.hk4rerhorxlebcqzusea32m0le.cx.internal.cloudapp.net
+ ([20.161.85.130]) by smtp.gmail.com with ESMTPSA id
+ 6a1803df08f44-92407c64a28sm30758586d6.34.2026.12.14.00.20.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 14 Dec 2026 00:20:46 -0800 (PST)
+From: linuxtestproject.agent@gmail.com
+To: Wei Gao <wegao@suse.com>
+Date: Mon, 14 Dec 2026 08:20:45 +0000
+Message-ID: <20261214082045.4275-1-linuxtestproject.agent@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214015120.14848-1-wegao@suse.com>
+References: <20261214015120.14848-1-wegao@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 07:20:03 +0000
-X-Gm-Features: Aa3M54qHwCfsCnm8jU0Q_n4WeZtIUcYmwLWR_LuzWfF8OnVX-YNj7mQrTzCELbY
-Message-ID: <CAOcRiAEu58zcFABRvt_NPYtii1k4HwV-R=Yqz6+c0BORhogyeQ@mail.gmail.com>
-To: Petr Vorel <pvorel@suse.cz>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-6.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] [PATCH] connect02: Report TCONF when IPV6_ADDRFORM or
- re-listen is rejected
+Subject: Re: [LTP] landlock08: Fix sporadic EADDRINUSE failures and port
+ endianness
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -123,22 +100,27 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-From: Wake Liu via ltp <ltp@lists.linux.it>
-Reply-To: Wake Liu <wakel@google.com>
 Cc: ltp@lists.linux.it
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Petr,
+Hi Wei,
 
-Thanks for reviewing and merging the patch!
+On Mon Dec 14, 2026, Wei Gao wrote:
+> landlock08: Fix sporadic EADDRINUSE failures and port endianness
 
-Sorry for missing the earlier patch -- I'll make sure to check the
-mailing list and Patchwork before sending patches next time.
+Verdict - Reviewed
 
-Thanks,
-Wake
+---
+Note:
+
+The agent can sometimes produce false positives although often its
+findings are genuine. If you find issues with the review, please
+comment this email or ignore the suggestions.
+
+Regards,
+LTP AI Reviewer
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
