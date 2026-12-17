@@ -1,114 +1,97 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62487606A32D
-	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 11:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9015D606A333
+	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 11:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j2WxNimQ;
-	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CcHQTKDn;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DhcMMN2h;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5mU6nalT
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjWUkDlB
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id E2E963E8DDC
-	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 12:20:07 +0100 (CET)
-Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it [217.194.8.4])
+	by picard.linux.it (Postfix) with ESMTP id 225DD3E8DF4
+	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 12:21:28 +0100 (CET)
+Received: from in-3.smtp.seeweb.it (in-3.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::3])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id A94AE3C02B8
- for <ltp@lists.linux.it>; Fri, 18 Dec 2026 12:19:52 +0100 (CET)
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ by picard.linux.it (Postfix) with ESMTPS id 584D63CFC40
+ for <ltp@lists.linux.it>; Thu, 17 Dec 2026 08:31:44 +0100 (CET)
+Received: from mail-pj1-x102e.google.com (mail-pj1-x102e.google.com
+ [IPv6:2607:f8b0:4864:20::102e])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-4.smtp.seeweb.it (Postfix) with ESMTPS id EC4BE100049C
- for <ltp@lists.linux.it>; Fri, 18 Dec 2026 12:19:51 +0100 (CET)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id D4FFF22469;
- Fri, 18 Dec 2026 11:19:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1797592791;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=cJgo08X4+h+v87r6PIa3RMfb60zvlaHWfLbEIZmgaZ0=;
- b=j2WxNimQzy1eG1myzwEHnQvuvijbDPafGMRxdGMvvUaeu5ZXa1vsLYHauMY0HKuc3TgUpP
- rYulxPXR8j75jSfDgPGrdjpoL4F13kjsDOaPDjtJMQ5fia/sSL/kuGGxx9T7ljyd4b6YHE
- UOHdb51QwTIWnBwcic+iaNdOKyTbTaE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1797592791;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=cJgo08X4+h+v87r6PIa3RMfb60zvlaHWfLbEIZmgaZ0=;
- b=CcHQTKDnPCFb2lrK88Jqfdu50aY62AvEzwbRY5ZQmJ3yHpM+3WwnKYX4lCINQ0ChjzMp9E
- V7xL8pzRRKOgYlAg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1797592789;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=cJgo08X4+h+v87r6PIa3RMfb60zvlaHWfLbEIZmgaZ0=;
- b=DhcMMN2hYY1549T11WMCL8ZZXsjX+b4s/bJeLPr0RSHtQY4MoVo9PzdPZB8UHU3k9lYm2G
- ZSl5FHzYMUa1WUz/JLE/x4S30QyTFjnPYi1zuW3FdcjRpiuaBuUkGv4zrnW1fuKcIslGi7
- FCljseihri1UzUda+CruWzIOySyj3rc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1797592789;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=cJgo08X4+h+v87r6PIa3RMfb60zvlaHWfLbEIZmgaZ0=;
- b=5mU6nalTzqgZWReTjyD61x7H6Y+tBoA6uoCC/gzRk0d/GK/R1RhqTGdOUpgW8tpuY1JCID
- iEwdmVfL8U9asKCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7FE4E1348F;
- Fri, 18 Dec 2026 11:19:49 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id rGXxGtUWJWt7PwAAD6G6ig
- (envelope-from <pvorel@suse.cz>); Fri, 18 Dec 2026 11:19:49 +0000
-Date: Fri, 18 Dec 2026 12:19:39 +0100
-From: Petr Vorel <pvorel@suse.cz>
-To: Wei-Chung Hsu <weihsu@google.com>, ltp@lists.linux.it
-Message-ID: <20261218111939.GA14552@pevik>
-References: <20261113190202.1446153-1-weihsu@google.com>
- <ayR7ywGdwOcHWFr1@linux.dev>
+ by in-3.smtp.seeweb.it (Postfix) with ESMTPS id 7F6131A003D4
+ for <ltp@lists.linux.it>; Thu, 17 Dec 2026 08:31:43 +0100 (CET)
+Received: by mail-pj1-x102e.google.com with SMTP id
+ 98e67ed59e1d1-3b405d8f1cfso195519a91.3
+ for <ltp@lists.linux.it>; Wed, 16 Dec 2026 23:31:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797492702; x=1798097502; darn=lists.linux.it;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=R11Y8GNgKRBeV7PXBwbZIUNe4mjuFE7lgE6CGf6ygJI=;
+ b=gjWUkDlBimmEjJXh+PZwLIUR1vtWswe70HYPIRJApfz42nCz/a0w36vEBiCa30xDlz
+ ujiipbAItVjdOBhqQYol63mn+I1ieRBeK5je5aQg54EYylYZZGggOY5MvEX+JrLEFGAw
+ lEPQ6lDYX2Ksl8pD7EWlU7JF/2bkVsNL33Y+s0angEMQB7AebsNqZpVw8Cg4Ysae1ji6
+ TUuWpr2lZW0ZJgKmFPby3Dv8Q/vSTTv2nad6n0pT5lHrtjXTMQ17eWP/fFqkYOu2rBv1
+ 9F5s4BUQGUejZPwVp2joOP2uClK1r6/a8eh6AwGiLm13zQr31X7VyVv/bn9D3QnvDcor
+ 1rgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797492702; x=1798097502;
+ h=content-transfer-encoding:content-type:mime-version:references
+ :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=R11Y8GNgKRBeV7PXBwbZIUNe4mjuFE7lgE6CGf6ygJI=;
+ b=l2WYE7q+Pzy2lfea9+IDMz0o2PbAEnk5CSmo4lFplT5qvcKf7rWEWTVs827Z+EP8d2
+ osBB31cdAS/jZaRfKWTgjCIUYWqb9LKa831/G61MnhrLKUaNgjQjf5kRILoha09WcTrC
+ Pb48e63M0qYOwra1AhYrI+xLep6NGwxbuP3TQiML2QzqAhHtSLbtnZN7y3wDZZpXdVBH
+ 2Si/agxQ0KSigUMo76x5B29+KXxBJsmbzIQRTYd8/yhSl38dUoCviRGcsSK3V0Lp9cBl
+ 7l/MCb6uO+xLWKDfbEYArcof8gQjaeV0o+GCWdKhGg6JCBZ1bJoa+EdubwWMYEPYL77W
+ wLFA==
+X-Gm-Message-State: AB4q+uFA8JNuRiA7HZ+bUgcZ0xrtSyf3kBr5FrYa/cMBVgjGOYocynfl
+ dfGNNhP6wWNNH+y2jgydgu9YVhE/rR4ng9AUe8mMJqNNcsaRMJvF+qgmLfygfj1LUQ==
+X-Gm-Gg: AZFdTZfFGAdPerIhQ5qWQ9rA/8TYcrsjLgXQfMrs8wA7qcuK7VvqqUacPghrJArszDz
+ M7jS/S+2bq3R/+4Eq2FtdIFZGwZyPzp74mPs5mKoA53EsKKBHhbr14nC5bFSBHcTruPgYqjhhIC
+ rXl6nUceD2lek1qhzBEaxrVutV3aBQG7UbxLvS99/FG7yhpDsaKOIdSG7NGwItATgieQHjjMV7M
+ PAEgWignzYBU3nuBZyjVJmPBI+16sN+PZ5JhFvTasavfTQOVHiebpTEOYuRyEaPd5Gcmy3QeqgR
+ Rjo2XoZ/2jWAjJfC3MjE0KEZhIHofwIlxFbU6f+e6rnYeqJQfIfjC9d8aSRt/KXaZBmUH+LUmnl
+ PL3ywrrYq3z0UNRvuIjdeQA1v7GgwlgmAizIj1Kl3tTIu4su5wc2Q2S52cuakxrXS3WuQdq3iR6
+ 0gtI+eKfBHYKrkdA2eVEEYr7PEzXvMisqh5+YlgsYnkGjV6MnzfP5cQYnQ2u3u0137oDBoi6oHi
+ V8SIT4nunPR4+CXmFLNMp3krbaMsgM9PuqlWQlX1kQGIhyxx3o1oerTwcBfgfltU7NjfLHKWj9n
+ vyKhnqQp7z6dV1PwMelc690TvBoEIGklhs1sMYTk5rop+WuXJPo4d7K6hnFUQQ==
+X-Received: by 2002:a17:90a:e7cd:b0:3b9:5cd4:1ecd with SMTP id
+ 98e67ed59e1d1-3b97019ede9mr712395a91.37.1797492701628; 
+ Wed, 16 Dec 2026 23:31:41 -0800 (PST)
+Received: from localhost.localdomain ([185.220.238.41])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8ef7a59e2adsm7244405b3a.48.2026.12.16.23.31.39
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 16 Dec 2026 23:31:41 -0800 (PST)
+From: Wang Yibo <szwyb123@gmail.com>
+X-Google-Original-From: Wang Yibo <wangyibo@kylinos.cn>
+To: ltp@lists.linux.it
+Date: Thu, 17 Dec 2026 15:31:36 +0800
+Message-Id: <20261217073136.1409896-1-wangyibo@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261216165141.GA84503@pevik>
+References: <20261215094148.1069245-1-wangyibo@kylinos.cn>
+ <ayJrWpiPKv5oYS9Y@yuki.lan> <20261216165141.GA84503@pevik>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <ayR7ywGdwOcHWFr1@linux.dev>
-X-Spamd-Result: default: False [-16.50 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- REPLY(-4.00)[]; BAYES_HAM(-3.00)[100.00%];
- NEURAL_HAM_LONG(-1.00)[-1.000]; MID_RHS_NOT_FQDN(0.50)[];
- HAS_REPLYTO(0.30)[pvorel@suse.cz];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- RCVD_VIA_SMTP_AUTH(0.00)[]; ARC_NA(0.00)[]; TO_DN_SOME(0.00)[];
- MIME_TRACE(0.00)[0:+]; MISSING_XM_UA(0.00)[];
- RCVD_TLS_ALL(0.00)[]; RCPT_COUNT_THREE(0.00)[4];
- FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
- DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
- DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:replyto]; 
- RCVD_COUNT_TWO(0.00)[2]; TO_MATCH_ENVRCPT_ALL(0.00)[];
- REPLYTO_EQ_FROM(0.00)[]
-X-Spam-Score: -16.50
-X-Spam-Level: 
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_INVALID,DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-3.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] [PATCH] lib/tst_fd: Check for __LTP__NR_INVALID_SYSCALL
- before raw syscall()
+X-Mailman-Approved-At: Fri, 18 Dec 2026 12:21:13 +0100
+Subject: Re: [LTP] [RFC PATCH] refluxfs: require a minimum number of race
+ iterations
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -118,66 +101,86 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Reply-To: Petr Vorel <pvorel@suse.cz>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-> Wei-Chung Hsu via ltp wrote:
-
-> > +#define tst_fd_syscall(NR, ...) ({ \
-> > +	intptr_t tst_ret; \
-> > +	if ((NR) == __LTP__NR_INVALID_SYSCALL) { \
-> > +		errno = ENOSYS; \
-> > +		tst_ret = -1; \
-> > +	} else { \
-> > +		tst_ret = syscall((NR), ##__VA_ARGS__); \
-> > +	} \
-> > +	tst_ret; \
-> > +})
-
-> Rather than redefining a nearly identical macro in lib/tst_fd.c,
-> I would recommend splitting the existing tst_syscall() into
-> two layers:
-
-+1
-
->   tst_syscall_nobrk(): handles invalid syscall numbers without
->                        terminating the test.
-
->   tst_syscall(): reuses tst_syscall_nobrk() and preserves the
->                  original ENOSYS termination logic.
-
-> Something maybe like:
-
-> #define tst_syscall_nobrk(NR, ...) ({ \
->         intptr_t tst_ret; \
->         if ((NR) == __LTP__NR_INVALID_SYSCALL) { \
->                 errno = ENOSYS; \
->                 tst_ret = -1; \
->         } else { \
->                 tst_ret = syscall((NR), ##__VA_ARGS__); \
->         } \
->         tst_ret; \
-> })
-
-> #define tst_syscall(NR, ...) ({ \
->         intptr_t tst_ret = tst_syscall_nobrk(NR, ##__VA_ARGS__); \
->         if (tst_ret == -1 && errno == ENOSYS) { \
->                 TST_SYSCALL_BRK__(NR, #NR); \
->         } \
->         tst_ret; \
-> })
-
-> then you can:
-
-> -       fd->fd = syscall(__NR_pidfd_open, getpid(), 0);
-> +       fd->fd = tst_syscall_nobrk(__NR_pidfd_open, getpid(), 0);
-
-Looks nice, Wei-chung Hsu, please send v2.
-
-Kind regards,
-Petr
-
--- 
-Mailing list info: https://lists.linux.it/listinfo/ltp
+SGkgQ3lyaWwsIFBldHIsCgpUaGFua3MgYSBsb3QgdG8gYm90aCBvZiB5b3UgZm9yIHRoZSByZXZp
+ZXcuIExldCBtZSBhbnN3ZXIgcG9pbnQgYnkKcG9pbnQgYW5kIGRlc2NyaWJlIHdoYXQgdjIgd2ls
+bCBkby4KCjEuIFJlc3VsdCBjb2RlIGZvciAibm90IGVub3VnaCBpdGVyYXRpb25zIgoKICAgV2Ug
+cGxhbiB0byBmb2xsb3cgQ3lyaWwncyBzdWdnZXN0aW9uIGFuZCB1c2UgVFdBUk4uIE91ciByZWFz
+b25pbmc6CiAgIHRoZSB0ZXN0IGl0c2VsZiBydW5zIHRvIGNvbXBsZXRpb24sIG5vdGhpbmcgaXMg
+bWlzc2luZyBmcm9tIHRoZQogICBjb25maWd1cmF0aW9uLCBidXQgdGhlIHJ1bnRpbWUgYnVkZ2V0
+IGFsbG93ZWQgdG9vIGZldyByYWNlCiAgIGl0ZXJhdGlvbnMgZm9yIHRoZSByZXN1bHQgdG8gYmUg
+Y29uY2x1c2l2ZS4gVGhhdCBtYXRjaGVzIHRoZSBUV0FSTgogICBzZW1hbnRpY3MgKCJzb21ldGhp
+bmcgdGhhdCBpcyBzdXBwb3NlZCB0byBiZSB3b3JraW5nIGlzIGJyb2tlbiBidXQKICAgdGhlIHRl
+c3QgY2FuIHNvbWVob3cgY29udGludWUiKSBiZXR0ZXIgdGhhbiB0aGUgYWx0ZXJuYXRpdmVzOgoK
+ICAgLSBUQ09ORiBpcyBmb3Igc2tpcHBlZCBydW5zIHdoZXJlIG9wdGlvbmFsIGZ1bmN0aW9uYWxp
+dHkgb3IKICAgICBjb25maWd1cmF0aW9uIGlzIG1pc3NpbmcgKGUuZy4gbm8gcmVmbGluayBzdXBw
+b3J0KTsgaGVyZSBub3RoaW5nCiAgICAgaXMgbWlzc2luZywgdGhlIG1hY2hpbmUgd2FzIHNpbXBs
+eSB0b28gc2xvdyBmb3IgdGhlIGJ1ZGdldC4KICAgLSBURkFJTCB3b3VsZCBjbGFpbSB0aGUga2Vy
+bmVsIGlzIHZ1bG5lcmFibGUgd2l0aG91dCBoYXZpbmcKICAgICBkZXRlY3RlZCBhbnkgY29ycnVw
+dGlvbiwgd2hpY2ggaXMgdGhlIGZhbHNlIHBvc2l0aXZlIFBldHIKICAgICBtZW50aW9uZWQuCiAg
+IC0gVEJST0sgYWJvcnRzIHRoZSB0ZXN0IGFuZCBpcyBtZWFudCBmb3IgdW5leHBlY3RlZCBicmVh
+a2FnZSwKICAgICB3aGljaCBpcyB0b28gc3Ryb25nIGZvciBhIHNob3J0LWJ1dC1oZWFsdGh5IHJ1
+bi4KCiAgIFBldHIsIEkgdW5kZXJzdGFuZCB5b3VyIHByZWZlcmVuY2UgZm9yIGF0IGxlYXN0IFRD
+T05GOyB0aGUKICAgZGlmZmVyZW5jZSB3ZSBzZWUgaXMgdGhhdCBUQ09ORiB3b3VsZCBtYXJrIHRo
+ZSBydW4gYXMgInNraXBwZWQsCiAgIHVuc3VwcG9ydGVkIGNvbmZpZ3VyYXRpb24iLCB3aGlsZSBU
+V0FSTiBrZWVwcyBpdCB2aXNpYmxlIGFzICJyYW4sCiAgIGJ1dCBpbmNvbmNsdXNpdmUiLiBBIHdh
+cm5pbmctb25seSBydW4gc3RpbGwgZXhpdHMgbm9uLXplcm8gKHRoZQogICBUV0FSTiBiaXQgaW4g
+dGhlIGV4aXQgY29kZSksIHNvIHRoZSBpbXBvcnRhbnQgcHJvcGVydHkgaXMga2VwdDogYQogICBz
+bG93IG1hY2hpbmUgY2Fubm90IHNpbGVudGx5IHBhc3MgYSB2dWxuZXJhYmxlIGtlcm5lbC4gSWYg
+eW91IGJvdGgKICAgc3RpbGwgcHJlZmVyIFRDT05GIHdlIGFyZSBoYXBweSB0byBkaXNjdXNzIGl0
+IGZ1cnRoZXIuCgogICBEZXRlY3RlZCBjb3JydXB0aW9uIHdpbGwgb2YgY291cnNlIHN0aWxsIHJl
+cG9ydCBURkFJTCBpbW1lZGlhdGVseSwKICAgYW5kIGEgcnVuIHRoYXQgY29tcGxldGVzIHRoZSBp
+dGVyYXRpb24gdGFyZ2V0IHdpdGhvdXQgY29ycnVwdGlvbgogICByZXBvcnRzIFRQQVNTIHdpdGgg
+dGhlIGV4ZWN1dGVkIGxvb3AgY291bnQuCgoyLiBMb29wIGNvbnRyb2w6IHJ1bnRpbWUgKyBpdGVy
+YXRpb24gdGFyZ2V0IGluc3RlYWQgb2YgYSBmaXhlZCBmbG9vcgoKICAgdjIgZHJvcHMgdGhlIE1J
+Tl9MT09QUyBmbG9vciBhbmQgdXNlcyB0aGUgc3RhbmRhcmQgcGF0dGVybjoKICAgLnJ1bnRpbWUg
+c3RheXMgYXQgMTgwIHMgYW5kIHRoZSBsb29wIGlzIGFkZGl0aW9uYWxseSBib3VuZGVkIGJ5CiAg
+IHBhaXIuZXhlY19sb29wcywgc2V0IGluIHNldHVwKCkgYmVmb3JlIHRzdF9menN5bmNfcGFpcl9p
+bml0KCksIGFzCiAgIGN2ZS0yMDE0LTAxOTYgZG9lcy4gVGhlIGxvb3Agc3RheXMKCiAgICAgICB3
+aGlsZSAodHN0X2Z6c3luY19ydW5fYSgmcGFpcikpCgogICB3aGljaCBQZXRyIHByZWZlcnMgb3Zl
+ciB0aGUgYXR0ZW1wdHMtc3R5bGUgbG9vcGluZyBpbiBnaG9zdGxvY2suYywKICAgYW5kIHRzdF9m
+enN5bmNfcnVuX2EoKSBzdG9wcyBvbiB3aGljaGV2ZXIgbGltaXQgaXMgaGl0IGZpcnN0LgoKICAg
+V2UgcGxhbiAyMDAwMCBpdGVyYXRpb25zIGFzIHRoZSB0YXJnZXQ6IGl0IGlzIGFib3ZlIGV2ZXJ5
+IGhpdCBwb2ludAogICB3ZSBvYnNlcnZlZCAoODMsIDYyNywgfjgyMDAsIDExMzQ1KSwgcmVhY2hh
+YmxlIHdpdGhpbiBhIGZldyBzZWNvbmRzCiAgIGV2ZW4gb24gc2xvdyBtYWNoaW5lcywgYW5kIGl0
+IGxldHMgZmFzdCBtYWNoaW5lcyBmaW5pc2ggZWFybHkKICAgaW5zdGVhZCBvZiBidXJuaW5nIHRo
+ZSB3aG9sZSBidWRnZXQuIFdlIGFyZSBoYXBweSB0byBhZGp1c3QgaXQKICAgKGUuZy4gNTAwMDAg
+bGlrZSBjdmUtMjAxNC0wMTk2KSBpZiB5b3UgcHJlZmVyIGEgbGFyZ2VyIG1hcmdpbi4KCiAgIEZv
+ciBzbG93IG1hY2hpbmVzIHdlIHdpbGwgcmVseSBvbiBMVFBfUlVOVElNRV9NVUwgdG8gZ2l2ZSB0
+aGUgdGVzdAogICBtb3JlIHRpbWUgcmF0aGVyIHRoYW4gaW5jcmVhc2luZyB0aGUgdGltZW91dCwg
+YW5kIOKAlCB0aGFua3MgZm9yIHRoZQogICBzdWdnZXN0aW9uLCBQZXRyIOKAlCB0aGUgd2Fybmlu
+ZyBtZXNzYWdlIHdpbGwgbWVudGlvbiBMVFBfUlVOVElNRV9NVUwKICAgc28gdXNlcnMga25vdyBo
+b3cgdG8gZ2V0IGEgY29uY2x1c2l2ZSBydW4sIGUuZy46CgogICAgICAgVFdBUk46IE9ubHkgMTA3
+NDcgbG9vcHMgcmFuIHdpdGhpbiB0aGUgcnVudGltZSBidWRnZXQgKDwgMjAwMDApLAogICAgICAg
+ICAgICAgIG5vdCBlbm91Z2ggdG8gcHJvdmUgdGhlIGZpeDsgY29uc2lkZXIgcmFpc2luZwogICAg
+ICAgICAgICAgIExUUF9SVU5USU1FX01VTAoKMy4gUmFjZXJzOiBrZWVwIHRoZSB0d28tdGhyZWFk
+IGZ6c3luYyBkZXNpZ24KCiAgIHYyIGtlZXBzIHRoZSBjdXJyZW50IHR3by10aHJlYWQgZnpzeW5j
+IGRlc2lnbiwgYXMgQ3lyaWwgc3VnZ2VzdGVkLgogICBQZXRyLCB0aGFua3MgZm9yIHRoZSBjb3Jy
+ZWN0aW9uIHRoYXQgZnpzeW5jIGlzIG5vdCBsaW1pdGVkIHRvIHR3bwogICB0aHJlYWRzOyBzdGls
+bCwgYSBtdWx0aS10aHJlYWRlZCByYWNlciBwbHVzIHRoZSBiYWNrZ3JvdW5kIGxvZwogICBwcmVz
+c3VyZSBoZWxwZXIgd291bGQgbmVlZCBwZXItQ1BVL3N0b3JhZ2Ugc2NhbGluZyB0byByYWNlCiAg
+IGNvcnJlY3RseSBhY3Jvc3Mgc3lzdGVtcywgYW5kIHdlIGFncmVlIGl0IGdldHMgbXVjaCBtb3Jl
+CiAgIGNvbXBsaWNhdGVkIHRoYW4gaXQgaXMgd29ydGggaGVyZS4gSWYgYWxpZ25tZW50IHR1cm5z
+IG91dCB0byBiZQogICBwb29yIG9uIHNsb3cgbWFjaGluZXMsIHdlIHdpbGwgbG9vayBhdCB0aGUg
+ZXhpc3RpbmcgZnpzeW5jCiAgIGNhbGlicmF0aW9uIGtub2JzIChtaW5fc2FtcGxlcywgbWF4X2Rl
+dl9yYXRpbywgZGVsYXkgYmlhcykgYW5kCiAgIGJhY2sgYW55IGNoYW5nZSB3aXRoIEEvQiBkYXRh
+LgoKNC4gSW1wYWN0IGRlbW9uc3RyYXRpb24KCiAgIEFncmVlZCB3aXRoIGJvdGggb2YgeW91OiB0
+aGUgdGVzdCBzdGF5cyBjb3JydXB0aW9uLWRldGVjdGlvbiBvbmx5LgogICBUaGUgcHJpdmlsZWdl
+LWVzY2FsYXRpb24gZGVtbyByZW1haW5zIGEgZG93bnN0cmVhbSBQb0MgYW5kIGlzIG5vdAogICBw
+YXJ0IG9mIHRoZSBwYXRjaC4KCkEvQiBldmlkZW5jZSByZWNhcCAoc2FtZSBtYWNoaW5lLCBzYW1l
+IExUUCBidWlsZCwgdnVsbmVyYWJsZSA0LjE5CmFhcmNoNjQsIHJ1bnRpbWUgcmVkdWNlZCB0byAy
+IHMgd2l0aCAtSSAyLCBmb3VyIHJ1bnMgcGVyIHZlcnNpb24pOiB0aGUKY3VycmVudCB1cHN0cmVh
+bSBjb2RlIHJlcG9ydGVkIFRQQVNTIGluIDMgb2YgNCBydW5zICh0aGUgcmFjZSBoaXQgb25seQpv
+bmNlLCBhdCBsb29wIDYyNyk7IHdpdGggaXRlcmF0aW9uIGFjY291bnRpbmcgdGhlIHNhbWUgcnVu
+cyByZXBvcnQgYQp3YXJuaW5nIG9yIFRGQUlMIGluc3RlYWQgKGUuZy4gb25seSAxMDc0NyBsb29w
+cyByYW4sIGJlbG93IHRoZSB0YXJnZXQpLgpGb3IgcmVmZXJlbmNlLCB3aXRoIHRoZSBkZWZhdWx0
+IDE4MCBzIGJ1ZGdldCBhIHZ1bG5lcmFibGUgNS40LWJhc2VkCmtlcm5lbCBoaXQgY29ycnVwdGlv
+biBhcm91bmQgaXRlcmF0aW9uIDgyMDAsIHdoaWxlIGEgZml4ZWQga2VybmVsCmNvbXBsZXRlZCBh
+Ym91dCA2MDAwMDAgaXRlcmF0aW9ucy4KCnYyIHdpbGwgYmUgcmViYXNlZCBvbiBjdXJyZW50IG1h
+c3RlciBhbmQgc2VudCBhcyBhIGZvcm1hbCBbUEFUQ0ggdjJdCm9uY2UgeW91IGFyZSBoYXBweSB3
+aXRoIHRoZSBkaXJlY3Rpb24uCgpUaGFua3MsCldhbmcgWWlibyA8d2FuZ3lpYm9Aa3lsaW5vcy5j
+bj4KCi0tIApNYWlsaW5nIGxpc3QgaW5mbzogaHR0cHM6Ly9saXN0cy5saW51eC5pdC9saXN0aW5m
+by9sdHAK
