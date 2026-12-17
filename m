@@ -2,89 +2,92 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD4F606A323
-	for <ltp@archiver.kernel.org>; Thu, 17 Dec 2026 14:40:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF734606A329
+	for <ltp@archiver.kernel.org>; Thu, 17 Dec 2026 15:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=URjVBlXJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Jldbo4Cs
+	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=fTnw7z/5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ix/ogEH0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lists.linux.it;
- i=@lists.linux.it; q=dns/txt; s=picard; t=1797518457; h=date :
+ i=@lists.linux.it; q=dns/txt; s=picard; t=1797519609; h=date :
  in-reply-to : mime-version : references : message-id : to : subject :
  list-id : list-unsubscribe : list-archive : list-post : list-help :
  list-subscribe : from : reply-to : cc : content-type :
  content-transfer-encoding : sender : from;
- bh=MC0u3cC9QrKpLVICeBRKWtznfWlVmVtJDpe1A92LQWg=;
- b=URjVBlXJK+/2E8gmBpRua942JeXf8y3QXmOfy/Cu3SDF7FNBvO7Oh5/k2+83b2NlgWJhk
- LK7V5NuMQ53sWMuVA6cHsyAdJqhSbouUCNulrzrNmhPKL8tMyX6POBME3HDyyRwm1NklHoo
- K2JliMwDKMQZoJrDj5Dbj9cs73m7Z9g=
+ bh=Mf+76f3LXEKaTBgOli/67GeyQfu2C2piemSqyZCiiyo=;
+ b=fTnw7z/50XQZa6hjC0f/tZpOmyTMy/wwV5jAm/J5Km9Zw0nbr2VRTeIYkB5cI+td6zbvD
+ GO9kl7ZMpOh2oJ6Q2haPOQpEcTUFhdRHEt+fN3000WgsDUR3ocmSzvPo5vdi8YUpHqXho5K
+ ImgwgLc8lDEdIttubAlnFH4FWMPRTTg=
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id CAD703EA142
-	for <ltp@archiver.kernel.org>; Thu, 17 Dec 2026 15:40:57 +0100 (CET)
-Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it [217.194.8.4])
+	by picard.linux.it (Postfix) with ESMTP id 272683E9C2D
+	for <ltp@archiver.kernel.org>; Thu, 17 Dec 2026 16:00:09 +0100 (CET)
+Received: from in-3.smtp.seeweb.it (in-3.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::3])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 167A43E8E26
- for <ltp@lists.linux.it>; Thu, 17 Dec 2026 15:40:36 +0100 (CET)
-Received: from mail-pf1-x447.google.com (mail-pf1-x447.google.com
- [IPv6:2607:f8b0:4864:20::447])
+ by picard.linux.it (Postfix) with ESMTPS id 76F3D3E8E26
+ for <ltp@lists.linux.it>; Thu, 17 Dec 2026 15:59:47 +0100 (CET)
+Received: from mail-pj1-x1048.google.com (mail-pj1-x1048.google.com
+ [IPv6:2607:f8b0:4864:20::1048])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-4.smtp.seeweb.it (Postfix) with ESMTPS id 855EB1000289
- for <ltp@lists.linux.it>; Thu, 17 Dec 2026 15:40:36 +0100 (CET)
-Received: by mail-pf1-x447.google.com with SMTP id
- d2e1a72fcca58-8e1b177df04so687865b3a.0
- for <ltp@lists.linux.it>; Thu, 17 Dec 2026 06:40:36 -0800 (PST)
+ by in-3.smtp.seeweb.it (Postfix) with ESMTPS id 0DF1F1A00A42
+ for <ltp@lists.linux.it>; Thu, 17 Dec 2026 15:59:46 +0100 (CET)
+Received: by mail-pj1-x1048.google.com with SMTP id
+ 98e67ed59e1d1-3b42ebf632cso785409a91.2
+ for <ltp@lists.linux.it>; Thu, 17 Dec 2026 06:59:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=google.com; s=20260707; t=1797518435; x=1798123235; darn=lists.linux.it;
+ d=google.com; s=20260707; t=1797519585; x=1798124385; darn=lists.linux.it;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=F0OTfFiziz2Pfhz00oW2P+lHz1M1rdojzCk6rB9KrNY=;
- b=Jldbo4CsTU15mXxKVyILlvO5MJAB2Wuk7lq+3VpM3ESEgK+4aYkV3WZETdRR46+ocd
- WNOKDwW/XAHiQyTv6F2J9cIumhtJHaRR1HVuf1PxVDrBLv8W/Ld4Ai/qMCEGSyimE6D9
- mmr+ISCOTfIvf/oJ0SlZQQs1DP+BkpY2qB0vyI6KTr2DlOwaN1CYGmWIjeOQ2ZhPTniy
- Q6Ryr0zCiS4yZAfrQznfvp4AxJc3sLJm3Mr07T6+jNwzrzanHScp1kNQpUZQwqgrWfJZ
- Val+o7JxyvohtDb4cnlSJyfd7q4TZPsPmMFp7akxUfrwQduVAhG71z+LEnct+uWAOnju
- SlUQ==
+ :content-type; bh=RDoK/w+m1nXbMXSQTpeDsnUQrvSL8GR84Nlc+udoDG8=;
+ b=ix/ogEH0cadsWSToFAbvOsyt/6oSBZLThbY8kR8hVsJ67plY4Er+nfHRt/Oq2fUq5u
+ BT3pKt0y9i5TskOpSKXlTn1RAENnEUK8gUufnqZ3681jCnm6WWPDLl9ufrmtGDvbJkNq
+ IY8WRrx7YqRAeDJfwAvT1gZZ0h5fYCcFpwPJtO/9ZZvm18QYilaNnWvGXlN3+IvqEnGr
+ QzGbQkqTc6sBJLGCpzkNXR+UbR3LjvdPWWhg/nPD+71wA2iXf2Vgi4gmcl/AU8kRuJm2
+ yc5nQhrc8iWfmqu+eWm4EMJgMmtwQcHw+wfUZgOLXb16msXfbMBvOGwgQnuncRfRrmnw
+ imqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797518435; x=1798123235;
+ d=1e100.net; s=20260707; t=1797519585; x=1798124385;
  h=content-type:cc:to:from:subject:message-id:references:mime-version
  :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=F0OTfFiziz2Pfhz00oW2P+lHz1M1rdojzCk6rB9KrNY=;
- b=SI7H8snte+z6nVrGRnNPa21dXDsekdn46qBKkqJMmWHZ/owyDQz/R/zYCj5OYhnmSK
- 3pEfyw+zEFPNHuhcpu4bpcHLCOlr8r5IK2fa6U+8JzTaWz20dwe86nsV0JW1cDM0JvJF
- R9umPkZmIzYiFFqUrW0dmA/Y3n8wSUGlBFQyvzbfAFtowCSTxExEwzZLSNiaotALyKiR
- QKizQbFW0EPpsMRzMu2gOAiOkHCjoIVQJyk/K9sB5GaHnyMIYIBycr6Cglcu5vj/lFWD
- /MK+TYdpY91gfaJewbQKN1LeDjVBaUveXyJzl0nhL1zzZsLNyUeZ9snW2g33O1npHkMr
- y4oA==
-X-Gm-Message-State: AB4q+uFMOyXOhwPINu1whQfUMMH6T5UBAuLR9D6FHFfsr3ClbZQlBYhf
- DXIJGwQCG/iXofF0mM499NIvvOdKH7/oUXagibV95Og2w4HkenSYSOJvpWAYL9kSnH6mDD594aH
- 0Uw==
-X-Received: from pfbig2.prod.google.com ([2002:a05:6a00:8b82:b0:8e0:a61:6ec7])
+ bh=RDoK/w+m1nXbMXSQTpeDsnUQrvSL8GR84Nlc+udoDG8=;
+ b=tM8pJdskUUMQRfs5h3JHl0tVU0o27vBfr5zs1VjNlRhDKVoFFI+Hc8xFfC5t6yUbYg
+ j39cRHKrlM9x9fziH++1eB8Ho7CZpv6Owqb3hq3punOGZvU/cDjaSdssE0Rielqkbi4L
+ ZrAHoZRp2KKDFK5ZjLcFTcKIVmwZEOTy9FjYMVdzgnqPdQRfY8OoWWeihURDTxJGRD8M
+ ydX2RScO+YODGfbXv/vfwHBWcHKpNQkeZGPykAgKxMsViMGs2t6CWgaX9JFd70o8jfjj
+ 6i0HhCYTBTFyqBlm21ajUMUMsbNTWSdsQj3GEQDH+y8olykhlIt241mlnOblgoBrvYWF
+ Yoxg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFN6BQO8H3wXTKvJ43nfzhS6UXGvaWmV1qABYroI9ndvb1ke9mDcW8dyoHtY0MWtG4E2IA=@lists.linux.it
+X-Gm-Message-State: AB4q+uEKk7RB4b0Mf+hv9fPNnk/0tnwS69PUzKtq3oOOiOpQk3RQUzT2
+ 7xJTNdufAWZYUheBPlxWVq6PCZWUK+EP9DGqZuv4H60rtImBOAz/QX358U9qC1XQZJZCZUu7xSA
+ gsg==
+X-Received: from pjrd23.prod.google.com ([2002:a17:90a:b317:b0:3b9:438d:901b])
  (user=wakel job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:4c15:b0:8e0:8606:43cf
- with SMTP id d2e1a72fcca58-8f20e2cfaeamr1338837b3a.5.1797518434659; Thu, 17
- Dec 2026 06:40:34 -0800 (PST)
-Date: Thu, 17 Dec 2026 14:40:31 +0000
-In-Reply-To: <ayPJgaAeQI8oU3Qk@yuki.lan>
+ 2002:a17:90b:2705:b0:3b9:47cb:f674
+ with SMTP id 98e67ed59e1d1-3b96ffdfb22mr1503959a91.52.1797519585054; Thu, 17
+ Dec 2026 06:59:45 -0800 (PST)
+Date: Thu, 17 Dec 2026 14:59:41 +0000
+In-Reply-To: <20261216124254.76970-1-pvorel@suse.cz>
 X-Archived-By: <archiver.kernel.org>
 Mime-Version: 1.0
-References: <ayPJgaAeQI8oU3Qk@yuki.lan>
+References: <20261216124254.76970-1-pvorel@suse.cz>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217144031.1751112-1-wakel@google.com>
-To: Cyril Hrubis <chrubis@suse.cz>
+Message-ID: <20261217145941.1774701-1-wakel@google.com>
+To: Petr Vorel <pvorel@suse.cz>
 X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-3.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] [PATCH] clock_gettime04: Retry on transient preemption
- delays
+Subject: Re: [LTP] [PATCH 1/2] lib: Allow mnt_data to override default tmpfs
+ size
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -96,41 +99,72 @@ List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
 From: Wake Liu via ltp <ltp@lists.linux.it>
 Reply-To: Wake Liu <wakel@google.com>
-Cc: Li Wang <liwang@redhat.com>, Wake Liu <wakel@google.com>,
- ltp@lists.linux.it, Viresh Kumar <viresh.kumar@linaro.org>
+Cc: Wake Liu <wakel@google.com>, ltp@lists.linux.it
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Cyril,
+Hi Petr,
 
-On Thu, Dec 17, 2026 at 11:37:37AM +0000, Cyril Hrubis wrote:
-> Wouldn't it make more sense to change the test to run with a realtime
-> priority then? If we run it with SCHED_FIFO it shoudn't be pre-empted
-> by scheduller anymore.
+On Wed, Dec 16, 2026 at 01:42:53PM +0100, Petr Vorel wrote:
+>  	if ((tst_available_mem() / 1024) < (tmpfs_size * 2))
+>  		tst_brk(TCONF, "No enough memory for tmpfs use");
+>
+> +	/* Put the default first so that test supplied mnt_data can override it */
+>  	if (mnt_data)
+> -		snprintf(buf, buf_size, "%s,size=%uM", mnt_data, tmpfs_size);
+> +		snprintf(buf, buf_size, "size=%uM,%s", tmpfs_size, mnt_data);
 
-Thanks for the suggestion! Agreed that running the measurement loop
-under SCHED_FIFO (following perf_event_open02) addresses the root cause
-more cleanly than retrying on outliers.
+The reordering itself looks good to me. FWIW I checked it on a 4KB
+kernel: "size=32M,nr_blocks=16384" gives 16384 blocks, while the
+current order "nr_blocks=16384,size=32M" gives 8192.
 
-I just sent v2 implementing best-effort SCHED_FIFO (priority 1) around
-each clock's reading loop, restoring SCHED_OTHER right afterward. A few
-design notes:
+One concern: once mnt_data overrides the size, the MemAvailable check
+above (from 21c8759f445f) and the "Limiting tmpfs size to %uMB" TINFO
+right below this hunk still use the 32MB default rather than the size
+that actually gets mounted.
 
-- Probe SCHED_FIFO in setup() and fall back to SCHED_OTHER with TINFO on
-  failure (rather than requiring .needs_root or TCONF), so unprivileged
-  runs, containers without CAP_SYS_NICE, and cgroup v2 systems with
-  CONFIG_RT_GROUP_SCHED continue running as before and mandatory CI runs
-  are not broken.
-- Use tst_syscall(__NR_sched_{get,set}scheduler) directly to avoid
-  musl's ENOSYS libc stub, and leave non-SCHED_OTHER caller policies
-  untouched.
-- Drop the retry loop in v2; if unprivileged/container or VM steal
-  flakes are still seen later (e.g. tst_is_virt() currently misses
-  arm64/crosvm KVM guests without systemd-detect-virt), we can handle
-  that separately.
+For inode01 with nr_blocks=8192 on 64KB pages, tmpfs is 512MB and the
+test puts ~341MiB into it, but the check only requires 64MB
+MemAvailable (and the log says 32MB). Before 3c212bef5d11 inode01
+required 1GB MemAvailable on tmpfs (dev_min_size = 512).
 
-Best regards,
+Since an empty tmpfs mount does not allocate data pages, the check
+could be done right after mounting, using the real size (building on
+your f_frsize observation on my v2). Something like (compile-tested
+only):
+
+static void check_tmpfs_mount_size(const char *fs_type)
+{
+	struct statvfs st;
+	unsigned long long size_kb;
+
+	if (strcmp(fs_type, "tmpfs"))
+		return;
+
+	SAFE_STATVFS(tst_test->mntpoint, &st);
+
+	/* size=0 or nr_blocks=0 means unlimited */
+	if (!st.f_blocks)
+		return;
+
+	size_kb = (unsigned long long)st.f_blocks * (st.f_frsize / 1024);
+	tst_res(TINFO, "Limiting tmpfs size to %lluMB", size_kb / 1024);
+
+	if ((unsigned long long)tst_available_mem() < size_kb * 2)
+		tst_brk(TCONF, "No enough memory for tmpfs use");
+}
+
+called in prepare_device() right after context->mntpoint_mounted = 1
+(so that do_cleanup() unmounts it on TCONF), with the check and the
+TINFO removed from limit_tmpfs_mount_size(). That covers the default
+size=, an explicit size= (including %) and nr_blocks= without parsing
+mnt_data, and inode01 on 64KB pages would again require 1GB.
+
+If you'd rather keep this series minimal, I'm happy to send this as a
+follow-up patch instead. WDYT?
+
+Regards,
 Wake
 
 -- 
