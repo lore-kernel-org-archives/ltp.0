@@ -1,93 +1,95 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC9C606A333
-	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 19:38:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667E8606A32D
+	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 19:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HZjMoxhW
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=i/Nklpuc
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id C80AC3E9AD7
-	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 20:38:21 +0100 (CET)
-Received: from in-7.smtp.seeweb.it (in-7.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::7])
+	by picard.linux.it (Postfix) with ESMTP id 016E33E8DFC
+	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 20:38:35 +0100 (CET)
+Received: from in-6.smtp.seeweb.it (in-6.smtp.seeweb.it [217.194.8.6])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 95B5D3C2ABE
- for <ltp@lists.linux.it>; Fri, 18 Dec 2026 20:38:05 +0100 (CET)
-Received: from mail-ed1-x52b.google.com (mail-ed1-x52b.google.com
- [IPv6:2a00:1450:4864:20::52b])
+ by picard.linux.it (Postfix) with ESMTPS id 510003C2ABE
+ for <ltp@lists.linux.it>; Fri, 18 Dec 2026 20:38:06 +0100 (CET)
+Received: from mail-ej1-x62a.google.com (mail-ej1-x62a.google.com
+ [IPv6:2a00:1450:4864:20::62a])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-7.smtp.seeweb.it (Postfix) with ESMTPS id CE404200AC8
- for <ltp@lists.linux.it>; Fri, 18 Dec 2026 20:38:04 +0100 (CET)
-Received: by mail-ed1-x52b.google.com with SMTP id
- 4fb4d7f45d1cf-6c3c3003d22so335723a12.3
- for <ltp@lists.linux.it>; Fri, 18 Dec 2026 11:38:04 -0800 (PST)
+ by in-6.smtp.seeweb.it (Postfix) with ESMTPS id A105A1400779
+ for <ltp@lists.linux.it>; Fri, 18 Dec 2026 20:38:05 +0100 (CET)
+Received: by mail-ej1-x62a.google.com with SMTP id
+ a640c23a62f3a-c55f18343afso27052266b.0
+ for <ltp@lists.linux.it>; Fri, 18 Dec 2026 11:38:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797622684; x=1798227484; darn=lists.linux.it;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=ggW4OHsS9q2RkcFufwugnTvQXFRneJO/w1yxLXDTsso=;
- b=HZjMoxhWnVHzNFpRe7qfS0nwzfGHPXLCUiG9JNIGUY2Nt4dA2fFPHA3+97CPhZozS0
- gOV4qnP6WwhAWm1yKCeftofq17xfuWC/h+0z2jlqurIUw9L0E0Ujtc2oDMYp8OlvWuoh
- 5WU3j9yELcqY8b49dHxH8v2cNFriLQpS/EBXpCkgVW63ub8JiU9wQZLdJqLVwtsNSgd4
- RY59g9bYrOG/GAL6nvffjPGrVkG0siwK2PfDr8VMnWsBcanl+EB83BmPApDQu36BD38q
- VFf8C8DupwD+OtCSAtGWXwfzXmMG4TtRZK+CNw/wv3M9OhxNB+mB45jOqmxe3u4vAgmo
- 5lAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797622684; x=1798227484;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=linaro.org; s=google; t=1797622685; x=1798227485; darn=lists.linux.it;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ggW4OHsS9q2RkcFufwugnTvQXFRneJO/w1yxLXDTsso=;
- b=Gr6Gxsp2+vxns6PVyAfjEX4fq2qcINNB7foWvqd4UlhAba2dqNlGJ60qWdw1EyPJCn
- D7ZVVetyocOpbx0vd2gQzuckTvEvXMWDg8ZJfNaUxlMgzJplXGUDKsL+m9Ob1aJICTI7
- Ze4GJCSq2BH8et6cPO7IMDJQTUvLwG9ycxUHG/MsWUU/LZnYOfIiYy/ZXkB2tnMQFj73
- FKlpQQE6aRlcGV7B2IF+knSSahOjaFSdAHAUo6o48sSoFxry4gIU8VIhCWD2t6zMsSHK
- FafkViFa3hEP4+6ccJeLSg5uYUjRIOCiV7Ql6HKrMEdGNUmNjDSv7XpxYZDu9FrIOXpe
- LoRA==
-X-Gm-Message-State: AB4q+uHT2e821TiFtEaxqnOxM+0IRV0YEEzD7D/O1VxLqUkoyZVxCmmk
- vc7si0uOt9pfwgXUgmZCKqr1dQVXNhe/feZGi6tYH1CuyjG0Sz41Re8m43HbSeTlf5SQaSsEX6T
- 6DMGf
-X-Gm-Gg: AZFdTZfCiTF+b6vWpIb5vLNl7v47bkmhR71CTG3XWOfRHoQbABtI4T+oPQOX3XdMmRK
- iWZAHvsTxeZ402F2Mo5Z/o/ZCGQ5LoFy6CIcBmeom/04YmKjydHMAke88EcBNwx+Fw+Qu7xMu6N
- CAvVMhs0RoxGnFVoqA7Db5GftAityTpmCkGK/LsAajOycVc2e94wR2pjzrcisSUdUYBqNu6r0lG
- laHELTnBD/zC/+2dvrbZJSXOC5K6S6j2+y++Lcb5+GMnRaVecN+f7K1k/0Ad8rDhghlL/wwAQ4f
- su13O3YeK2tLBzgrjP19HqzFd/bDR8VOq4FL91P7WYsNcgVZDZkNSf9RxpP5Z3XbkUGXEpRc6ER
- ENv2s25NOIQTPmEX4oXlgjk/QncCOFOGqT+Vr0NxUF0Qbs8Xp5ryKgTNXJqnGwrwklZuMllu4lQ
- 2fzJIu6+5O1Mozdk1/GEAs7GkolB9g7aMfa5vpB3nBNl3J8XZvw63vbdiT5gd3hnE4qixazD4yP
- OAqfQJvOvVjF2JTFfHY4FA19AZ44264c/ObcBFDKtu1n+ZRLZ1iqxTEF4TZvaCdgDnvVEDzkxw2
- BNfztVkATeNGGv7sshwZG5jUVIOO6NGiZDyp7OqZ5L8KYCWn092GSnkI7vqG/3zXiWyWQndyTGw
- J7LnSVRstBA==
-X-Received: by 2002:a05:6402:c295:b0:6bc:ab23:7000 with SMTP id
- 4fb4d7f45d1cf-6cb31bef9b9mr3402923a12.1.1797622684139; 
+ bh=8+riONtLfHohHaIXG6Cr6bVL8aQVUIqwEelQOpY/bOc=;
+ b=i/NklpucQFG23WOObeCl1Nx0plVeMG+LqZGTBdUh7JqP5SEY1wqdvD6lfK1QFapsOn
+ L0Ob3ua32ZyW4cSKmP2P4RN+fj79JQungeIzO6MM0Mwk2HuvYInUy2jskf3NkZC6SaXY
+ 9L3XseyJKswsE4Vx82QlI+oJbHyPY61Lpgye3NP/4+IqDCicQjoorcogVFpTFMEeOT+1
+ qWl/UQpkMgNUtB0KAXAv1j1Hb4x2vb7vL/pvzlVFwzNOQldkJgLuvb7q41I0YVlsQI4O
+ NrWlKQEOtiQXISo0jGpykEsWug314HLjiE+xfHdLwEKLBNsceVBqnvoSt8c9ZUjyifgu
+ ulwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797622685; x=1798227485;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=8+riONtLfHohHaIXG6Cr6bVL8aQVUIqwEelQOpY/bOc=;
+ b=F8Fc4GBO2KieMHm1T/idmr5wkqJ5SQGN5MG++WK1CFXaNrgKmjzQ+/fGpm5gRlMW1C
+ sJoDGE6fkzJEGlmp99vlDMS1B99SHn1rs+yjZ8pdZN80rtH6RrC3j4ZCQf4sl2lRzUOV
+ 4yhjkpMAUwHEJzE/Ag1QNBtmvBgAb8I80a8TLzmZ0LNaxPJKwlahBOkzIdeMcIfkgsXi
+ 4LL6d/4ImTXhqoywI9S7otO2el2ey3CkGtQIaqvd7xf5Aneub9+H9I+CXAJG9mmftxf6
+ 2huY9XDPOUpphbohWuef1XZnRgvgFkLP2hPUMPr/LrabDjLliJzaNusiOkaBRtEZO6d0
+ E2PA==
+X-Gm-Message-State: AB4q+uGi6SQw8IFppew+iCKHsf7ihyhBKAozhACwhyvX0lTRpGB7CL2k
+ SR3Ke7A+z2jyK7wnn7Rd1OlmI248t+qIoQDIKjOKowMdK/jW0Cdaur0K5WoDVRUZms5IEYV3QV6
+ Qdnw5
+X-Gm-Gg: AZFdTZf8mwOCBUphNE3t3uetYLDREc9qFmm0UW8cCuVXRF7HR6gKdzHCGLpnue1FIz9
+ t+2cp8biTvtCRvBEDKZc56MaOoMS1yMxie4LzAGdYKVUMEpk6JLaGSG5bRX18E/l9yGKNsKyj8G
+ yXdLEnrPehepsM1k+PQssKLDXuIGWObXgXrift1svsbG7x1q4tEOCc3W9DTXjc5+/RyRrlRdM2f
+ 8Q+C7uEh3FCqR3jPsnmQ/t7BeCGcOodHu0t+GJ3t5O3WcsJ3uBcqn5M1H7zRKEE1LC4jZs1qwe+
+ XT7ug9LqzDc468IZ7CLobpleKxSmFhajd6526HnvOrcEQ4LZ3EaKik83L/IBbZa4Kalm4iLtuco
+ ZWe5NCWfr7e71dIsYhP7nStgzbJAK30RKdxZ9/ugfJeOVhyK90UEfYrjJF0y7UrS1jvkH8zEEsp
+ M1nhsMt1hk9TY1YCLH5q6wAm5PiIyWKNGygaqGBsxovQl/li7aAKqCfvGLF2Px39/FLcBCwgLim
+ BGpbOfOmWjB7UpYUoLJw/9FXgXKykRdZxT2tUeGNg22EewfRBMnRLeZ9OegSd93YMRL2oCCxrX1
+ 5wZs5gZvER4MojGdnui5FtUvbSAzZyAlZHh4a10cQczZGW+QMumm9js/CeHfXVCmGOQvzkcqOHN
+ 15ywewqfI+w==
+X-Received: by 2002:a17:906:c201:b0:c55:791f:fe45 with SMTP id
+ a640c23a62f3a-c56a35a778amr515441166b.2.1797622684985; 
  Fri, 18 Dec 2026 11:38:04 -0800 (PST)
 Received: from localhost (c-85-229-7-191.bbcust.telenor.se. [85.229.7.191])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c805c1d950sm4246942a12.21.2026.12.18.11.38.03
+ a640c23a62f3a-c5670cada4esm293780566b.4.2026.12.18.11.38.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 11:38:03 -0800 (PST)
+ Fri, 18 Dec 2026 11:38:04 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: ltp@lists.linux.it,
 	pvorel@suse.cz,
 	chrubis@suse.cz
-Date: Fri, 18 Dec 2026 20:37:56 +0100
-Message-ID: <20261218193800.277497-1-anders.roxell@linaro.org>
+Date: Fri, 18 Dec 2026 20:37:57 +0100
+Message-ID: <20261218193800.277497-2-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218193800.277497-1-anders.roxell@linaro.org>
+References: <20261218193800.277497-1-anders.roxell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-7.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-6.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: [LTP] [PATCH v4 0/4] openposix: Run the Open POSIX tests with kirk
+Subject: [LTP] [PATCH v4 1/4] openposix: mqueues: Use one thread by default
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -101,69 +103,87 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi,
+multi_send_rev_1 and multi_send_rev_2 fail without the number of
+threads as an argument. Only run-tests.sh passes it, from a .args file
+that make install does not install.
 
-There are no runtest files for the Open POSIX tests, so kirk can not
-run them.
+Default to one thread like the .args files, and remove the unused
+getopt.h include.
 
-Patch 1 and 2 make the mqueues_multi_send_rev tests use one thread by
-default and remove the .args files. Patch 3 rebuilds run.sh when the
-Makefile changes. Patch 4 adds the runtest files and a small wrapper
-that maps the Open POSIX exit codes to the LTP ones.
+Suggested-by: Petr Vorel <pvorel@suse.cz>
+Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
+---
+ .../stress/mqueues/multi_send_rev_1.c                     | 8 +++++---
+ .../stress/mqueues/multi_send_rev_2.c                     | 8 +++++---
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-Changes in v4:
-- generate-makefiles.sh writes the runtest files, so drop
-  generate-runtest.sh. (Cyril)
-- A test that failed to build is now in the runtest file and shows as
-  broken in kirk. Before, it was left out.
-- Add Petr's Reviewed-by to patch 1-3.
-
-Changes in v3:
-- Use one thread by default and remove the .args files, instead of
-  installing them. (Petr)
-- New patch: rebuild run.sh when the Makefile changes.
-
-Changes in v2:
-- Take the list of tests from the installed run.sh files. (LTP AI
-  Reviewer)
-
-The wrapper does not use t0 like run-tests.sh, so a hung test is
-stopped by the kirk timeout and not after 300 seconds.
-
-Tested with kirk on qemu-arm64: 1735 tests, 1694 pass, 40 TCONF and
-1 fail (pthread_rwlock_unlock_3-1). Same as in v3.
-
-v3: https://lore.kernel.org/ltp/20261125210933.2913177-1-anders.roxell@linaro.org/
-v2: https://lore.kernel.org/ltp/20261104225051.402911-1-anders.roxell@linaro.org/
-v1: https://lore.kernel.org/ltp/20261023123436.1274448-1-anders.roxell@linaro.org/
-
-Cheers,
-Anders
-
-Anders Roxell (4):
-  openposix: mqueues: Use one thread by default
-  openposix: Remove the .args files
-  openposix: Rebuild run.sh when the Makefile changes
-  openposix: Add runtest files for kirk
-
- testcases/open_posix_testsuite/.gitignore     |  1 +
- testcases/open_posix_testsuite/Makefile       |  8 ++++-
- testcases/open_posix_testsuite/bin/Makefile   |  7 ++++-
- .../open_posix_testsuite/bin/openposix_run.sh | 30 +++++++++++++++++++
- .../open_posix_testsuite/bin/run-tests.sh     |  2 +-
- .../include/mk/config.mk.in                   |  3 ++
- .../scripts/generate-makefiles.sh             | 11 ++++++-
- .../mqueues/mqueues_multi_send_rev_1.args     |  1 -
- .../mqueues/mqueues_multi_send_rev_2.args     |  1 -
- .../stress/mqueues/multi_send_rev_1.c         |  8 +++--
- .../stress/mqueues/multi_send_rev_2.c         |  8 +++--
- 11 files changed, 68 insertions(+), 12 deletions(-)
- create mode 100755 testcases/open_posix_testsuite/bin/openposix_run.sh
- delete mode 100644 testcases/open_posix_testsuite/stress/mqueues/mqueues_multi_send_rev_1.args
- delete mode 100644 testcases/open_posix_testsuite/stress/mqueues/mqueues_multi_send_rev_2.args
-
-
-base-commit: 49b93e956e3a6fe4d894c7267e07e8b41f509304
+diff --git a/testcases/open_posix_testsuite/stress/mqueues/multi_send_rev_1.c b/testcases/open_posix_testsuite/stress/mqueues/multi_send_rev_1.c
+index 5003681f7bb4..fed92ae755e6 100644
+--- a/testcases/open_posix_testsuite/stress/mqueues/multi_send_rev_1.c
++++ b/testcases/open_posix_testsuite/stress/mqueues/multi_send_rev_1.c
+@@ -18,7 +18,6 @@
+ #include <sys/wait.h>
+ #include <sys/mman.h>
+ #include <string.h>
+-#include <getopt.h>
+ #include <pthread.h>
+ #include <limits.h>
+ #include <mqueue.h>
+@@ -28,6 +27,7 @@
+ #define MSG_SIZE	128
+ #define MAX_MSG		3
+ #define Max_Threads	10
++#define DEFAULT_THREADS	1
+ #define Name_Size	20
+ 
+ typedef struct {
+@@ -96,8 +96,10 @@ int test_main(int argc, char **argv)
+ 	printf("_POSIX_MESSAGE_PASSING is not defined \n");
+ 	return PTS_UNRESOLVED;
+ #endif */
+-	if ((2 != argc) || ((num = atoi(argv[1])) <= 0)) {
+-		fprintf(stderr, "Usage: %s number_of_threads\n", argv[0]);
++	if (argc < 2) {
++		num = DEFAULT_THREADS;
++	} else if ((num = atoi(argv[1])) <= 0) {
++		fprintf(stderr, "Usage: %s [number_of_threads]\n", argv[0]);
+ 		return PTS_FAIL;
+ 	}
+ 	if (num > Max_Threads) {
+diff --git a/testcases/open_posix_testsuite/stress/mqueues/multi_send_rev_2.c b/testcases/open_posix_testsuite/stress/mqueues/multi_send_rev_2.c
+index 9fe44113f704..989273b2da83 100644
+--- a/testcases/open_posix_testsuite/stress/mqueues/multi_send_rev_2.c
++++ b/testcases/open_posix_testsuite/stress/mqueues/multi_send_rev_2.c
+@@ -18,7 +18,6 @@
+ #include <sys/wait.h>
+ #include <sys/mman.h>
+ #include <string.h>
+-#include <getopt.h>
+ #include <pthread.h>
+ #include <limits.h>
+ #include <mqueue.h>
+@@ -29,6 +28,7 @@
+ #define MSG_SIZE	128
+ #define MAX_MSG		5
+ #define Max_Threads	100
++#define DEFAULT_THREADS	1
+ 
+ static const char *s_msg_ptr[] =
+     { "send_1 1", "send_1 2", "send_1 3", "send_1 4", "send_1 5" };
+@@ -85,8 +85,10 @@ int test_main(int argc, char **argv)
+ 	printf("_POSIX_MESSAGE_PASSING is not defined \n");
+ 	return PTS_UNRESOLVED;
+ #endif */
+-	if ((2 != argc) || ((num = atoi(argv[1])) <= 0)) {
+-		fprintf(stderr, "Usage: %s number_of_threads\n", argv[0]);
++	if (argc < 2) {
++		num = DEFAULT_THREADS;
++	} else if ((num = atoi(argv[1])) <= 0) {
++		fprintf(stderr, "Usage: %s [number_of_threads]\n", argv[0]);
+ 		return PTS_FAIL;
+ 	}
+ 	if (num > Max_Threads) {
 -- 
 2.53.0
 
