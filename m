@@ -2,113 +2,113 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2222606A32D
-	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 10:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62487606A32D
+	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 11:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1juJSHg1;
-	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eHfPIItm;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=1juJSHg1;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eHfPIItm
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=j2WxNimQ;
+	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=CcHQTKDn;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=DhcMMN2h;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=5mU6nalT
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 6F2333E8DDD
-	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:46 +0100 (CET)
-Received: from in-3.smtp.seeweb.it (in-3.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::3])
+	by picard.linux.it (Postfix) with ESMTP id E2E963E8DDC
+	for <ltp@archiver.kernel.org>; Fri, 18 Dec 2026 12:20:07 +0100 (CET)
+Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it [217.194.8.4])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (secp384r1) server-digest SHA384)
+ key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id C88093C2ABE
- for <ltp@lists.linux.it>; Fri, 18 Dec 2026 11:04:29 +0100 (CET)
+ by picard.linux.it (Postfix) with ESMTPS id A94AE3C02B8
+ for <ltp@lists.linux.it>; Fri, 18 Dec 2026 12:19:52 +0100 (CET)
 Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-3.smtp.seeweb.it (Postfix) with ESMTPS id F022C1A00A55
- for <ltp@lists.linux.it>; Fri, 18 Dec 2026 11:04:24 +0100 (CET)
+ by in-4.smtp.seeweb.it (Postfix) with ESMTPS id EC4BE100049C
+ for <ltp@lists.linux.it>; Fri, 18 Dec 2026 12:19:51 +0100 (CET)
 Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id DA931224B4;
- Fri, 18 Dec 2026 10:04:22 +0000 (UTC)
+ by smtp-out1.suse.de (Postfix) with ESMTPS id D4FFF22469;
+ Fri, 18 Dec 2026 11:19:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1797588262;
+ t=1797592791;
  h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
  cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=8jmBtz2Hi/cwKwLfPrS5J5Vm5xVMGP2N1XT65BWbG+o=;
- b=1juJSHg17GzQGqJbiD7b7i5dqsik1tGSIIaUDMvHW3CFd/phDPSpYHaPBJ0DoXU0WCAwfy
- Azere4vWt1IXl1MmMqDHqtVhwWHwOnbtBURKnriPT46cEDjHYouhABv8GGU53HEjeekm/u
- bKs91ivRhbAdtxk8b3tyLbeN6V2uAt0=
+ bh=cJgo08X4+h+v87r6PIa3RMfb60zvlaHWfLbEIZmgaZ0=;
+ b=j2WxNimQzy1eG1myzwEHnQvuvijbDPafGMRxdGMvvUaeu5ZXa1vsLYHauMY0HKuc3TgUpP
+ rYulxPXR8j75jSfDgPGrdjpoL4F13kjsDOaPDjtJMQ5fia/sSL/kuGGxx9T7ljyd4b6YHE
+ UOHdb51QwTIWnBwcic+iaNdOKyTbTaE=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1797588262;
+ s=susede2_ed25519; t=1797592791;
  h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
  cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=8jmBtz2Hi/cwKwLfPrS5J5Vm5xVMGP2N1XT65BWbG+o=;
- b=eHfPIItmjZXgEYy/bwhOFhLjggfv+AuFX4ArbGekAOadNhhv1BNb3saqinubH9YXsVVmo8
- HyWxlPJQo1SGJ+BQ==
+ bh=cJgo08X4+h+v87r6PIa3RMfb60zvlaHWfLbEIZmgaZ0=;
+ b=CcHQTKDnPCFb2lrK88Jqfdu50aY62AvEzwbRY5ZQmJ3yHpM+3WwnKYX4lCINQ0ChjzMp9E
+ V7xL8pzRRKOgYlAg==
 Authentication-Results: smtp-out1.suse.de;
 	none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1797588262;
+ t=1797592789;
  h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
  cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=8jmBtz2Hi/cwKwLfPrS5J5Vm5xVMGP2N1XT65BWbG+o=;
- b=1juJSHg17GzQGqJbiD7b7i5dqsik1tGSIIaUDMvHW3CFd/phDPSpYHaPBJ0DoXU0WCAwfy
- Azere4vWt1IXl1MmMqDHqtVhwWHwOnbtBURKnriPT46cEDjHYouhABv8GGU53HEjeekm/u
- bKs91ivRhbAdtxk8b3tyLbeN6V2uAt0=
+ bh=cJgo08X4+h+v87r6PIa3RMfb60zvlaHWfLbEIZmgaZ0=;
+ b=DhcMMN2hYY1549T11WMCL8ZZXsjX+b4s/bJeLPr0RSHtQY4MoVo9PzdPZB8UHU3k9lYm2G
+ ZSl5FHzYMUa1WUz/JLE/x4S30QyTFjnPYi1zuW3FdcjRpiuaBuUkGv4zrnW1fuKcIslGi7
+ FCljseihri1UzUda+CruWzIOySyj3rc=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1797588262;
+ s=susede2_ed25519; t=1797592789;
  h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
  cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=8jmBtz2Hi/cwKwLfPrS5J5Vm5xVMGP2N1XT65BWbG+o=;
- b=eHfPIItmjZXgEYy/bwhOFhLjggfv+AuFX4ArbGekAOadNhhv1BNb3saqinubH9YXsVVmo8
- HyWxlPJQo1SGJ+BQ==
+ bh=cJgo08X4+h+v87r6PIa3RMfb60zvlaHWfLbEIZmgaZ0=;
+ b=5mU6nalTzqgZWReTjyD61x7H6Y+tBoA6uoCC/gzRk0d/GK/R1RhqTGdOUpgW8tpuY1JCID
+ iEwdmVfL8U9asKCw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 629CD1348F;
- Fri, 18 Dec 2026 10:04:22 +0000 (UTC)
+ by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7FE4E1348F;
+ Fri, 18 Dec 2026 11:19:49 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id z96DFiYFJWvLcwAAD6G6ig
- (envelope-from <pvorel@suse.cz>); Fri, 18 Dec 2026 10:04:22 +0000
-Date: Fri, 18 Dec 2026 11:04:21 +0100
+ by imap1.dmz-prg2.suse.org with ESMTPSA id rGXxGtUWJWt7PwAAD6G6ig
+ (envelope-from <pvorel@suse.cz>); Fri, 18 Dec 2026 11:19:49 +0000
+Date: Fri, 18 Dec 2026 12:19:39 +0100
 From: Petr Vorel <pvorel@suse.cz>
-To: Wake Liu <wakel@google.com>
-Message-ID: <20261218100421.GA107448@pevik>
-References: <20261216124254.76970-1-pvorel@suse.cz>
- <20261217145941.1774701-1-wakel@google.com>
+To: Wei-Chung Hsu <weihsu@google.com>, ltp@lists.linux.it
+Message-ID: <20261218111939.GA14552@pevik>
+References: <20261113190202.1446153-1-weihsu@google.com>
+ <ayR7ywGdwOcHWFr1@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261217145941.1774701-1-wakel@google.com>
-X-Spamd-Result: default: False [-12.50 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
- MID_RHS_NOT_FQDN(0.50)[]; HAS_REPLYTO(0.30)[pvorel@suse.cz];
+In-Reply-To: <ayR7ywGdwOcHWFr1@linux.dev>
+X-Spamd-Result: default: False [-16.50 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
+ REPLY(-4.00)[]; BAYES_HAM(-3.00)[100.00%];
+ NEURAL_HAM_LONG(-1.00)[-1.000]; MID_RHS_NOT_FQDN(0.50)[];
+ HAS_REPLYTO(0.30)[pvorel@suse.cz];
  NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- MIME_TRACE(0.00)[0:+]; ARC_NA(0.00)[]; TO_DN_SOME(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[]; MISSING_XM_UA(0.00)[];
- RCVD_TLS_ALL(0.00)[]; RCPT_COUNT_FIVE(0.00)[5];
+ RCVD_VIA_SMTP_AUTH(0.00)[]; ARC_NA(0.00)[]; TO_DN_SOME(0.00)[];
+ MIME_TRACE(0.00)[0:+]; MISSING_XM_UA(0.00)[];
+ RCVD_TLS_ALL(0.00)[]; RCPT_COUNT_THREE(0.00)[4];
  FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
  DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
- RCVD_COUNT_TWO(0.00)[2]; TO_MATCH_ENVRCPT_ALL(0.00)[];
  DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:replyto]; 
+ RCVD_COUNT_TWO(0.00)[2]; TO_MATCH_ENVRCPT_ALL(0.00)[];
  REPLYTO_EQ_FROM(0.00)[]
-X-Spam-Score: -12.50
+X-Spam-Score: -16.50
 X-Spam-Level: 
 X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	SPF_HELO_PASS,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-3.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] [PATCH 1/2] lib: Allow mnt_data to override default tmpfs
- size
+Subject: Re: [LTP] [PATCH] lib/tst_fd: Check for __LTP__NR_INVALID_SYSCALL
+ before raw syscall()
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -119,84 +119,65 @@ List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
 Reply-To: Petr Vorel <pvorel@suse.cz>
-Cc: ltp@lists.linux.it
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-> Hi Petr,
+> Wei-Chung Hsu via ltp wrote:
 
-> On Wed, Dec 16, 2026 at 01:42:53PM +0100, Petr Vorel wrote:
-> >  	if ((tst_available_mem() / 1024) < (tmpfs_size * 2))
-> >  		tst_brk(TCONF, "No enough memory for tmpfs use");
+> > +#define tst_fd_syscall(NR, ...) ({ \
+> > +	intptr_t tst_ret; \
+> > +	if ((NR) == __LTP__NR_INVALID_SYSCALL) { \
+> > +		errno = ENOSYS; \
+> > +		tst_ret = -1; \
+> > +	} else { \
+> > +		tst_ret = syscall((NR), ##__VA_ARGS__); \
+> > +	} \
+> > +	tst_ret; \
+> > +})
 
-> > +	/* Put the default first so that test supplied mnt_data can override it */
-> >  	if (mnt_data)
-> > -		snprintf(buf, buf_size, "%s,size=%uM", mnt_data, tmpfs_size);
-> > +		snprintf(buf, buf_size, "size=%uM,%s", tmpfs_size, mnt_data);
-
-> The reordering itself looks good to me. FWIW I checked it on a 4KB
-> kernel: "size=32M,nr_blocks=16384" gives 16384 blocks, while the
-> current order "nr_blocks=16384,size=32M" gives 8192.
-
-> One concern: once mnt_data overrides the size, the MemAvailable check
-> above (from 21c8759f445f) and the "Limiting tmpfs size to %uMB" TINFO
-> right below this hunk still use the 32MB default rather than the size
-> that actually gets mounted.
-
-> For inode01 with nr_blocks=8192 on 64KB pages, tmpfs is 512MB and the
-> test puts ~341MiB into it, but the check only requires 64MB
-> MemAvailable (and the log says 32MB). Before 3c212bef5d11 inode01
-> required 1GB MemAvailable on tmpfs (dev_min_size = 512).
-
-> Since an empty tmpfs mount does not allocate data pages, the check
-> could be done right after mounting, using the real size (building on
-> your f_frsize observation on my v2). Something like (compile-tested
-> only):
-
-> static void check_tmpfs_mount_size(const char *fs_type)
-> {
-> 	struct statvfs st;
-> 	unsigned long long size_kb;
-
-> 	if (strcmp(fs_type, "tmpfs"))
-> 		return;
-
-> 	SAFE_STATVFS(tst_test->mntpoint, &st);
-
-> 	/* size=0 or nr_blocks=0 means unlimited */
-> 	if (!st.f_blocks)
-> 		return;
-
-> 	size_kb = (unsigned long long)st.f_blocks * (st.f_frsize / 1024);
-> 	tst_res(TINFO, "Limiting tmpfs size to %lluMB", size_kb / 1024);
-
-> 	if ((unsigned long long)tst_available_mem() < size_kb * 2)
-> 		tst_brk(TCONF, "No enough memory for tmpfs use");
-> }
-
-> called in prepare_device() right after context->mntpoint_mounted = 1
-> (so that do_cleanup() unmounts it on TCONF), with the check and the
-> TINFO removed from limit_tmpfs_mount_size(). That covers the default
-> size=, an explicit size= (including %) and nr_blocks= without parsing
-> mnt_data, and inode01 on 64KB pages would again require 1GB.
+> Rather than redefining a nearly identical macro in lib/tst_fd.c,
+> I would recommend splitting the existing tst_syscall() into
+> two layers:
 
 +1
 
-> If you'd rather keep this series minimal, I'm happy to send this as a
-> follow-up patch instead. WDYT?
+>   tst_syscall_nobrk(): handles invalid syscall numbers without
+>                        terminating the test.
 
-I could include your work in this patchset with your Co-developed-by: tag, but
-hopefully it's ok to have things separated (easier for a review, OTOH my commit
-is somehow broken without it).
+>   tst_syscall(): reuses tst_syscall_nobrk() and preserves the
+>                  original ENOSYS termination logic.
 
-=> please send your patch on the top of mine.
+> Something maybe like:
+
+> #define tst_syscall_nobrk(NR, ...) ({ \
+>         intptr_t tst_ret; \
+>         if ((NR) == __LTP__NR_INVALID_SYSCALL) { \
+>                 errno = ENOSYS; \
+>                 tst_ret = -1; \
+>         } else { \
+>                 tst_ret = syscall((NR), ##__VA_ARGS__); \
+>         } \
+>         tst_ret; \
+> })
+
+> #define tst_syscall(NR, ...) ({ \
+>         intptr_t tst_ret = tst_syscall_nobrk(NR, ##__VA_ARGS__); \
+>         if (tst_ret == -1 && errno == ENOSYS) { \
+>                 TST_SYSCALL_BRK__(NR, #NR); \
+>         } \
+>         tst_ret; \
+> })
+
+> then you can:
+
+> -       fd->fd = syscall(__NR_pidfd_open, getpid(), 0);
+> +       fd->fd = tst_syscall_nobrk(__NR_pidfd_open, getpid(), 0);
+
+Looks nice, Wei-chung Hsu, please send v2.
 
 Kind regards,
 Petr
-
-> Regards,
-> Wake
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
