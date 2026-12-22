@@ -1,101 +1,105 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870B1606A31A
-	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 06:55:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B61F2606A31A
+	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 06:55:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=qIiJHibg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Awx2dtRY
+	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=S6oMkr2Y;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Nszg1bGR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lists.linux.it;
- i=@lists.linux.it; q=dns/txt; s=picard; t=1797922534; h=to : date :
- message-id : mime-version : subject : list-id : list-unsubscribe :
- list-archive : list-post : list-help : list-subscribe : from :
- reply-to : content-type : content-transfer-encoding : sender : from;
- bh=gTOmolyx7//I8q4JPEVsgPV/gDsKFIfBCBsheQbEhDY=;
- b=qIiJHibgWaWWn1u/5NSzxkjLJ4eUSSOHtdG3bLwZHoImX7MIMCGIopJeEmmNv+eaUJb0v
- r0Z5LbJ8FfDGLC9eLq40kFYra/soJs/GWUUIRY5aqgIuvZ3pKMIu9969Znvu7UPmxvvK9+e
- nvIaO53eg9vo0vUSz+OSBb1vrJpAr1Q=
+ i=@lists.linux.it; q=dns/txt; s=picard; t=1797922553; h=to : date :
+ message-id : in-reply-to : references : mime-version : subject :
+ list-id : list-unsubscribe : list-archive : list-post : list-help :
+ list-subscribe : from : reply-to : content-type :
+ content-transfer-encoding : sender : from;
+ bh=7ifHgqEhJ7xcthRDva6LufytzkVKIlw6Vpc2P/pBCyc=;
+ b=S6oMkr2Yk7aQe+xJP7oL2gq+p9MKoYq2aszKjDEs2CeKFB1ugJ+IneDMj0igEpZiKNFiN
+ OhzomNh8uz+eLgtnHIKJWioA+OuAu6I7HENyYGdzByqhcfEN/QVfRcdn60eiC8R8LfCqLCD
+ j8kmKW4rDF4g6jCXFfxp23y4ZAjfktM=
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 82D023E6080
-	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 07:55:34 +0100 (CET)
-Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::2])
+	by picard.linux.it (Postfix) with ESMTP id 53F373E6082
+	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 07:55:53 +0100 (CET)
+Received: from in-3.smtp.seeweb.it (in-3.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::3])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1) server-digest SHA384)
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id DAF263E5231
- for <ltp@lists.linux.it>; Tue, 22 Dec 2026 07:55:12 +0100 (CET)
-Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
- [IPv6:2a00:1450:4864:20::334])
+ by picard.linux.it (Postfix) with ESMTPS id 639093E532F
+ for <ltp@lists.linux.it>; Tue, 22 Dec 2026 07:55:14 +0100 (CET)
+Received: from mail-wm1-x32d.google.com (mail-wm1-x32d.google.com
+ [IPv6:2a00:1450:4864:20::32d])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 4900F60029F
- for <ltp@lists.linux.it>; Tue, 22 Dec 2026 07:55:12 +0100 (CET)
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4bba5e17cbeso3219595e9.1
- for <ltp@lists.linux.it>; Mon, 21 Dec 2026 22:55:12 -0800 (PST)
+ by in-3.smtp.seeweb.it (Postfix) with ESMTPS id BAB571A0079B
+ for <ltp@lists.linux.it>; Tue, 22 Dec 2026 07:55:13 +0100 (CET)
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bdb24bdafbso3010895e9.0
+ for <ltp@lists.linux.it>; Mon, 21 Dec 2026 22:55:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1797922512; x=1798527312; darn=lists.linux.it;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=doDrvwUvTFxGz8Dq/wnhiTiTH4f1nDfxAioVrJ5+1K4=;
- b=Awx2dtRYE+1LwwUFY/p63JxJBDSmLF7VMfv75FpX1QeCe6gN1SDcFScs8K2EbwYkBe
- Vn30uXXRMqWijuzifJNRsXCtIiy7jDakfmx9Ixaf6fYyEn/58mcsfkdqHjXHI2ikE7pD
- jN8ndLrdDNpTbPHQr9dL2ENDgC/8s7PrKTdpkxEsi4EYChmRpVUSWOHUnMEZ2E0Jfnz/
- QBcJpeqMLYBk83tGsNKj+MFAFj9WF/V+0fFWNf6y9w94gjvkixvtC3w1/SKQtGcAaAL9
- xq9YRSefT/52yrvi8T3ClI5qMUjwTkzSL+JZca+XzJWRlTT5605BFRcxeSIKSwErsUtF
- MlHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797922512; x=1798527312;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ d=suse.com; s=google; t=1797922513; x=1798527313; darn=lists.linux.it;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=doDrvwUvTFxGz8Dq/wnhiTiTH4f1nDfxAioVrJ5+1K4=;
- b=Y9rwb0d1ANTKIuoL+Z/R9oYV4GvyOkigM3UBMwePWpEUrmgFXEGcCASeb2YSsAXs5l
- KuMYgNpsk4EN18ozlngztxosWBjVHtL0uD/scnqN/J7+8PaaWHcnyhqIDwrlDZ12gVuj
- Xhe3haf7WPJ++dOYd1Qzq3dE9fyqR9lZwH96BqusQWoXJlYRv4DWwuf+5xMHNBa/m0Yk
- X0RNOyfSC7maAelATvi+xXE0nkbcd1O0m6CpePjKRGsOCJiV+yVe+Ub2BipxBlQtXkK6
- FyPpXBAXvjHhWYosQ6LKFGGCJ1q6KhfTsL7LLAfZ12JoxJp0/05kZ2hlQ55PiBIa7h8Q
- YOMQ==
-X-Gm-Message-State: AB4q+uFTCgLvdX33rqPfGgXK12H4d5AuHUHZAMx+6DjQFQ1eha68FW+h
- dezSK/YbbiA8YGMyBcSReaCNn6LTGHQ92EncPNbFRYihpzPgvjGDSjQQZ49brbJ8GV7u3/bXyny
- 5BH22YA==
-X-Gm-Gg: AZFdTZch//tpsobGSlMcSjQqsTgHFU8lgRIXX0IHOogfZxV1idmJWWCG7RrU+UsEQ6E
- XSYzkGSescl3VkbmKkEJ7NoMXEEkojvQwV5q+GN0AMaK4r73Sm/EkkW0yJUdOBGc65bb33WPmFk
- XQmo2rlV48XQuSKTgFjYJlKocLFA9aIPBXE4uHAUOxR2qYBV31cWiRXE49qHyPPWPpJEVvkw5N8
- KodpQvDeYOwe+zJqizNS+MVToxmB9ELQ7K8mR/UG0tvPLWUy1Ij6DF8DO3tVL4mJ4Ns/heGrcd8
- z8qqjIojy0P5vrVOVRBki/BNFwIT0WPj1bygjyAIh1XZrqv/3+lRvXFhekRmgDfMm/ectjxJVjv
- MCNQPeCWpA/78Qk3PAdUmg1fyZbbugvZfpjHJZ8kfk1TN8FkQJTCnrMAnHy/0Kya1lLOMp2XN3g
- XTmjy/PQdsBRdRKk9p8Upg/CLNemDkgEaIQoP3XGu6Z3fPZt1iAeKX8WrCju2KjTji2x9QRC7M6
- GswltuAIgtaZuc7Js3YfQGAY1dZx9mC5sd+U3tVvQ6smS8uIQSEEMbFYDh/uBxaKQ9iD1L1/Ih3
- GxECzkUrv8WAJ3EOtqzpJK+FIkuXEsDu10aRBr/CbztcyENYSZfjQeshIQ/6pbYkVEe2vBnnOWU
- Ra++JD5eJBh9f4vMH+YE7bkgU1y7VkCG/iSrqMZTqWXwxnC/Av2aF/CFP
-X-Received: by 2002:a05:600c:c4ac:b0:4bd:97b3:51e6 with SMTP id
- 5b1f17b1804b1-4bdcf8f8c55mr17414375e9.35.1797922511673; 
- Mon, 21 Dec 2026 22:55:11 -0800 (PST)
+ bh=Iad2qV6AXcdEKnPUb3LVXoeGey/sew+TdieltIiyfgw=;
+ b=Nszg1bGRRNIBKUlHjmLnBVgAdG2KsXqUGk5n/+UTBGs9aNs90HzXoVHejIaVVm/bKD
+ R4AW9xZeUvnF0fwZ0i9Ukq6jbXYWIPJePFhe7XzhUU68lP5VEt2+s5yIKea0sa4rNvHZ
+ pOVYJ01+73TfopjdW0/5OBH0RRfvYDwunxN34VcN+4/VgAMCHiKOQ+tbxKkqOaMopABe
+ DkFARRc63wuQqMKuiD3osNvsl1nBbVG7DPFq5iXyEfhPeadJeurI0tnMrcQxY8jPIfRC
+ n0Iao1KTTEJA5TW4pvQ5bhxzcAMhKsbCBvilNu9H1aw0e1JFgywa21K6IQt74Knavc7o
+ rB7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797922513; x=1798527313;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Iad2qV6AXcdEKnPUb3LVXoeGey/sew+TdieltIiyfgw=;
+ b=brVRB4aHA0snx2kq4UbWt8GMxS7q2Jle9/PhmR6AaGzL/OW14NjGRKa1Vy3RNjNDL5
+ el6Qe+avT27+Q/+ghzeTgALeU0nDxChqWfNktA6jTOuq+CwrL9Hq+/6UGxc6s0XTKg/I
+ WQ9AcpfbGE1K5KNxh8G6AwDdXji/g9OyN3XHsUMoR6wZre83OLAVvvpraVetcfepBwIh
+ AgrMloLSWg3U5wrPVsSh1Z/zXD/Zb8ChKT8/86x9IMPnWSD8xjvOT5982cYqaAlIUE98
+ LoqGUFo2oo/9BaTnrtsH4PEMzHxzMj/t9gJTNb9EgwPfFovdSLlUQuDysoqtS5w99e9K
+ KYYw==
+X-Gm-Message-State: AB4q+uFmV3Q6VpaTkBxFzN/zpbVjBNqjM4YbZ3/N8GMqvUYmnif+Mrf+
+ bogjZESns/d7Ag1AGnIjvRJ7Sm+bPaWRB7YMD33xTywfwDxNAA4FtHuXNKReD9HrDR5905HjhSp
+ 7GpFsTw==
+X-Gm-Gg: AZFdTZejuFbsGdPnwiSPPX7M4lSMsqSysPvcs1fx42RG0pA72WgqomibmJ//rfOnObA
+ upIlIJZlkOryYC9HIPGXd5p7eh9lCLp1rq0s+JjXj2PHdl6DbgMRVEpwW6r3YkU8VwGScWuGyQG
+ dNBWOTTIOQu1SQSDRtUTMO0aaOXzyd1sklo5DbE5GllHKxe2ZGxPzrDZS9QEH2BqetTMh2YFMmQ
+ 49HlhPuWr2kFUAtqZC7b7/ciCh/g6GrZHiko1QEEDebNBM2sKqKv1Kn1jJ0P6LRggW+ZxUAx4eP
+ AcG6YR+qRV8riJAUgd80TYjoUFlnlcng+dxh9AHJi/6EBhgEi7PcUkLc/yNw7gQWrIq4zY93tOc
+ zdEGwly4CAUM99gVDbcV+i4bjbZtzr4MvAMmpQkukAlhvDt7c4TgHCP63c3QcpPa5nk7VBi8o0f
+ w+/B5suqSnrEsgp3ouqfKQ9I2HuHWqzq8/cxNpcEJe8ActnR/B9h2U+cviPLw+6V1iPENWMVIYW
+ si/NPc2yw6LY0aEQLlunWLay4G4yXtImWQoOFdkOX+sawhGA3gkG+GtNdNXexTR+DxNGJMKk3zp
+ Dk8oiOOgzEsuwwmgspBqHj/63FHZGyrq7o2XDZu5ld7lG++863Aw5QXddUkoqYK6V77tYN2By1i
+ eDsrDl98XP4jnBHEWdbSWLB8GS62S+abiGa1lBzUdxX9vJAhZqTlIstA=
+X-Received: by 2002:a05:600c:6287:b0:4bc:c059:a342 with SMTP id
+ 5b1f17b1804b1-4bdcf891a69mr16288155e9.9.1797922513086; 
+ Mon, 21 Dec 2026 22:55:13 -0800 (PST)
 Received: from localhost ([2a07:de40:b240:0:2ad6:ed42:2ad6:ed42])
  by smtp.gmail.com with UTF8SMTPSA id
- ffacd0b85a97d-4ef09175d3asm22828893f8f.40.2026.12.21.22.55.11
+ 5b1f17b1804b1-4bdae2f8c51sm269497835e9.6.2026.12.21.22.55.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 22:55:11 -0800 (PST)
+ Mon, 21 Dec 2026 22:55:12 -0800 (PST)
 To: ltp@lists.linux.it
-Date: Tue, 22 Dec 2026 06:55:01 +0000
-Message-ID: <20261222065509.22429-1-wegao@suse.com>
+Date: Tue, 22 Dec 2026 06:55:02 +0000
+Message-ID: <20261222065509.22429-2-wegao@suse.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222065509.22429-1-wegao@suse.com>
+References: <20261222065509.22429-1-wegao@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-3.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: [LTP] [PATCH v3 0/2] landlock08: Fix sporadic EADDRINUSE failures
- and port endianness
+Subject: [LTP] [PATCH v3 1/2] landlock08: Fix sporadic EADDRINUSE failures
+ on bind()
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -111,16 +115,72 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-v2->v3:
- -separate commit for ntohs() fix
+The test sporadically fails with EADDRINUSE on bind() due to two
+distinct issues:
 
-Wei Gao (2):
-  landlock08: Fix sporadic EADDRINUSE failures on bind()
-  landlock08: Fix port endianness on addr_port
+1. Server reallocates addr_port:
+   addr_port was unreserved because TST_GET_UNUSED_PORT() closes the
+   socket immediately. create_server() subsequently calling bind(0)
+   could be reassigned the exact same port by the kernel's ephemeral
+   port allocator. When the bind child runs test_bind(addr_port), bind()
+   fails with EADDRINUSE because the server is already listening on it.
 
- .../kernel/syscalls/landlock/landlock08.c      | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+2. Concurrent connect child steals addr_port:
+   The parent forked both the bind testing child and the connect testing
+   child concurrently without waiting. In test_bind(), the socket is
+   bound to addr_port and closed, then Landlock rules are applied, and
+   the socket binds to addr_port a second time. Concurrently, the
+   connect testing child calls connect() without binding, causing the
+   kernel to assign an ephemeral local source port. If the kernel picks
+   addr_port, the bind child's second bind() fails with EADDRINUSE.
 
+Fix these issues by:
+- Decoupling the test phases:
+  - Run the bind testing child first while no server is running.
+  - Call tst_reap_children() to wait for the bind child to completely
+    finish all of its bind tests and exit.
+  - Only spawn create_server() with connect testing child.
+
+Signed-off-by: Wei Gao <wegao@suse.com>
+Reviewed-by: Petr Vorel <pvorel@suse.cz>
+---
+ testcases/kernel/syscalls/landlock/landlock08.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/testcases/kernel/syscalls/landlock/landlock08.c b/testcases/kernel/syscalls/landlock/landlock08.c
+index 052b016be..bfaa4f0c7 100644
+--- a/testcases/kernel/syscalls/landlock/landlock08.c
++++ b/testcases/kernel/syscalls/landlock/landlock08.c
+@@ -154,13 +154,6 @@ static void run(void)
+ 	if (!check_family_support(tc))
+ 		return;
+ 
+-	if (!SAFE_FORK()) {
+-		create_server(tc);
+-		exit(0);
+-	}
+-
+-	TST_CHECKPOINT_WAIT(0);
+-
+ 	/* verify bind() syscall accessibility */
+ 	if (!SAFE_FORK()) {
+ 		ruleset_attr->handled_access_net = tc->bind_access;
+@@ -182,6 +175,15 @@ static void run(void)
+ 		exit(0);
+ 	}
+ 
++	tst_reap_children();
++
++	if (!SAFE_FORK()) {
++		create_server(tc);
++		exit(0);
++	}
++
++	TST_CHECKPOINT_WAIT(0);
++
+ 	/* verify connect() syscall accessibility */
+ 	if (!SAFE_FORK()) {
+ 		ruleset_attr->handled_access_net = tc->connect_access;
 -- 
 2.55.0
 
