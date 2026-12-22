@@ -2,58 +2,57 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66D8606A338
-	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 17:30:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCB7606A33A
+	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 17:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=fROisdW9
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=i1aIvpsE
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 3410B3EC6F4
-	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 18:30:09 +0100 (CET)
-Received: from in-5.smtp.seeweb.it (in-5.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::5])
+	by picard.linux.it (Postfix) with ESMTP id 434103EAB48
+	for <ltp@archiver.kernel.org>; Tue, 22 Dec 2026 18:30:23 +0100 (CET)
+Received: from in-5.smtp.seeweb.it (in-5.smtp.seeweb.it [217.194.8.5])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id D904E3EAB39
- for <ltp@lists.linux.it>; Tue, 22 Dec 2026 13:48:35 +0100 (CET)
+ by picard.linux.it (Postfix) with ESMTPS id 57CA13EAB33
+ for <ltp@lists.linux.it>; Tue, 22 Dec 2026 13:48:41 +0100 (CET)
 Received: from SY8PR01CU002.outbound.protection.outlook.com
  (mail-australiaeastazolkn190100000.outbound.protection.outlook.com
  [IPv6:2a01:111:f403:d40d::])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange ECDHE (secp384r1) server-signature RSA-PSS (2048 bits)
  server-digest SHA256) (No client certificate requested)
- by in-5.smtp.seeweb.it (Postfix) with ESMTPS id D197D600832
- for <ltp@lists.linux.it>; Tue, 22 Dec 2026 13:48:34 +0100 (CET)
+ by in-5.smtp.seeweb.it (Postfix) with ESMTPS id 49285600818
+ for <ltp@lists.linux.it>; Tue, 22 Dec 2026 13:48:40 +0100 (CET)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=s+JsljiV9rfLllgN5JIzO19rAq6dbEUaIRbR4Bfb3vk70ZSUBx1L1HwmahMRNAJVhX/5948B6FIYFp1mVKJpzn5g2jRu0Tw8EfKzjrLgpJOIafPk3sa9brCwhFucdwpv3Xx0/dm+MKJcUg06/F7IudJInMn6v3F04adyR09escsVp06RIJZ7XTYxeGER7OI5CY6MD3ZU3g30aYwFTfr+NIyMFKWk43gsLVKLCd3uIVbsSTuVGvnSi6YXM163TjskDVGK89X0psawYpRLPXYV+/NDaPJZa3DoIJGpf+SZuNmX1lrnSfRLxgDSnYv+QD/Vd3iYNtaz+o+md8NL7hXCiA==
+ b=prnbawvboEurHT0I1RTZE8O/+/VGH2dSM3EO1F6Pw7utEb9XwMSS3HyQIC+1nn7QpvBVblyk51lH2554FXE7+Ray+8HUeLtjdp3H36upwcBQnv9JXBduRLZEE7afGTVI9ltCh/R4E1kqzptpdVVgHpvnDH5O7y9m9a4CzozFh/6BJbZxGeOdi95093mFiQF+MhNJKnHuTIyFdTd6FzP6qJDRLb/rw6VC5Lae5zAnHmKJ1FqdNp3rcIYZ9pQE2OR96jSaua8eKhhjKksK0n0SHT5UC+I9E/yFpzphkfM+4AlgP71qXGj7Qr+Ej+jCjHIYoFaCA8vY8vMPogLAHxgX/w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QMV9dXcZlg2j9COnVr0tQh3QKaBSBwm9nqoKNpUslb8=;
- b=K+QNecLhBzeZzy5s2L5HDAXJHKsq76nfs39xWZxOXKJtyvLfnN3vL99O6mjHarEtcqvHnHK3gvhMrhdFEauWb8t6lzOrHUd1AIedga93UcuUIhZ/WOSJ/gf50nhr4SDmskjwn3xOBDbXRVyEHdAbgO4xSt9Hvaq8u5wr9YqHiNjLn7dlStBgQJrrnMPwK8h4imAACkSK7vdRUSMp64Dv3tTDy1kq+xzm7Qn0LRc6gX/bDaW/sioSyhR0xjW7VyS5C/SvgJFufW1K8pL4A7/bERRARlBclwfDXF2qCLTYVwTOV+NgZNqIkxoiKsrwmeBO7U2Oi99xrfThuJEFPuUkRg==
+ bh=6BuCsoFkdZ9MYExjUoOWiWMANU8UGpfj/WsT5Rnfwdw=;
+ b=AfUqqbWeiN1963VuPTIweAi81ropBlkRXFLlqHgx66lmpOmgksTnwQEIchwXGWu9hm76JIe47Ot9i6+WWKYRUEnGomp73ELW6XUxbqSJcH/CBV8wgrhHZp0mdXIvQboA43rIg6WubyxY5EaNC4zKBBh4WMqwI3wuwYemS0jaGQwUynh3A/+HVSdXuG4K2nvL3z9AX8tF6JFBqwNbYKwCTOISb0+2Vo3eLF21Xgz2oHf0X9cyn0s+wGjw0ztAdpjzg92ZjZjhHwEORy2ztU6IxxeEExDdVH7V5eeIh5Jfo8p5O8MTwzyvBNt/hLVs0rEfWhQgg84SVemD/qTDOluvcg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QMV9dXcZlg2j9COnVr0tQh3QKaBSBwm9nqoKNpUslb8=;
- b=fROisdW9ackQ0mQJkbp3E2pB9AtTT9WKMODAUkioBUplxUw6RuJgWFLnsyUNcaXW5ZYwM7ZxWkwDuYLtLI6dIpyRue1IsrBsk0SAt/fbcYUyLhUlIUsmDctz/bZvfyACHbvPeA6il0ury0aJWwPcZkBo5AQKeRNKlew76LqNtOu6GLAqaZ2V3vZPnycnOWWxeebFEig8r+yDcf0BQQXiXEii/KYVskXGSvGu4Hez/a5N+mGt/55AIcn8r31HTIE+4QaIFk/MV+fItZlQyyKZH7kgGSv0KqngaUJRIZYHKh0kRJovM/HsNvEh4TnBdgLuX33U7WHfVZSzr0y0mq9isg==
+ bh=6BuCsoFkdZ9MYExjUoOWiWMANU8UGpfj/WsT5Rnfwdw=;
+ b=i1aIvpsEz05m6v/FqUDT1ZMZWhddtk6OWQUIGV04o6mdXo/4gBSsLWpq1XnRJn4wkCIZvRTFw18zxT10AiVo1vY4G0jLnel2kdIMgrxv2SeyKyafi5j9ejrSzZxUhLskNonSMYLTPxkYdAKdHLqxPxSl/YXNWDkSp9A/X9NevwPqUHocC/GgMKoqmz/Tn+fS0Tf01QuqOUB8NaTEPa2dRaXD8LIb9RbWM/TOq4ZXl1KoPMmzAmNQS8HCiA8BkEwi96Z6CorDnZ1P144hwwZFPrAKP1sEOS0i6zSbLMgR3p4VAoFAG6FwGcBT9LuW8L8QdX5QKFsZmofpiopKAGFPoA==
 Received: from SY8P300MB0966.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:296::20)
  by SY8P300MB0134.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:263::9) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 12:48:32 +0000
+ 2026 12:48:36 +0000
 Received: from SY8P300MB0966.AUSP300.PROD.OUTLOOK.COM
  ([fe80::f75f:ee88:7121:b008]) by SY8P300MB0966.AUSP300.PROD.OUTLOOK.COM
  ([fe80::f75f:ee88:7121:b008%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 12:48:32 +0000
+ 12:48:36 +0000
 From: yang lei <yanglei_fage@hotmail.com>
 To: "ltp@lists.linux.it" <ltp@lists.linux.it>
-Thread-Topic: [PATCH 3/4] openposix: Ignore stale errno when querying priority
- limits
-Thread-Index: AQHdkhLA5cbTUf97CUuqiwFQ5Rb6qA==
-Date: Tue, 22 Dec 2026 12:48:32 +0000
-Message-ID: <78123f0cea55342760c5b9d675d529eca4cb8253.1797942494.git.yanglei_fage@hotmail.com>
+Thread-Topic: [PATCH 4/4] openposix: Check scheduler query results before
+ comparing values
+Thread-Index: AQHdkhLCo8d/lvmLFEaY1SN1Ezs+sw==
+Date: Tue, 22 Dec 2026 12:48:36 +0000
+Message-ID: <cbbbb7394cc38f16352325c5ff338dfb267dfcae.1797942494.git.yanglei_fage@hotmail.com>
 References: <cover.1797942494.git.yanglei_fage@hotmail.com>
 In-Reply-To: <cover.1797942494.git.yanglei_fage@hotmail.com>
 Accept-Language: zh-CN, en-US
@@ -62,61 +61,62 @@ X-MS-Has-Attach:
 X-MS-TNEF-Correlator: 
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: SY8P300MB0966:EE_|SY8P300MB0134:EE_
-x-ms-office365-filtering-correlation-id: 1b49ab2c-a9c8-4a7b-759e-08df6029e2c9
+x-ms-office365-filtering-correlation-id: 687b75bd-f2c4-48a6-b124-08df6029e501
 x-microsoft-antispam: BCL:0;
- ARA:14566002|19110799012|25031999004|15080799012|31061999003|8062599012|38102599003|24021099003|51005399006|8060799015|25010399006|440099028|3412199025|102099032|40105399003;
-x-microsoft-antispam-message-info: =?us-ascii?Q?ZgLOCWejz2TjBxLEB3WsW0JJXfn6UEpRYfTJO56ALgy8eJFqSsKWjqEB3b6l?=
- =?us-ascii?Q?EKDqb3XSYVsjcPT1NzVv4cl4VHxoXXnHiMH9i/B/cSK+dfsiEx8N2AQYfpWl?=
- =?us-ascii?Q?pPlrVYIEeqQ0cMCpIGm1rFLtg+OkALCVXcU/nibbQsS8iTdHX3tUyIfdRRle?=
- =?us-ascii?Q?Xng9TQqBYBsqn8X+/r2xAHS690pbdgk7V22b1HbMIfx9CDP26nNqaVTiyG69?=
- =?us-ascii?Q?AWvJATcBJEEjko2Rl6nLJcNr89tuyIMPPKJKF3m1oGJpD9h/zhHhYKE8gmBt?=
- =?us-ascii?Q?M7PdTwx4ychELw34fuxGppOyo3p9xbpsCSS/oY+pNVh3KkA5bcbTzjNT1xDO?=
- =?us-ascii?Q?FQfP9rT2+kgzsyTXupWbxP2IpEH6iuuZdlbQr01CFFMKucwz79osJdY076qN?=
- =?us-ascii?Q?As87wQFqpra/azeO57quXcqU8Z4UfbWZvPkDZRrD+ezC3g77K4HtF5AU1r/y?=
- =?us-ascii?Q?PDf/RIPF5n8eUzPDwrn3LIRQpqY7LzDfctEcfHjDabU1xSRmyDVXDoIrg5Y1?=
- =?us-ascii?Q?dwBNlzCFyUw2FXhQxdxYm1uoBRrdFNyHRi3rE6+1p+atQ/C/cyjCC6yEuS0Y?=
- =?us-ascii?Q?octqBNuKTl+cczXtiGF1tGnrf8TCrthK+WOPnBFA4Vlk2Y1VoaNMk/aR7F2T?=
- =?us-ascii?Q?UdXhS8Ek063kjpUd2K9XbNxBSY1cc1RteVPTFicVPDHN9OPbcIlBj4yjA0rD?=
- =?us-ascii?Q?qElcgxxGOMxQacUG649zAv/40B125Ahurl5+coVw3FDCUqs7ia8epEBYZhTC?=
- =?us-ascii?Q?2gSPq8xoP/+RZkwsofZ5H1pihJAETctlbb8T7holruawC+TFHrN/TxxC59P6?=
- =?us-ascii?Q?s3TY12qhj/ky9U6QEvtlXTqvzfS8KYkQ2d79Nmah+ktgEjsNHw9QVSgD2uDA?=
- =?us-ascii?Q?V/nuBys3sAhhZY7PBevOlNCGg712jAcapgrQlMtoJIttcgDUBUQbNHsIX/TA?=
- =?us-ascii?Q?ITT5nPJYi0YqLnmX5Ndy6NOpVBbL1YsWWkKXF7XOs9VggpQFe2QHk//V3ae7?=
- =?us-ascii?Q?MdP8?=
+ ARA:14566002|19110799012|25031999004|12121999013|15080799012|41001999006|31061999003|8062599012|38102599003|24021099003|51005399006|8060799015|25010399006|440099028|3412199025|102099032|40105399003;
+x-microsoft-antispam-message-info: =?us-ascii?Q?HaCoXbgfbyZiVpYEwSM1XIgWJ/CpJBCmYS8jEbjR/VeuAlkJaeBhfJxxD4yj?=
+ =?us-ascii?Q?iokBkxVD9IRELAQNNRF3W1Jfvz6hydi3J8Qy1u5CWLj06Gz0y5nVl+OGhoFH?=
+ =?us-ascii?Q?P6+ERsVKdl7/dsjf8xvSTHlKBt+0A4phZzDeGjs5nqCUnnm8aXX12YcjUuVi?=
+ =?us-ascii?Q?/DeO4CNK8AdlAFzxwBWGg81pRt/aNvnkfA+fkxOaqN0yrzxaptVLLvo6ZW+R?=
+ =?us-ascii?Q?Q8WYtc0hRuUE40x5ezP/APNZnBx/rP4fcSqDaO13pFBX5KqF1fjA9zYXlNQA?=
+ =?us-ascii?Q?niZNNoFZ2srIpj/z4PAPX5zOQAK7UHRt+snegQAOmUBTl/Hynny+BZC7HQvV?=
+ =?us-ascii?Q?LcyvlVyP85NzEHVyzyUBy8141iBPtKO1ixzZPliaPAsBoy2jihMDCtVrOOmt?=
+ =?us-ascii?Q?OIAE7F6sIPIW7geldCevXpIo62l/lPgAbm27w90UJ6lKMGdOmHd8Lzb8tG1o?=
+ =?us-ascii?Q?xydGrDubtrlHQdDDQWI7FbFN0QFKuHkTT1AwX7FogbHL+qHICymzovYgwCkA?=
+ =?us-ascii?Q?Pe0UFyR4gK3nFNOFh+82/kXQwueepRFiM8s45ug0sXjYPGKobcKdDw5OdDdF?=
+ =?us-ascii?Q?VbKcvyk895wItF4nyE2KUgUUvGcf2mKTtbPYnO2HwOREcB2MI9tsfBArbwEK?=
+ =?us-ascii?Q?asoux6KW8EkAFhUYB+jsc7mv8I8utIFrgJ1O+qcLNMr9n+7E4YH68lyeXu11?=
+ =?us-ascii?Q?hHClF78fTegPfBVFEeq6vP3JWuIHbfuyAv8Es2Hqx58UbytIethghEQV7FjN?=
+ =?us-ascii?Q?+1uC6MyBDGGDrJN1qOyjjDqozUAZSTdUOQFGT7BFCOgp+Cl2gJexuPQf3VyI?=
+ =?us-ascii?Q?oVz6WrPgx2yC/UXdpcxrRrUNYzAyr6kuHFa+VJyHMo/hpXNtjok9W5J9nw7s?=
+ =?us-ascii?Q?A0c5qDFdh9A27Ich50SMArjbM7I6HujwjiGTdTozec9MBUN97lXseoZxzr9t?=
+ =?us-ascii?Q?8J9MK6w0AGbcfKXB3UInGUngK9C6vkQgna7I99ZW3J7+gNj9LjYjoQAtpcF6?=
+ =?us-ascii?Q?qRyairEUzOyhttAl5aBVYZHK73r6Ygb3hCRjRwl98Q4doPmhykWQKv3pC2F2?=
+ =?us-ascii?Q?71fWRDhk?=
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?l2NZc9fIipdIOq54pjbXteC1WMOiYWdHjgDKwq9cIJej5zPUTHLF9UOtpT1R?=
- =?us-ascii?Q?JO5fkAf0Pm6QDiRyIcpO/1ZojSPVcM62xYlOU271sERrtM3jW7nSs/HuP5nk?=
- =?us-ascii?Q?FHbgqm+9Ol2ym1NSysCVMR+umF/SLzVxnzSjFKR25wjPE0x2270aShHcOhnW?=
- =?us-ascii?Q?cjg+SqCTCKx/DV8oYhedPbY+1SFqgCkw1SqiK0t5s3dPQoBPB9HNv1XzElKI?=
- =?us-ascii?Q?SiNy7zggT7rHt5zuLxLkRJy+nEik7FJHGJZdvSKYotiBtqi6k4lmVHNMjqlw?=
- =?us-ascii?Q?C88S2EAaWJm3veUGLKSq5KItUaiOIy7g3ZZ+SqQCWXcKZiVfkuzhfZ3o5s9j?=
- =?us-ascii?Q?XSsk4/ohGmWkVMe/JsJXbbyD6KiFXkHrDZPKzH07MxdqUHOq/A8mMXa+QmOo?=
- =?us-ascii?Q?zwZJtcsG53VLm1hxcq9xs5tdKeVEz71o9S4jQak2AjKzUh5LHkmuHTllCaop?=
- =?us-ascii?Q?0oRNqnHR4gkYDbQWqMvvcQ+EfNpa0IuZw2wTBRxYfgb9v2EsHHIiKKawOFK4?=
- =?us-ascii?Q?O0itsiexQKliAGQavqzdUfEvHge/oWQbzgTWNGXcow6ZYIk9Enrmpbp/jGs2?=
- =?us-ascii?Q?OZSQ6gh+weWKm2RKYWu+bgxZIbjb1jtYyGIClLLTEbg6sBA48CZdO/E8zaLB?=
- =?us-ascii?Q?1KJIcMj/maiicAawVdMbuT1p6KLj9xobKmuSvbutziKsfD4NldJbu2iBu6F7?=
- =?us-ascii?Q?+Z+5/cZ2yzz63i5TjGf1cBLx86NoR4tPaaIOcKnSeehEqAZVqpel12qWER0u?=
- =?us-ascii?Q?Fpu8FffQxxKuoD/YtpF4iHNMbtHeD7tGkxUuU9qk0TmB/VU0iziqw5XtwEmV?=
- =?us-ascii?Q?GjpOzkpRE8VH0dtRySemxMfTCeAX7zqpOpXfBUzuqY7Q1ECGV70gvTTaq1b0?=
- =?us-ascii?Q?u6YZhoAu59d+MQQXIAkon3DIfgypE+p+SUFBW5s8dZ9yixPxBLrzwzkXE3Jj?=
- =?us-ascii?Q?sTABo3tpmBOb2l8osHa0oc8jd0dK6833QfPy7jDm/oaZSA+DD1LohE8hXRbz?=
- =?us-ascii?Q?ioVBB5jWST4W6jX12xRkjGYQZtBUPobHvP9xep6A4gRBecjuo75ZqCgbnWGi?=
- =?us-ascii?Q?ww3lrfIqbMXO8p8muDOLhvd9v0Wi3+FOKAPDGnBNnA701PtjgkHz+tTPZ8ml?=
- =?us-ascii?Q?518+HN6KcWd3qS3rvIEy+CgLircdxYAS315W83cFV3nfwPpaO4KhAep+hZJs?=
- =?us-ascii?Q?a+xXlv4pCR5okWVSFFhxvfvkgQbuTlOIgaUgpVyrD/A9RVIFI4FKPlwKTQUq?=
- =?us-ascii?Q?miydAglR7HtUzJq5CB6ariP4yeoDmr3ZK1GR+6HzntCvRAtpkeVvexn0dPm8?=
- =?us-ascii?Q?qSwcZMOa4wHH7PcboMIiRBjgVBj/N/A5CsZu/S044eS2Y0KKMPuWfeFR2l8J?=
- =?us-ascii?Q?VmtOVfT/PdiNYWWWsNrtMFsMI6+S?=
-Content-ID: <FAAB9CAC9AFE5F43B91212933157B4B7@AUSP300.PROD.OUTLOOK.COM>
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?rQjiQ0Dk9uP5lGrck7c7e0I0zTBqCK0calXYCJyv5YfbGqOoPvI8lzXZYLII?=
+ =?us-ascii?Q?u1O9iD6scMhaljiRyvHycwwOLYVn8Zq/wKL3x7RMqNhnUzmdhCPKMdYbIOuU?=
+ =?us-ascii?Q?1/c+q1C8HC7/E6T7SinKJtd0WLvV5wJ+eYQavmS/4TJnuSfpCdYCoyAIbPSB?=
+ =?us-ascii?Q?X7WrIOTrPncDe6unDPAtX08TcU+ZDy0er8K7FbyOeHACRHgUUxeGACuIdUFY?=
+ =?us-ascii?Q?ZXg41kUcMRCC6kxv4ud2B/idE6fwQcDFx1PO0VLuXGdLLDJqzXT3NAiLuejJ?=
+ =?us-ascii?Q?LFzAzeVYdYjNGSt81ouCjux0uQgSSWSECop7WmM3HUb/FOCn+nBMOXvIsRf+?=
+ =?us-ascii?Q?ah2gjXIsuEE2fuqtEnyCUAmZVHvLnLoj+2jAol2hev260obx2TZeyrY1U6Wf?=
+ =?us-ascii?Q?7bwRw9E8IgWkb8sIQa06RHvJjySaZiMiiDEBr//zhl+2jAnhE9+0XrMou1WD?=
+ =?us-ascii?Q?mPhqSMNjbvuJ1GNmp3vswA9xAf/x7/liMOrkwpNuQwYugIMkdwnr4a7JrHeW?=
+ =?us-ascii?Q?NSyf7MvitZXpDA+T2U3CTnaOQvYGaFylQHE0VcOhDgLe1q4ALIos3c2q8ycA?=
+ =?us-ascii?Q?fd9ag8z8gqdPZjKvX4NNA2pdJ7JpmlsH7dJLMhEakDBT5syZhCJso4iOakyZ?=
+ =?us-ascii?Q?h7SOi1vI+qexd04ZggIume9LBDjfl1NZXpSN/N7a9O5e9UXDwMJSgw/jd6tk?=
+ =?us-ascii?Q?zsVktQrqXXh76vhygK8hrPNay46X9wcKDcb1dvrLwb7zUfQel2eeHN1AB3wh?=
+ =?us-ascii?Q?tfuG4h/gFg18XW7oivq0B88cah3vpf2nybEB4Vl47DSR5vTnZHQjzeynpIIX?=
+ =?us-ascii?Q?c5y84qhI9xUaYhANZRjXT2WEmWnj8oo1SAU2tohjYFs9DywvPAOuzqFeWOeV?=
+ =?us-ascii?Q?SVemDeAiyXNyHrVvuN4W2GKDgaOH21SHHRYUfbRj+vmmrnHxgrQoMeABn+a2?=
+ =?us-ascii?Q?tzb5DFMW66b8oY+S/pXDBuNglpjmIHZSDfY4EM42Xga+Br/NCZJhKDfhzoJy?=
+ =?us-ascii?Q?2N7/Gf6brLqtTYhH100HBFZHhtGZsA3aZfA0CRguBbk+KJEccG7MobaqB2uo?=
+ =?us-ascii?Q?DrmafDyfRPn2am/mKMz7uwXTXGq2RZ3vj1d8Pdw+zdRE+cDlqUcX3rBK7gEt?=
+ =?us-ascii?Q?sonqFihfIzvSKWA4gU7zlw+9RCDUuRfdN8xOQ3haFtT+HKU4ntk410NY7ta+?=
+ =?us-ascii?Q?l9hQ7hWyvEVmurRj61BRvi9waVUSGS4CvJC7e2Fb1oW/IV9zWNKZv8ksiPZ1?=
+ =?us-ascii?Q?MI0pCmqa9t2y5FDmvbEzAraj/nd495++MPVvN3bCBVGuayAWe1pJNRA4ivNw?=
+ =?us-ascii?Q?ZBaZ97hDDJNVPYqH4ag8auFC8+m/1Tl3z98xZohtkbJaF6pnQD+61bdtVw/k?=
+ =?us-ascii?Q?ceUKDLprSWF1qSeDotxlx9S6BSi6?=
+Content-ID: <E56EAC06C9A541408522FBB9B82F6434@AUSP300.PROD.OUTLOOK.COM>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-4606f.templateTenant
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: SY8P300MB0966.AUSP300.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1b49ab2c-a9c8-4a7b-759e-08df6029e2c9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 12:48:32.4573 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 687b75bd-f2c4-48a6-b124-08df6029e501
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 12:48:36.1557 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
@@ -131,8 +131,8 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 X-Virus-Scanned: clamav-milter 1.0.9 at in-5.smtp.seeweb.it
 X-Virus-Status: Clean
 X-Mailman-Approved-At: Tue, 22 Dec 2026 18:26:51 +0100
-Subject: [LTP] [PATCH 3/4] openposix: Ignore stale errno when querying
- priority limits
+Subject: [LTP] [PATCH 4/4] openposix: Check scheduler query results before
+ comparing values
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -146,158 +146,237 @@ Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Both priority limit functions report failure by returning -1.
-Use that result to avoid rejecting valid minimum and maximum
-priorities when an earlier call set errno.
+Successful scheduler queries can leave errno unchanged. Check each
+return value directly and report unexpected values without using
+errno. Reject unchanged priority outputs before comparing them so
+two missing results cannot pass.
 
 Signed-off-by: Lei Yang <yanglei_fage@hotmail.com>
 ---
- .../conformance/interfaces/sched_get_priority_max/1-1.c        | 3 +--
- .../conformance/interfaces/sched_get_priority_max/1-2.c        | 3 +--
- .../conformance/interfaces/sched_get_priority_max/1-3.c        | 3 +--
- .../conformance/interfaces/sched_get_priority_max/1-4.c        | 3 +--
- .../conformance/interfaces/sched_get_priority_min/1-1.c        | 3 +--
- .../conformance/interfaces/sched_get_priority_min/1-2.c        | 3 +--
- .../conformance/interfaces/sched_get_priority_min/1-3.c        | 3 +--
- .../conformance/interfaces/sched_get_priority_min/1-4.c        | 3 +--
- 8 files changed, 8 insertions(+), 16 deletions(-)
+ .../interfaces/sched_getparam/1-1.c           | 20 +++++----------
+ .../interfaces/sched_getparam/2-1.c           | 25 +++++++++++++------
+ .../interfaces/sched_getparam/3-1.c           | 23 ++++++++---------
+ .../interfaces/sched_getscheduler/1-1.c       | 20 ++++++++-------
+ .../interfaces/sched_getscheduler/3-1.c       |  7 +-----
+ .../interfaces/sched_getscheduler/4-1.c       | 15 +++--------
+ 6 files changed, 50 insertions(+), 60 deletions(-)
 
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-1.c
-index b09ec4e2a..cd9417249 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-1.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-1.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include "posixtest.h"
- 
-@@ -23,5 +22,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_get_priority_max(SCHED_RR);
- 
--	if (result != -1 && errno == 0) {
-+	if (result != -1) {
- 		printf("The maximum priority for policy SCHED_RR is %i.\n",
- 		       result);
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-2.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-2.c
-index b1a7c6bd9..b1f146403 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-2.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-2.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include "posixtest.h"
- 
-@@ -23,5 +22,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_get_priority_max(SCHED_FIFO);
- 
--	if (result != -1 && errno == 0) {
-+	if (result != -1) {
- 		printf("The maximum priority for policy SCHED_FIFO is %i.\n",
- 		       result);
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-3.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-3.c
-index 7acf9b071..f78274f4b 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-3.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-3.c
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/1-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/1-1.c
+index c343b9361..8be441193 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/1-1.c
++++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/1-1.c
 @@ -14,5 +14,4 @@
  #include <stdio.h>
  #include <sched.h>
 -#include <errno.h>
  #include <unistd.h>
  #include "posixtest.h"
-@@ -26,5 +25,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_get_priority_max(SCHED_SPORADIC);
+@@ -27,16 +26,9 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
+ 	result = sched_getparam(getpid(), &param);
  
--	if (result != -1 && errno == 0) {
-+	if (result != -1) {
- 		printf
- 		    ("The maximum priority for policy SCHED_SPORADIC is %i.\n",
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-4.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-4.c
-index 8b94a9215..e41bba155 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-4.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_max/1-4.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include "posixtest.h"
+-	if (result == 0 && param.sched_priority != -1 && errno == 0) {
+-		printf("Test PASSED\n");
+-		return PTS_PASS;
+-	}
+-
+ 	if (result != 0) {
+-		printf("Return code is not zero.\n");
+-		return PTS_FAIL;
+-	}
+-
+-	if (errno != 0) {
+-		perror("Unexpected error");
++		if (result == -1)
++			perror("sched_getparam");
++		else
++			printf("sched_getparam returned %d instead of 0.\n", result);
+ 		return PTS_FAIL;
+ 	}
+@@ -47,5 +39,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
+ 	}
  
-@@ -23,5 +22,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_get_priority_max(SCHED_OTHER);
- 
--	if (result != -1 && errno == 0) {
-+	if (result != -1) {
- 		printf("The maximum priority for policy SCHED_OTHER is %i.\n",
- 		       result);
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-1.c
-index 43814793d..331145845 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-1.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-1.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include "posixtest.h"
- 
-@@ -23,5 +22,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_get_priority_min(SCHED_RR);
- 
--	if (result != -1 && errno == 0) {
-+	if (result != -1) {
- 		printf("The minimum priority for policy SCHED_RR is %i.\n",
- 		       result);
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-2.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-2.c
-index bdc95297a..703d65007 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-2.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-2.c
-@@ -14,5 +14,4 @@
- #include <stdio.h>
- #include <sched.h>
--#include <errno.h>
- #include "posixtest.h"
- 
-@@ -23,5 +22,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_get_priority_min(SCHED_FIFO);
- 
--	if (result != -1 && errno == 0) {
-+	if (result != -1) {
- 		printf("The minimum priority for policy SCHED_FIFO is %i.\n",
- 		       result);
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-3.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-3.c
-index d33cba9f6..637726f5e 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-3.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-3.c
+-	printf("This code should not be executed.\n");
+-	return PTS_UNRESOLVED;
++	printf("Test PASSED\n");
++	return PTS_PASS;
+ }
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/2-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/2-1.c
+index e4a774329..53461ac99 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/2-1.c
++++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/2-1.c
 @@ -14,5 +14,4 @@
  #include <stdio.h>
  #include <sched.h>
 -#include <errno.h>
  #include <unistd.h>
  #include "posixtest.h"
-@@ -26,5 +25,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_get_priority_min(SCHED_SPORADIC);
+@@ -23,15 +22,27 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
+ 	struct sched_param param0;
+ 	struct sched_param param1;
+-	int result0;
+-	int result1;
++	int result;
  
--	if (result != -1 && errno == 0) {
-+	if (result != -1) {
- 		printf
- 		    ("The minimum priority for policy SCHED_SPORADIC is %i.\n",
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-4.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-4.c
-index 51fa309b1..2524576cd 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-4.c
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_get_priority_min/1-4.c
+ 	param0.sched_priority = -1;
+ 	param1.sched_priority = -1;
+ 
+-	result0 = sched_getparam(0, &param0);
+-	result1 = sched_getparam(getpid(), &param1);
++	result = sched_getparam(0, &param0);
++	if (result == 0)
++		result = sched_getparam(getpid(), &param1);
+ 
+-	if (result0 == result1 &&
+-	    param0.sched_priority == param1.sched_priority && errno == 0) {
++	if (result != 0) {
++		if (result == -1)
++			perror("sched_getparam");
++		else
++			printf("sched_getparam returned %d instead of 0.\n", result);
++		return PTS_FAIL;
++	}
++
++	if (param0.sched_priority == -1 || param1.sched_priority == -1) {
++		printf("The 'sched_priority' member did not change.\n");
++		return PTS_FAIL;
++	}
++
++	if (param0.sched_priority == param1.sched_priority) {
+ 		printf("Test PASSED\n");
+ 		return PTS_PASS;
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/3-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/3-1.c
+index 15895d141..e8737e1c1 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/3-1.c
++++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getparam/3-1.c
+@@ -13,5 +13,4 @@
+ #include <stdio.h>
+ #include <sched.h>
+-#include <errno.h>
+ #include "posixtest.h"
+ 
+@@ -25,20 +24,18 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
+ 	result = sched_getparam(0, &param);
+ 
+-	if (result == 0 && param.sched_priority != -1 && errno == 0) {
+-		printf("Test PASSED\n");
+-		return PTS_PASS;
+-	}
+-
+-	if (errno != 0) {
+-		perror("Unexpected error");
++	if (result != 0) {
++		if (result == -1)
++			perror("sched_getparam");
++		else
++			printf("sched_getparam returned %d instead of 0.\n", result);
+ 		return PTS_FAIL;
+ 	}
+ 
+-	if (result != 0) {
+-		printf("returned code is not zero.\n");
+-		return PTS_FAIL;
++	if (param.sched_priority == -1) {
++		printf("The 'sched_priority' member does not change.\n");
++		return PTS_UNRESOLVED;
+ 	}
+ 
+-	perror("Unresolved test error");
+-	return PTS_UNRESOLVED;
++	printf("Test PASSED\n");
++	return PTS_PASS;
+ }
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/1-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/1-1.c
+index 03f940e85..a8c0f93d8 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/1-1.c
++++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/1-1.c
+@@ -14,5 +14,4 @@
+ #include <stdio.h>
+ #include <sched.h>
+-#include <errno.h>
+ #include <unistd.h>
+ #include "posixtest.h"
+@@ -25,18 +24,21 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
+ 
+ 	result0 = sched_getscheduler(0);
++	if (result0 == -1) {
++		perror("sched_getscheduler");
++		return PTS_FAIL;
++	}
++
+ 	result1 = sched_getscheduler(getpid());
++	if (result1 == -1) {
++		perror("sched_getscheduler");
++		return PTS_FAIL;
++	}
+ 
+-	if (result0 == result1 && errno == 0) {
++	if (result0 == result1) {
+ 		printf("Test PASSED\n");
+ 		return PTS_PASS;
+ 	}
+ 
+-	if (result0 != result1) {
+-		printf("Different results between pid == 0 "
+-		       "and pid == getpid().\n");
+-		return PTS_FAIL;
+-	}
+-
+-	perror("Unexpected error");
++	printf("Policies differ for pid 0 and getpid().\n");
+ 	return PTS_FAIL;
+ }
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/3-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/3-1.c
+index b8dda80e3..260eb52d8 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/3-1.c
++++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/3-1.c
 @@ -14,5 +14,4 @@
  #include <stdio.h>
  #include <sched.h>
 -#include <errno.h>
  #include "posixtest.h"
  
-@@ -23,5 +22,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
- 	result = sched_get_priority_min(SCHED_OTHER);
+@@ -50,9 +49,5 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
+ 
+ 	if (result == -1) {
+-		printf("Returned code is -1.\n");
+-		return PTS_FAIL;
+-	}
+-	if (errno != 0) {
+-		perror("Unexpected error");
++		perror("sched_getscheduler");
+ 		return PTS_FAIL;
+ 	}
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/4-1.c b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/4-1.c
+index f824bc9ea..0c1a936e5 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/4-1.c
++++ b/testcases/open_posix_testsuite/conformance/interfaces/sched_getscheduler/4-1.c
+@@ -14,5 +14,4 @@
+ #include <stdio.h>
+ #include <sched.h>
+-#include <errno.h>
+ #include "posixtest.h"
+ 
+@@ -23,16 +22,10 @@ int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
+ 	result = sched_getscheduler(0);
  
 -	if (result != -1 && errno == 0) {
-+	if (result != -1) {
- 		printf("The minimum priority for policy SCHED_OTHER is %i.\n",
- 		       result);
+-		printf("Test PASSED\n");
+-		return PTS_PASS;
+-	}
+-
+-	if (errno != 0) {
+-		perror("Unexpected error");
++	if (result == -1) {
++		perror("sched_getscheduler");
+ 		return PTS_FAIL;
+-	} else {
+-		perror("Unresolved test error");
+-		return PTS_UNRESOLVED;
+ 	}
+ 
++	printf("Test PASSED\n");
++	return PTS_PASS;
+ }
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
