@@ -2,115 +2,99 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E4B606A31A
-	for <ltp@archiver.kernel.org>; Wed, 23 Dec 2026 15:08:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45609606A31A
+	for <ltp@archiver.kernel.org>; Thu, 24 Dec 2026 02:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ovJ96IDf;
-	dkim=fail reason="signature verification failed" header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=K0lQ1tWp;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=0q3LWQdP;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Xt3pII/J
+	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=MC2X5TTm;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=f11fE6s4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lists.linux.it;
+ i=@lists.linux.it; q=dns/txt; s=picard; t=1798079303; h=to : date :
+ message-id : mime-version : subject : list-id : list-unsubscribe :
+ list-archive : list-post : list-help : list-subscribe : from :
+ reply-to : content-type : content-transfer-encoding : sender : from;
+ bh=qOPXE/IABys5WNZdigFKDwVG5iuQvhdbjzkHyLF/x7U=;
+ b=MC2X5TTmTVYA3P5CWS0PzFY+PVw9zUmQwDoKBEmebP6qqOUWHSU6rr4q6cCSFWBs3nMYg
+ DQsScLpwvT3poZTqgt8YU5r2jjwAzDPqy9hUXuSFMLmXNB74HDY0pfAoMWtwoY1i/u7Pr87
+ Edy2jQqJlMu/lFw5wbrKcqmiVFGGen8=
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id 3F4813EC674
-	for <ltp@archiver.kernel.org>; Wed, 23 Dec 2026 16:08:46 +0100 (CET)
-Received: from in-7.smtp.seeweb.it (in-7.smtp.seeweb.it
- [IPv6:2001:4b78:1:20::7])
+	by picard.linux.it (Postfix) with ESMTP id 6C2463EC68C
+	for <ltp@archiver.kernel.org>; Thu, 24 Dec 2026 03:28:23 +0100 (CET)
+Received: from in-7.smtp.seeweb.it (in-7.smtp.seeweb.it [217.194.8.7])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 298AE3E4E89
- for <ltp@lists.linux.it>; Wed, 23 Dec 2026 16:08:31 +0100 (CET)
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ by picard.linux.it (Postfix) with ESMTPS id 007E33E8E36
+ for <ltp@lists.linux.it>; Thu, 24 Dec 2026 03:28:03 +0100 (CET)
+Received: from mail-wm1-x32d.google.com (mail-wm1-x32d.google.com
+ [IPv6:2a00:1450:4864:20::32d])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-7.smtp.seeweb.it (Postfix) with ESMTPS id B9E8620097A
- for <ltp@lists.linux.it>; Wed, 23 Dec 2026 16:08:30 +0100 (CET)
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-out1.suse.de (Postfix) with ESMTPS id E8331224C5;
- Wed, 23 Dec 2026 15:08:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1798038501;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=1ZBRt8MDqp4OPUDToalh6L28cWqeuWEE43TwWAPAMB0=;
- b=ovJ96IDfp19MHRTJK4SUdrF7w1fKtloMV6AjnHF86nGoMHowGHjKmjl73WRgINHSxMTEOA
- iIiPF8n51bhwp3KByvWsjAsxdq7Ebmkaq+JM2Ay0P5f3/fOK9L9i+if1PQgNwqrZiVdfKd
- oIwSKGvx6wkKV6qtowTvt9Rll9auFXo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1798038501;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=1ZBRt8MDqp4OPUDToalh6L28cWqeuWEE43TwWAPAMB0=;
- b=K0lQ1tWpLGj/QVBUYeo7z9YMofyDqn28pE15RutUASTSY+dnPSGqAVn3Epwp7DaOJFZd8Q
- qyal35M0TVdcNiCw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
- t=1798038500;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=1ZBRt8MDqp4OPUDToalh6L28cWqeuWEE43TwWAPAMB0=;
- b=0q3LWQdP/BN5NklUg+wqklh2tgPVPMwWhoVcrcNRVVM+2yjSMxrDq03zoq2AuZOFvUpWdw
- IhPwQjx3YM9M3lIDeUyvbyJVsrkLyegNK6/GOofnEiQ1S4c6aZ/pRw6MhLLmm7HWrdndeN
- s+Oc5KA/wMOsjtDg2jJnar4hPt0I27M=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
- s=susede2_ed25519; t=1798038500;
- h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
- cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=1ZBRt8MDqp4OPUDToalh6L28cWqeuWEE43TwWAPAMB0=;
- b=Xt3pII/JUsOfp3Cf2RrkQURhQTGvr1bOANS40spmVlM7UeWuPbZR0Qm6z/WIPAo6+xSDZE
- MAlLVcTCPzZqfjDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
- (No client certificate requested)
- by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A45CC13523;
- Wed, 23 Dec 2026 15:08:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
- by imap1.dmz-prg2.suse.org with ESMTPSA id wj79JeLjK2vlWAAAD6G6ig
- (envelope-from <pvorel@suse.cz>); Wed, 23 Dec 2026 15:08:18 +0000
-Date: Wed, 23 Dec 2026 16:08:17 +0100
-From: Petr Vorel <pvorel@suse.cz>
-To: Ricardo =?utf-8?B?Qi4gTWFybGnDqHJlIChTVVNFKQ==?= <ricardo@marliere.net>
-Message-ID: <20261223150817.GA166406@pevik>
-References: <ayo607FJC9L2KCPi@linux.dev>
- <20261222193901.336600-1-avinesh.kumar@suse.com>
- <DNRJY3H9UMBV.2QG3PV9CRVL0R@marliere.net>
+ by in-7.smtp.seeweb.it (Postfix) with ESMTPS id C3A45200345
+ for <ltp@lists.linux.it>; Thu, 24 Dec 2026 03:28:02 +0100 (CET)
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bdb38d83adso17911115e9.3
+ for <ltp@lists.linux.it>; Wed, 23 Dec 2026 18:28:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=suse.com; s=google; t=1798079282; x=1798684082; darn=lists.linux.it;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=BfFAqzbgxsFwVNh8af/XHV495UdIstHcpncOSSDC4ic=;
+ b=f11fE6s4l+dimG3CXz20o+bJdOOiW96XIUKfUDWfpHqu+7aA5sdbVOzt28OKDQeOrJ
+ 6/frlw/jnsKfK2hzvGNjdTfP9kiDa53CXOnrxjHIQ1IwwA6nj1Hirr5aBqlV1fcOi5Ci
+ vww+UtK9oIMGhqCZsuqvxZoufoOsVT4HD8CrGtMGQdacCcuKlqluA9QCSc8rl1fWHrOv
+ RIoGC3LFizV+lUbGTh92mbRdC2su3hEUPipqpoccwAeEWEbvod3qd8TDH3UKSQcySSp0
+ t52Hy/WvW8gsXMUkIIDty3JVtcQxjuQBrAYrb+LqmYlzEvhITIWNhaA6ug4DbzV8WxTN
+ 0vEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798079282; x=1798684082;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=BfFAqzbgxsFwVNh8af/XHV495UdIstHcpncOSSDC4ic=;
+ b=DglFQxw8v3oM+0GRsJbGs4bGOnI1Ngm6axa471mHFno3UMLdcOogYMK2D8PAzrFSCL
+ WGNKzYaqit138DwoxHml4vdqhf7q53BAcsMwUSR+Vs14bLgLOCttSpYowL7Y0kkt8j8l
+ ylYiIjzj2Fr2/fBDvd10Q8ssLdgOVgDMCf6GLNUZWkKtFF/n5nF5teF0PVkD/jUfYIcO
+ VUJWUWeDvgEVWsjOLL3Mr/Dr82o0X+dplCV1R3jFcxD+lFwn8Ve98v5wHhljrWhVnMXY
+ 911xkN2FU4q3ZJ8sAj7Fmm56SDwAbAwWu0j/1MO0MH7h1vbPgRjTbW5mQCcj8EFyo+AR
+ fvKQ==
+X-Gm-Message-State: AB4q+uEGBuAu5LqflwYLP2osN3Xp3c+rScYuWrj0vYM56JCPxSPkMuM0
+ Ed54rsPhnszTcZg7Q7t8YWjrFbQlPFpHSjncs9aYWDQzBnzttB8lugRbKukjBgLQ885wfVCOGHx
+ Yg6HRJQ==
+X-Gm-Gg: AZFdTZc03qTYSmZ0mdKFMhVpylxllGc4Tno/dhq5pDwfjdRVtXkqM39YXzBJq+7Ysr7
+ eX93hFzkxMDVCkw8VrNdE4hr/+kbMyy25VcLSggQW54I9YLJP5DvvrsGU7emL+0vPblEHvqqU2i
+ gH6x447skJ64WS6RTw6voiy/LsM5GKzCRB200tkQRtmY3/OOfxZmXVa9UEA2mB1rQpvXAewAcmw
+ uAL2Pr04J0XfZhjWy9X0Cl/C1oq5jRSIagRf3ynbAjaBgyDvu/4tWMS51nYgj/Vwh+zlf40Ifr8
+ v9TZ0L/gP8y8U+EcYKcN8s+X1I0l/2SYnIfp+GouYmYdHK/a6bcmfFUbxRHgQw27IK/9pZpEhg3
+ OvPyItwjHGZjCRw0npmBIKOsO+HaEW2FOMwfQhYGTIDMMnpzXdPDkRmmneqIah+EGqbqeJ6VSjK
+ QbB3aS3DB1AXkeS5Z6SHQhImvYiyF4lVsMh/h8mGPzF4M9gwmsP9rVbnQhOyPQr6A1hwMt4uCxO
+ 5HcJQ1OZpLNa1p/5Xq2BP6L+x9YyE7Bg79LJTYLyXERXpYOwb7eltwxLVPBt1kv17tbRvxhQGCw
+ CoLSIpnP9jYXSd3phDmR5SbPr8LhMcFmsjd2t6mlJBMQVeN3QDRtOID1J5dVJKIqYbvQ/J02LhD
+ OX37ErsQAKuP4zWIxdP2jWPTC0LUQFC8tq/WGPXTk/UExdCoa1m4aKXpuFC52SY0pOORqjkn901
+ tq
+X-Received: by 2002:a05:600c:620b:b0:4bb:7347:d5df with SMTP id
+ 5b1f17b1804b1-4bdcf8bfb23mr138575195e9.13.1798079282233; 
+ Wed, 23 Dec 2026 18:28:02 -0800 (PST)
+Received: from localhost ([2a07:de40:b240:0:2ad6:ed42:2ad6:ed42])
+ by smtp.gmail.com with UTF8SMTPSA id
+ 5b1f17b1804b1-4bdccbcc642sm169756605e9.0.2026.12.23.18.28.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 23 Dec 2026 18:28:01 -0800 (PST)
+To: ltp@lists.linux.it
+Date: Thu, 24 Dec 2026 02:27:57 +0000
+Message-ID: <20261224022759.2726-1-wegao@suse.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <DNRJY3H9UMBV.2QG3PV9CRVL0R@marliere.net>
-X-Spam-Score: -12.50
-X-Spamd-Result: default: False [-12.50 / 50.00]; SUSE_INTERNAL_BYPASS(-9.00)[];
- BAYES_HAM(-3.00)[100.00%]; NEURAL_HAM_LONG(-1.00)[-1.000];
- MID_RHS_NOT_FQDN(0.50)[]; HAS_REPLYTO(0.30)[pvorel@suse.cz];
- NEURAL_HAM_SHORT(-0.20)[-1.000]; MIME_GOOD(-0.10)[text/plain];
- MIME_TRACE(0.00)[0:+]; ARC_NA(0.00)[]; TO_DN_SOME(0.00)[];
- RCVD_VIA_SMTP_AUTH(0.00)[]; MISSING_XM_UA(0.00)[];
- RCVD_TLS_ALL(0.00)[]; RCPT_COUNT_FIVE(0.00)[6];
- FROM_EQ_ENVFROM(0.00)[]; FROM_HAS_DN(0.00)[];
- DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
- RCVD_COUNT_TWO(0.00)[2]; TO_MATCH_ENVRCPT_ALL(0.00)[];
- DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:replyto]; 
- REPLYTO_EQ_FROM(0.00)[]
-X-Spam-Level: 
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Virus-Scanned: clamav-milter 1.0.9 at in-7.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: Re: [LTP] [PATCH v3] cve: Add Dirty Wrap kTLS page-cache corruption
- test
+Subject: [LTP] [PATCH v1] tst_mkfs: Retry mkfs when device is busy
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -120,79 +104,55 @@ List-Post: <mailto:ltp@lists.linux.it>
 List-Help: <mailto:ltp-request@lists.linux.it?subject=help>
 List-Subscribe: <https://lists.linux.it/listinfo/ltp>,
  <mailto:ltp-request@lists.linux.it?subject=subscribe>
-Reply-To: Petr Vorel <pvorel@suse.cz>
-Cc: ltp@lists.linux.it
+From: Wei Gao via ltp <ltp@lists.linux.it>
+Reply-To: Wei Gao <wegao@suse.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
-Hi Avinesh, all,
+When tests iterate over multiple filesystems on a block device (such as
+.all_filesystems = 1 in setxattr01), unmounting a filesystem and
+immediately formatting the next one can race with udev and background
+probing daemons (e.g. udisks2 or blkid).
 
-TL;DR: merged, thank to all!
+Commit d09ba862f5e8 ("tst_mkfs: print short hint when mkfs fails in
+device busy") noted this issue and added a warning message.
 
-> Re-ran the tests,
+Mitigate this transient failure by retrying tst_cmd() in tst_mkfs_()
+up to 50 times with a 100ms delay, similar to the retry logic in
+tst_umount(), giving background probing services time to finish and
+release the device.
 
->    Kernel                         Fix  Trigger        Result
->    mainline 80a141905909          yes  deterministic  TPASS
->    mainline 80a141905909^         no   deterministic  TFAIL
->    SLE15-SP7 631e2a3f6f79 (6.4)   yes  deterministic  TPASS
->    v6.1.195                       yes  race           TPASS
->    v6.1.195 without the fix       no   race           TFAIL (3/3)
->    v5.15.227                      no   race           TFAIL (3/3)
->    SLE12-SP5 (4.12)               yes  -              TBROK (kTLS disabled)
+Signed-off-by: Wei Gao <wegao@suse.com>
+---
+ lib/tst_mkfs.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Ricardo, first, thanks for doing testing. Just after merge I noticed you added
-your TBT for v2. Normally, I'd probably added it to v3, but too late now.
+diff --git a/lib/tst_mkfs.c b/lib/tst_mkfs.c
+index 961ffc091..5b7906664 100644
+--- a/lib/tst_mkfs.c
++++ b/lib/tst_mkfs.c
+@@ -99,8 +99,15 @@ void tst_mkfs_(const char *file, const int lineno, void (cleanup_fn)(void),
+ 	tst_resm_(file, lineno, TINFO,
+ 		"Formatting %s with %s opts='%s' extra opts='%s'",
+ 		dev, fs_type, fs_opts_str, extra_opts_str);
+-	ret = tst_cmd(cleanup_fn, argv, "/dev/null", NULL, TST_CMD_PASS_RETVAL |
+-				  TST_CMD_TCONF_ON_MISSING);
++
++	for (i = 0; i < 50; i++) {
++		ret = tst_cmd(cleanup_fn, argv, "/dev/null", NULL, TST_CMD_PASS_RETVAL |
++					  TST_CMD_TCONF_ON_MISSING);
++		if (!ret || ret == 255)
++			break;
++
++		usleep(100000);
++	}
+ 
+ 	switch (ret) {
+ 	case 0:
+-- 
+2.55.0
 
-> The two comments from before still stands (ENOTSUPP and lapi/socket.h)
-
-I also tested on many sles versions, including SLE12-SP5 and got TCONF:
-
-	tst_test.c:1449: TCONF: linux/tls.h is missing
-
-That's why I haven't modified the condition before merge (referring to your
-comment in v2: "- In SLE12-SP5, kTLS is disabled and setsockopt(TCP_ULP, "tls")
-fails with ENOTSUPP (524). The test reports that as TBROK, but it should be
-TCONF.")
-
-While it'd be great to add missing support into lapi/tls.h to avoid depending on
-it (it will require more changes) + we have another CVE which depends on
-<linux/tls.h>, I decided to merge now as is and improve later.
-
-Your other point "It uses SOL_TLS without including lapi/socket.h. The build
-fails with older C library headers.": I suppose this is guarded by HAVE_LINUX_TLS_H
-(<linux/tls.h> was added in v4.13-rc1 in (2017-06-14), released in v4.13
-(2017-09-03), SOL_TLS added in major libc soon:
-* glibc in 2017-09-07, released in glibc-2.27 (2018-02-01)
-* musl in 2017-11-26, released in v1.1.20 (2018-09-04)
-
-I don't think we need to bother unless some LTS distro really miss it.
-If we implement backporting required parts from <linux/tls.h> to lapi/tls.h
-then probably lapi/socket.h will be needed.
-
-...
-> > +++ b/testcases/cve/Makefile
-> > @@ -9,7 +9,7 @@ CFLAGS			+= -D_GNU_SOURCE
-
-nit: we define _GNU_SOURCE in Makefile
-
-> >  stack_clash:	CFLAGS += -fno-optimize-sibling-calls -Wno-infinite-recursion
-
-> > -cve-2014-0196 cve-2016-7117 cve-2017-2671 cve-2017-17052 cve-2017-17053 ghostlock refluxfs:  CFLAGS += -pthread
-> > +cve-2014-0196 cve-2016-7117 cve-2017-2671 cve-2017-17052 cve-2017-17053 ghostlock refluxfs dirtywrap:  CFLAGS += -pthread
-> >  cve-2014-0196 cve-2016-7117 cve-2017-2671:  LDLIBS += -lrt
-
-> > --- /dev/null
-> > +++ b/testcases/cve/dirtywrap.c
-...
-> > +#ifndef _GNU_SOURCE
-> > +#define _GNU_SOURCE
-> > +#endif
-
-That's why I removed this part before merge.
-
-Kind regards,
-Petr
 
 -- 
 Mailing list info: https://lists.linux.it/listinfo/ltp
