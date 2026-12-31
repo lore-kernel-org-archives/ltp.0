@@ -2,89 +2,91 @@ Received: from picard.linux.it (picard.linux.it [213.254.12.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92DB5606A31F
-	for <ltp@archiver.kernel.org>; Thu, 31 Dec 2026 16:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508E5606A31F
+	for <ltp@archiver.kernel.org>; Thu, 31 Dec 2026 16:36:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=RExKQ5s4;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GH5k2eyR
+	dkim=pass (1024-bit key, unprotected) header.d=lists.linux.it header.i=@lists.linux.it header.a=rsa-sha256 header.s=picard header.b=Rjtj7Ilo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=F5GmdivK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=lists.linux.it;
- i=@lists.linux.it; q=dns/txt; s=picard; t=1798734955; h=to : date :
+ i=@lists.linux.it; q=dns/txt; s=picard; t=1798734975; h=to : date :
  message-id : in-reply-to : references : mime-version : subject :
  list-id : list-unsubscribe : list-archive : list-post : list-help :
  list-subscribe : from : reply-to : content-type :
  content-transfer-encoding : sender : from;
- bh=I95POpFXcBD6DtQALNvZhnEQPLBTYi74rAfIY1mvbHk=;
- b=RExKQ5s4f9ojS+ioCwOqkYwHO8I8J3QHdqU0mvqsVoxeg+X8lrpRPxiSwYAc0JLxHjT1W
- QG0qCYORJ1Av5BT/e7it9TAqlb9mXf2VPsnOMyXPH8SrC6FXvT/s2vhm5jcHJ4wl2coxhiR
- VAkkVhXXEnlddI270F+T22ZfP7NRisw=
+ bh=/2rdFAjvfxzdSuG/DOuLD4fykHYMHTP3sab7V6BTydg=;
+ b=Rjtj7Ilo/djYqCie1vgIrbCNIiHe9x9bCkJOphWZug4eLQ+bRVF8maA8N7CB6akUlCAdg
+ ntfPofDTf4nHZU/NxuDRJraKPwWX4aoJ7oDs89vNe4c7AOt8bho/VOoKM7Xr5aoGqz8iWOw
+ sjtSPpKzAsHq37go7dRGAato9gUAXBs=
 Received: from picard.linux.it (localhost [IPv6:::1])
-	by picard.linux.it (Postfix) with ESMTP id D4E673EE14A
-	for <ltp@archiver.kernel.org>; Thu, 31 Dec 2026 17:35:55 +0100 (CET)
-Received: from in-4.smtp.seeweb.it (in-4.smtp.seeweb.it [217.194.8.4])
+	by picard.linux.it (Postfix) with ESMTP id 072823EE176
+	for <ltp@archiver.kernel.org>; Thu, 31 Dec 2026 17:36:15 +0100 (CET)
+Received: from in-7.smtp.seeweb.it (in-7.smtp.seeweb.it [217.194.8.7])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (secp384r1))
  (No client certificate requested)
- by picard.linux.it (Postfix) with ESMTPS id 830D03EE11A
- for <ltp@lists.linux.it>; Thu, 31 Dec 2026 17:35:35 +0100 (CET)
-Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
- [IPv6:2a00:1450:4864:20::32b])
+ by picard.linux.it (Postfix) with ESMTPS id 7D2C63EE115
+ for <ltp@lists.linux.it>; Thu, 31 Dec 2026 17:35:36 +0100 (CET)
+Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
+ [IPv6:2a00:1450:4864:20::333])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by in-4.smtp.seeweb.it (Postfix) with ESMTPS id BB17C10000E7
- for <ltp@lists.linux.it>; Thu, 31 Dec 2026 17:35:34 +0100 (CET)
-Received: by mail-wm1-x32b.google.com with SMTP id
- 5b1f17b1804b1-4bf3a271d7aso31100945e9.3
- for <ltp@lists.linux.it>; Thu, 31 Dec 2026 08:35:34 -0800 (PST)
+ by in-7.smtp.seeweb.it (Postfix) with ESMTPS id B7929200228
+ for <ltp@lists.linux.it>; Thu, 31 Dec 2026 17:35:35 +0100 (CET)
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bdb38d83adso58791495e9.3
+ for <ltp@lists.linux.it>; Thu, 31 Dec 2026 08:35:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=suse.com; s=google; t=1798734934; x=1799339734; darn=lists.linux.it;
+ d=suse.com; s=google; t=1798734935; x=1799339735; darn=lists.linux.it;
  h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=seEd6/+ET2yhEaEoTriKJIKGJxP/JpBe0KSOPzgXyrk=;
- b=GH5k2eyRBK+nfXRqTRkQb/bAsAx1pv7mha7zl4dz0CIG95aCTnEub0mLrZWEtYZQVG
- WVILDV+dFk/XAGZdULAkfynuN8CmBUyWF5X8iPPemdRZqptTqsHNBGNviQETWEUufeGP
- hXhI1WMysbobuT1AHUK6Dvc7Ch8A+uEfVsnyD/O3fNsAcb4dF6escVg2gBaZLsm5WtAu
- QTo4EVrQLHDB4nQ0piAG0lxvNbKw/y0RiYgrL/+swclYlXoKLRXoYzjV0bMftKc8Gp96
- ZOEQNucZ+DyIeHFNOWhnUkaRprDwj2BYHCk+g3ZL6mYsauIUseamo7K4K4wP98KY+p80
- GeMQ==
+ :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=eyqPOEDVs9G83BrHG2+itcOsoL7c8rg5Px/WYJ/myJQ=;
+ b=F5GmdivKazsKhzmE0L9euFh7xT8berUScYh0Q0wyRglBYR/RVLxp3VQmiFjz08uc+f
+ J4Ifimzp8XYum188Z6tf6rHBjLpdhnKoah5lX7YqEwMxBjhAYNFMVQXLedE3nud57X1o
+ KLwpWln8suqwKvwbHnxLUdT9JD0YNl+2Lb1uWSKYippCDSiOWwhZjdGZFPFv8LOEI5sa
+ TZ/iUlbM0BoswRrldzRVFFB7vnOADK46Ef0H7enI6GCRejyrRCnmHmXky6jeb898FwXi
+ wc7hHzYHqA3PrJ6JuzbIq5ZYF1dAit+yhS3jkLxeXL0QhkCu1FiijXu2r6ia9N6bWINn
+ ifaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798734934; x=1799339734;
+ d=1e100.net; s=20260707; t=1798734935; x=1799339735;
  h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=seEd6/+ET2yhEaEoTriKJIKGJxP/JpBe0KSOPzgXyrk=;
- b=ykX8IRxJXhKgI18AAm35B/YSTEKHI50ucefkdWsE0TylBoaziTM86hZSCGAsU+SjwL
- UZqmQojL7YwCLagMSAqum3AhUIdF+MstbLzCp8FXEL2PqHLoSwRw1FLT7GAq8kuOXM0B
- 03TCF/gEh6ZGuU3FJdxvvmA0MvGTlYQvQOwaP2IA6IM1Q93VgWTtRKxRvvghM087nR2t
- DTEuUi2NZ+V6gLXd3tT7j6zJifWOq0/BQHIsybEZlraHrjjVaxfsgV1yhRE8y5YpX6h1
- 8dBT9kJ4IahcHlVoO2uUOsxFNm8ulpK5xWbaCkiO/o1Gkoyw3b9j+Dy7JwI/ei/Fa2wH
- g3DQ==
-X-Gm-Message-State: AB4q+uE3fBpJ6CupLtnsMoARR3aBA3zrBvJY75u8DVIEG658690RbdTY
- m658xdey0pj367qL1OoaDhzh491lQ8TS8yHFr9lKA440suML4OQHyrj0wIX4iUqaGEcTwnaHVw7
- ia78NAlQ=
-X-Gm-Gg: AZFdTZc36bJ8nIoTOWfOdsDIStZV4wunXvlCoGYrvBsN1n9VBsI+7043NhSLZX9dUTd
- wUy0bauqDZ29Qlv8+fvwVSXevHoW4lfO1cAb/DraEVDYCqgLHzJ7yUV6CcBejZIHoQq6X8fcckZ
- exibXgdblJL7Dn2NNMyip2baC9/G8oT9NhKu4MhkVE3OGmmrvEg7rYiRUGvVvEjEq7W0MiSKCUS
- 9QOQMQMy+Xb3ngXxHT7CyX5Zs2k4ZPF/QieJsOXt3veoN5Sb4oe/9sy2lfr1Tgx+jICx2gXxbbJ
- xJF9whflJDRdj9+vCwLwvfbuJpYGZWM52EGycEO4c6r/Bvg6GpQSMh6aLZrMqJev2hXLUco4rv2
- zdqoejbBpB/yi9ukrGI6PxK/IuTYrI9HoJLmR5ATxQmySPZWrdPwuyuyZoJk+IiwBPcPSuSG3wY
- pQt8FWNFIk3p18lebtzG90QnegI/ZnlL6PuBF1bUR6uIRBF4QNOOr1uGP1xwZoEiJOwR/P9gD8p
- s8xop/0EgehS9rPy8fPjBxglQdNrtOcrfPcnS8XNTuSaSjRf8KpBgIkze7Sj3ZMEP2mOBPNxQYx
- hHNGBtjvoo98W78JuQLljtbcr5rKVfTzoC6rWS5o21s/eWWeJe+Iu/mCPlLOHzMezZ0hYCM=
-X-Received: by 2002:a05:600c:4e8f:b0:4bf:4883:848e with SMTP id
- 5b1f17b1804b1-4bf4883874cmr37877125e9.31.1798734933974; 
- Thu, 31 Dec 2026 08:35:33 -0800 (PST)
+ :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=eyqPOEDVs9G83BrHG2+itcOsoL7c8rg5Px/WYJ/myJQ=;
+ b=QGM838i3m7n/5s/+OmlXsHUvVc6wmYHckXqSbSKNjsA5ZFV+Qw213VVRYSZfvk8cYa
+ DHUW3uH+wbqe5QdXpnTOMOKbQ6yr7a5bzcLpwcAdvsbeOfrS7focQMu6eVrm/T/NQtEs
+ ZsudmqsdDPz/ugnFfDJkeY0XyyPuUFJ1GUZFMCfDhi6ai8GgDqrDYe+QjePYwl37AENd
+ PM28RJtWeWGmhFQULNd8d5ngtURWyoBtGuenTa8nKM3TXc05LjJJpBV9s1Bz+3OT9LGM
+ ygtWd8ixrI0SBm3rxA2PyItD9GUlSF1R18cUHsOg0Ydm+WyW85V5CcVJYCJW8IlFV17d
+ TKkQ==
+X-Gm-Message-State: AB4q+uFyTJ4jsC96uuw0I3sHHEEho5KwJthvoSPa2xXjnkvpb67S4S5I
+ ErPRX16AtB5R/nUTt3+4GYN9eeuobm3UwvR0EB5gcM8/+0v/sfKSbYLkLFhw9hQKn+CaVI2A0U1
+ 5WAD2nhE=
+X-Gm-Gg: AZFdTZdcft3kFb2DvXR1C5je5/DeJLKxv2hnImFlFfjTb9oVIvf+u8GBTdvI/1uKf40
+ +iWw8TRMTli0cVMLfGaXwjxSLJHz+eI+lFi3f2cFECm0fxyprRHQhtGWCEv7U4ZS7k//eev2es8
+ U6viXX2wTiLSytsvLqgJqjPSlbDkTvSYIJAUGpCVXSENOBEC9pLM6wb/a30oyOX6lUMZMJN2EjC
+ Q7vGV9+tpjESr7QSENwSpcMk1JJvZbMLqU8/+Y/Bd4fqtS4TwypndwlctJjEN8X8Kd91r9cuZSx
+ 2YIHnCck+cvh+f+Y+o/SN8NYVry2ATFQCT//HuF1clqMJevLHsbErlRVYb+O10oIkFe71xE4COI
+ dxqg4Xk4cwiCvOQWxPJgANz21wV0ylm0lZgxxk6VSHZoVXgSK7dXUzoFfTBe7o5vxa9hY6JLbUc
+ hJAXjmTdAjFU/CKAF2LHni8na/rNPgbL7oCCWenvo+/9SwA9G9Yy7aAPmnULpfZauff9Qs6Dwop
+ /4pRa8L3RIxFwj5dTaTP3gA8mdcu3XVhmpRntc3RLpZTdLYlAGCv6AlkWf3S3ebGv5QpibRvy7y
+ AFewQ0KUeArnrhdHW05afuGI7ZY/JZvbtJXQj+HIR7ewB8z+jsrXIS3wg+CNpSCykYs5tSU=
+X-Received: by 2002:a05:600c:e554:b0:4bd:c1eb:19a1 with SMTP id
+ 5b1f17b1804b1-4bdcf8cd934mr362714545e9.22.1798734934852; 
+ Thu, 31 Dec 2026 08:35:34 -0800 (PST)
 Received: from localhost ([176.114.240.8]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdae4f71f3sm953376845e9.12.2026.12.31.08.35.33
+ 5b1f17b1804b1-4bdb104a8f0sm804141865e9.12.2026.12.31.08.35.34
+ for <ltp@lists.linux.it>
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Dec 2026 08:35:33 -0800 (PST)
+ Thu, 31 Dec 2026 08:35:34 -0800 (PST)
 To: ltp@lists.linux.it
-Date: Thu, 31 Dec 2026 17:35:32 +0100
-Message-ID: <20261231163533.317703-1-avinesh.kumar@suse.com>
+Date: Thu, 31 Dec 2026 17:35:33 +0100
+Message-ID: <20261231163533.317703-2-avinesh.kumar@suse.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231154630.4230-1-linuxtestproject.agent@gmail.com>
+In-Reply-To: <20261231163533.317703-1-avinesh.kumar@suse.com>
 References: <20261231154630.4230-1-linuxtestproject.agent@gmail.com>
+ <20261231163533.317703-1-avinesh.kumar@suse.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
@@ -93,10 +95,10 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-X-Virus-Scanned: clamav-milter 1.0.9 at in-4.smtp.seeweb.it
+X-Virus-Scanned: clamav-milter 1.0.9 at in-7.smtp.seeweb.it
 X-Virus-Status: Clean
-Subject: [LTP] [PATCH v3 1/2] openposix: Remove tests which join or detach
- detached threads
+Subject: [LTP] [PATCH v3 2/2] openposix: Remove tests which use thread IDs
+ after their lifetime
 X-BeenThere: ltp@lists.linux.it
 X-Mailman-Version: 2.1.29
 Precedence: list
@@ -114,55 +116,53 @@ Sender: "ltp" <ltp-bounces+ltp=archiver.kernel.org@lists.linux.it>
 
 From: Avinesh Kumar <avinesh.kumar@suse.com>
 
-Since issue 7 the POSIX standard says that the behavior of pthread_join()
-and pthread_detach() called on a thread ID which does not refer to a
-joinable thread is undefined. The [EINVAL] error condition has been
-removed.
+The lifetime of a thread ID ends once the thread has been joined. The
+POSIX standard issue 8 says that the behavior is undefined if an
+application attempts to use a thread ID whose lifetime has ended. The
+[ESRCH] error condition has been removed in issue 7.
 
-https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_join.html
-https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_detach.html
+https://pubs.opengroup.org/onlinepubs/9799919799/functions/V2_chap02.html
 
-The following tests call one or both of these functions on a detached
-thread and expect an error. As stated above, the behavior is undefined.
-Remove them.
+The following tests join a thread and then use its ID again. As stated
+above, the behavior is undefined. Remove them.
 
- - pthread_attr_setdetachstate_2-1
- - pthread_detach_1-1
- - pthread_detach_4-1
- - pthread_join_6-1
+ - pthread_cancel_5-1
+ - pthread_detach_4-2
+ - pthread_getcpuclockid_3-1
+ - pthread_join_6-2
 
-pthread_join_6-1 was the only test in pthread_join/speculative, remove
-the now unused LDLIBS file as well.
+pthread_getcpuclockid_3-1 was the only test in
+pthread_getcpuclockid/speculative, remove the now unused LDLIBS file as
+well.
 
 Update coverage.txt and assertions.xml to match.
 
-Suggested-by: Martin Doucha <mdoucha@suse.cz>
 Signed-off-by: Avinesh Kumar <avinesh.kumar@suse.com>
 ---
- .../pthread_attr_setdetachstate/2-1.c         | 78 ----------------
- .../assertions.xml                            |  4 +-
- .../pthread_attr_setdetachstate/coverage.txt  |  2 +-
- .../interfaces/pthread_detach/1-1.c           | 88 ------------------
- .../interfaces/pthread_detach/4-1.c           | 89 -------------------
- .../interfaces/pthread_detach/assertions.xml  |  1 -
- .../interfaces/pthread_detach/coverage.txt    |  2 +-
- .../interfaces/pthread_join/assertions.xml    |  5 +-
- .../interfaces/pthread_join/coverage.txt      |  4 +-
- .../interfaces/pthread_join/speculative/6-1.c | 67 --------------
- .../pthread_join/speculative/LDLIBS           |  1 -
- 11 files changed, 6 insertions(+), 335 deletions(-)
- delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/2-1.c
- delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/1-1.c
- delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/4-1.c
- delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_join/speculative/6-1.c
- delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_join/speculative/LDLIBS
+ .../interfaces/pthread_cancel/5-1.c           | 65 ----------------
+ .../interfaces/pthread_cancel/assertions.xml  |  4 -
+ .../interfaces/pthread_cancel/coverage.txt    |  4 +-
+ .../interfaces/pthread_detach/4-2.c           | 77 ------------------
+ .../interfaces/pthread_detach/assertions.xml  |  3 -
+ .../pthread_getcpuclockid/assertions.xml      |  3 -
+ .../pthread_getcpuclockid/coverage.txt        |  2 +-
+ .../pthread_getcpuclockid/speculative/3-1.c   | 64 ---------------
+ .../pthread_getcpuclockid/speculative/LDLIBS  |  1 -
+ .../conformance/interfaces/pthread_join/6-2.c | 78 -------------------
+ .../interfaces/pthread_join/assertions.xml    |  4 -
+ 11 files changed, 2 insertions(+), 303 deletions(-)
+ delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/5-1.c
+ delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/4-2.c
+ delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/speculative/3-1.c
+ delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/speculative/LDLIBS
+ delete mode 100644 testcases/open_posix_testsuite/conformance/interfaces/pthread_join/6-2.c
 
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/2-1.c b/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/2-1.c
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/5-1.c b/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/5-1.c
 deleted file mode 100644
-index bff117f542f0..000000000000
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/2-1.c
+index 9a23d645768c..000000000000
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/5-1.c
 +++ /dev/null
-@@ -1,78 +0,0 @@
+@@ -1,65 +0,0 @@
 -/*
 - * Copyright (c) 2002, Intel Corporation. All rights reserved.
 - * Created by:  rolla.n.selbak REMOVE-THIS AT intel DOT com
@@ -170,205 +170,100 @@ index bff117f542f0..000000000000
 - * of this license, see the COPYING file at the top level of this
 - * source tree.
 -
-- * Test that pthread_attr_setdetachstate()
-- *
-- * If the thread is created detached, then use of the ID of the newly created
-- * thread by the pthread_detach() or pthread_join() function is an error.
-- *
-- * Steps:
-- * 1.  Initialize a pthread_attr_t object using pthread_attr_init().
-- * 2.  Using pthread_attr_setdetachstate(), set the detachstate to
-- *     PTHREAD_CREATE_DETACHED.
-- * 3.  Create a thread with this attribute.
-- * 4.  Call pthread_detach() and pthread_join() on this thread, it should give
-- *     an error.
-- *
-- */
+- * Test pthread_cancel
+- * It may return an error number of:
+- * -[ESRCH] No thread could be found corresponding to that thread ID
 -
--#include <pthread.h>
--#include <stdio.h>
--#include <errno.h>
--#include "posixtest.h"
--
--static void *a_thread_func()
--{
--
--	pthread_exit(0);
--	return NULL;
--}
--
--int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
--{
--	pthread_t new_th;
--	pthread_attr_t new_attr;
--	int ret_val;
--
--	/* Initialize attribute */
--	if (pthread_attr_init(&new_attr) != 0) {
--		perror("Cannot initialize attribute object\n");
--		return PTS_UNRESOLVED;
--	}
--
--	/* Set the attribute object to PTHREAD_CREATE_DETACHED. */
--	if (pthread_attr_setdetachstate(&new_attr, PTHREAD_CREATE_DETACHED) !=
--	    0) {
--		perror("Error in pthread_attr_setdetachstate()\n");
--		return PTS_UNRESOLVED;
--	}
--
--	/* Create a new thread passing it the new attribute object */
--	if (pthread_create(&new_th, &new_attr, a_thread_func, NULL) != 0) {
--		perror("Error creating thread\n");
--		return PTS_UNRESOLVED;
--	}
--
--	/* If pthread_join() or pthread_detach fail, that means that the
--	 * test fails as well. */
--	ret_val = pthread_join(new_th, NULL);
--
--	if (ret_val != EINVAL) {
--		printf("Test FAILED\n");
--		return PTS_FAIL;
--	}
--
--	ret_val = pthread_detach(new_th);
--
--	if (ret_val != EINVAL) {
--		printf("Test FAILED\n");
--		return PTS_FAIL;
--	}
--
--	printf("Test PASSED\n");
--	return PTS_PASS;
--}
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/assertions.xml b/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/assertions.xml
-index 894d8f00e6c2..ee64c7405b26 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/assertions.xml
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/assertions.xml
-@@ -16,8 +16,8 @@
-   </assertion>
-   <assertion id="2" tag="ref:XSH6:31219:31220">
-   If the thread is created detached, then use of the ID of the newly created
--  thread by the pthread_detach() or pthread_join() function will producer an
--  error.
-+  thread by the pthread_detach() or pthread_join() function is an error.
-+  The behavior is undefined, so no error code can be expected.
-   </assertion>
-   <assertion id="3" tag="ref:XSH6:31232:31233">
-   If success, it returns 0.
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/coverage.txt b/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/coverage.txt
-index 1c8dfa974f03..a0fc6f05c550 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/coverage.txt
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_attr_setdetachstate/coverage.txt
-@@ -2,7 +2,7 @@ This document defines the coverage for the pthread_attr_getdetachstate function:
- 
- Assertion	Tested?
- 1		YES
--2		YES
-+2		NO ** Behavior is undefined, cannot be tested.
- 3		YES
- 4		YES
- 
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/1-1.c b/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/1-1.c
-deleted file mode 100644
-index 38ec4380f7aa..000000000000
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/1-1.c
-+++ /dev/null
-@@ -1,88 +0,0 @@
--/*
-- * Copyright (c) 2002, Intel Corporation. All rights reserved.
-- * Created by:  rolla.n.selbak REMOVE-THIS AT intel DOT com
-- * This file is licensed under the GPL license.  For the full content
-- * of this license, see the COPYING file at the top level of this
-- * source tree.
--
-- * Test that pthread_detach()
-- *
-- * shall detach a thread. It shall indicate to the implementation that storage
-- * for 'thread' can be reclaimed when that thread terminates.
-- *
+- * It shall not return an error code of [EINTR]
+-*
 - * STEPS:
-- * 1. Create a joinable thread
-- * 2. Detach that thread with pthread_detach()
-- * 3. Try and join the thread to test_main() using pthread_join()
-- * 4. An error should return from the pthread_join() function saying that the
-- *    thread is detched.  The test passes.
-- * 5. Else, if pthread_join is successful, the test fails.
+- * 1. Create a thread
+- * 2. Wait 'till the thread has ended execution
+- * 3. Send a cancel request to the thread (which isn't existing anymore)
+- * 3. It should return an error code of [ESRCH], else test fails.
+- *
 - */
 -
 -#include <pthread.h>
 -#include <stdio.h>
 -#include <errno.h>
--#include <unistd.h>
 -#include "posixtest.h"
 -
 -static void *a_thread_func()
 -{
--	pthread_setcanceltype(PTHREAD_CANCEL_ASYNCHRONOUS, NULL);
--
--	/* If the thread wasn't canceled in 10 seconds, time out */
--	sleep(10);
--
--	perror("Thread couldn't be canceled (at cleanup time), timing out\n");
 -	pthread_exit(0);
 -	return NULL;
 -}
 -
 -int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
 -{
--	pthread_attr_t new_attr;
 -	pthread_t new_th;
 -	int ret;
 -
--	/* Initialize attribute */
--	if (pthread_attr_init(&new_attr) != 0) {
--		perror("Cannot initialize attribute object\n");
--		return PTS_UNRESOLVED;
--	}
--
--	/* Set the attribute object to be joinable */
--	if (pthread_attr_setdetachstate(&new_attr, PTHREAD_CREATE_JOINABLE) !=
--	    0) {
--		perror("Error in pthread_attr_setdetachstate()\n");
--		return PTS_UNRESOLVED;
--	}
--
--	/* Create the thread */
--	if (pthread_create(&new_th, &new_attr, a_thread_func, NULL) != 0) {
+-	/* Create a new thread. */
+-	if (pthread_create(&new_th, NULL, a_thread_func, NULL) != 0) {
 -		perror("Error creating thread\n");
 -		return PTS_UNRESOLVED;
 -	}
 -
--	/* Detach the thread. */
--	if (pthread_detach(new_th) != 0) {
--		printf("Error detaching thread\n");
+-	/* Wait for thread to finish execution. */
+-	pthread_join(new_th, NULL);
+-
+-	/* Try and cancel thread.  It should return an error because it
+-	 * already is canceled and doesn't exist anymore.  */
+-	ret = pthread_cancel(new_th);
+-
+-	if (ret != 0) {
+-		if (ret == ESRCH) {
+-			printf("Test PASSED\n");
+-			return PTS_PASS;
+-		}
+-
+-		printf("Test FAILED: Returned error code other than [ESRCH]\n");
 -		return PTS_FAIL;
 -	}
 -
--	/* Now try and join it.  This should fail. */
--	ret = pthread_join(new_th, NULL);
--
--	/* Cleanup: Cancel the thread */
--	pthread_cancel(new_th);
--
--	if (ret == 0) {
--		printf("Test FAILED\n");
--		return PTS_FAIL;
--	} else if (ret == EINVAL) {
--		printf("Test PASSED\n");
--		return PTS_PASS;
--	} else {
--		perror("Error in pthread_join\n");
--		return PTS_UNRESOLVED;
--	}
+-	printf
+-	    ("Test PASSED: *NOTE: Returned 0 on error, though standard states 'may' fail.\n");
+-	return PTS_PASS;
 -
 -}
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/4-1.c b/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/4-1.c
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/assertions.xml b/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/assertions.xml
+index 61048ae1900e..3710f9e705ed 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/assertions.xml
++++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/assertions.xml
+@@ -27,10 +27,6 @@
+   If success, it returns a 0;
+   </assertion>
+   <assertion id="5" tag="ref:XSH6:32001:32004">
+-  It may return an error number if:
+-
+-  -[ESRCH] No thread could be found corresponding to that thread ID
+-
+   It will not return [EINTR]
+   </assertion>
+ </assertions>
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/coverage.txt b/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/coverage.txt
+index 65b83db74fbe..385c293adb55 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/coverage.txt
++++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_cancel/coverage.txt
+@@ -6,9 +6,7 @@ Assertion	Tested?
+ 		       have been called (read assertions.xml file for more).
+ 3		YES
+ 4		YES
+-5		YES ** Keeping in mind it 'may' fail and not 'shall' fail,
+-		       so it will always return PASS, but will return a
+-		       PASS and print out a warning if it fails.
++5		NO
+ 
+ NOTE: In a lot of these test, I didn't make use of semaphores or mutexes, but
+ rather manually created my own.  This is because I was taking into account
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/4-2.c b/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/4-2.c
 deleted file mode 100644
-index ca12b56d9e0e..000000000000
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/4-1.c
+index 4e5d80c96594..000000000000
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/4-2.c
 +++ /dev/null
-@@ -1,89 +0,0 @@
+@@ -1,77 +0,0 @@
 -/*
 - * Copyright (c) 2002, Intel Corporation. All rights reserved.
 - * Created by:  rolla.n.selbak REMOVE-THIS AT intel DOT com
@@ -386,9 +281,10 @@ index ca12b56d9e0e..000000000000
 - * It shall not return an error code of [EINTR]
 - *
 - * STEPS:
-- * 1.Create a detached state thread
-- * 2.Detach that thread
-- * 3.Check the return value and make sure it is EINVAL
+- * 1. Create a thread.
+- * 2.Wait 'till the thread exits.
+- * 3.Try and detach this thread.
+- * 4.Check the return value and make sure it is ESRCH
 - *
 - */
 -
@@ -401,56 +297,43 @@ index ca12b56d9e0e..000000000000
 -/* Thread function */
 -static void *a_thread_func()
 -{
--
--	pthread_setcanceltype(PTHREAD_CANCEL_ASYNCHRONOUS, NULL);
--
--	/* If the thread wasn't canceled in 10 seconds, time out */
--	sleep(10);
--
--	perror("Thread couldn't be canceled (at cleanup time), timing out\n");
 -	pthread_exit(0);
 -	return NULL;
 -}
 -
 -int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
 -{
--	pthread_attr_t new_attr;
 -	pthread_t new_th;
 -	int ret;
 -
--	/* Initialize attribute */
--	if (pthread_attr_init(&new_attr) != 0) {
--		perror("Cannot initialize attribute object\n");
--		return PTS_UNRESOLVED;
--	}
--
--	/* Set the attribute object to be detached */
--	if (pthread_attr_setdetachstate(&new_attr, PTHREAD_CREATE_DETACHED) !=
--	    0) {
--		perror("Error in pthread_attr_setdetachstate()\n");
--		return PTS_UNRESOLVED;
--	}
--
 -	/* Create the thread */
--	if (pthread_create(&new_th, &new_attr, a_thread_func, NULL) != 0) {
+-	if (pthread_create(&new_th, NULL, a_thread_func, NULL) != 0) {
 -		perror("Error creating thread\n");
 -		return PTS_UNRESOLVED;
 -	}
 -
--	/* Detach the thread. */
+-	/* Wait 'till the thread returns.
+-	 * The thread could have ended by the time we try to join, so
+-	 * don't worry about it, just so long as other errors don't
+-	 * occur. The point is to make sure the thread has ended execution. */
+-	if (pthread_join(new_th, NULL) == EDEADLK) {
+-		perror("Error joining thread\n");
+-		return PTS_UNRESOLVED;
+-	}
+-
+-	/* Detach the non-existant thread. */
 -	ret = pthread_detach(new_th);
 -
--	/* Cleanup and cancel the thread */
--	pthread_cancel(new_th);
+-	if (ret == 0) {
+-		printf("Test UNTESTED: Implementation does not return ESRCH\n");
+-		return PTS_UNTESTED;
+-	}
 -
 -	/* Check return value of pthread_detach() */
--	if (ret != EINVAL) {
--		if (ret == ESRCH) {
--			perror("Error detaching thread\n");
--			return PTS_UNRESOLVED;
--		}
--
--		printf("Test FAILED: Incorrect return code\n");
+-	if (ret != ESRCH) {
+-		printf
+-		    ("Test FAILED: Incorrect return code: %d instead of ESRCH\n",
+-		     ret);
 -		return PTS_FAIL;
 -
 -	}
@@ -459,65 +342,127 @@ index ca12b56d9e0e..000000000000
 -	return PTS_PASS;
 -}
 diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/assertions.xml b/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/assertions.xml
-index 36d3c46d41ff..0326d896806c 100644
+index 0326d896806c..1544f4da81db 100644
 --- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/assertions.xml
 +++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/assertions.xml
-@@ -17,7 +17,6 @@
+@@ -16,9 +16,6 @@
+   If success, it returns 0;
    </assertion>
    <assertion id="4" tag="ref:XSH6:32951:32956">
-   Upon failure, it returns an error number:
--  -[EINVAL] 'thread' does not refer to a joinable thread.
-   -[ESRCH] No thread could be found corresponding to that thread ID
- 
+-  Upon failure, it returns an error number:
+-  -[ESRCH] No thread could be found corresponding to that thread ID
+-
    It shall not return [EINTR]
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/coverage.txt b/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/coverage.txt
-index f1f14cc31442..2d2720b4793c 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/coverage.txt
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_detach/coverage.txt
-@@ -1,7 +1,7 @@
- This document defines the coverage for the pthread_detach function:
- 
- Assertion	Tested?
--1		YES
-+1		NO
- 2		YES
- 3		YES
- 4		YES
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/assertions.xml b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/assertions.xml
-index 696f5f6bc0e0..216c274bb935 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/assertions.xml
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/assertions.xml
-@@ -30,10 +30,7 @@
- 
-   pthread_join() MAY fail if:
- 
--  -[EINVAL] The implementation has detected that the value specified by
--   'thread' does not refer to a joinable thread.
--  -[EDEADLK] A deadlock was detected or the value of 'thread' specifies the
--   calling thread.
-+  -[EDEADLK] A deadlock was detected.
- 
-   It shall not return an error code of [EINTR]
    </assertion>
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/coverage.txt b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/coverage.txt
-index f0125a9a996b..72afacd3039e 100644
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/coverage.txt
-+++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/coverage.txt
-@@ -6,7 +6,5 @@ Assertion	Tested?
- 3		YES
- 4		NO ** Skipping for now.
- 5		YES
--6		YES ** When it specifies 'may' fail and not 'shall' fail,
--		      it will always return PASS, but will return a
--		      PASS and print out a warning if it fails.
-+6		YES
- NOTE:
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/speculative/6-1.c b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/speculative/6-1.c
+ </assertions>
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/assertions.xml b/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/assertions.xml
+index 28f733a593a9..24157b42f4a6 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/assertions.xml
++++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/assertions.xml
+@@ -11,8 +11,5 @@
+ 
+   <assertion id="3" tag="ref:XSH6:33144:33145">
+   If fails, an error number shall be returned to indicate the error.
+-  The pthread_getcpuclockid() may fail if:
+-  [ESRCH] The value specified by thread_id does not refer to an existing
+-  thread.
+   </assertion>
+ </assertions>
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/coverage.txt b/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/coverage.txt
+index a23f14e56d9d..9a0a52d2e63c 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/coverage.txt
++++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/coverage.txt
+@@ -3,6 +3,6 @@ This document defines the coverage for the pthread_getcpuclockid function:
+ Assertion	Tested?
+ 1		YES
+ 2		YES
+-3		YES
++3		NO
+ 
+ Note:
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/speculative/3-1.c b/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/speculative/3-1.c
 deleted file mode 100644
-index 127b724c69e4..000000000000
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/speculative/6-1.c
+index 8d2bd102df34..000000000000
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/speculative/3-1.c
 +++ /dev/null
-@@ -1,67 +0,0 @@
+@@ -1,64 +0,0 @@
+-/*
+- * Copyright (c) 2004, Intel Corporation. All rights reserved.
+- * Created by:  crystal.xiong REMOVE-THIS AT intel DOT com
+- * This file is licensed under the GPL license.  For the full content
+- * of this license, see the COPYING file at the top level of this
+- * source tree.
+-
+- * Test pthread_getcpuclockid()
+- *
+- * Steps:
+- * 	1. Create a thread
+- *	2. pthread_join the created thread
+- *	3. Call the API to get the clockid of this thread, it may fail.
+- */
+-
+-#include <pthread.h>
+-#include <time.h>
+-#include <limits.h>
+-#include <stdio.h>
+-#include <string.h>
+-#include <stdlib.h>
+-#include <sys/param.h>
+-#include <errno.h>
+-#include <unistd.h>
+-#include "posixtest.h"
+-
+-#define TEST "3-1"
+-#define FUNCTION "pthread_getcpuclockid"
+-#define ERROR_PREFIX "unexpected error: " FUNCTION " " TEST ": "
+-
+-static void *thread_func()
+-{
+-	pthread_exit(0);
+-	return NULL;
+-}
+-
+-int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
+-{
+-	int rc;
+-	clockid_t cid;
+-	pthread_t new_th;
+-
+-	rc = pthread_create(&new_th, NULL, thread_func, NULL);
+-	if (rc != 0) {
+-		perror(ERROR_PREFIX "failed to create a thread");
+-		exit(PTS_UNRESOLVED);
+-	}
+-
+-	rc = pthread_join(new_th, NULL);
+-	if (rc != 0) {
+-		perror(ERROR_PREFIX "pthread_join");
+-		exit(PTS_UNRESOLVED);
+-	}
+-
+-	rc = pthread_getcpuclockid(new_th, &cid);
+-	if (rc == ESRCH) {
+-		printf("pthread_getcpuclockid returns ESRCH "
+-		       "when thread_id doesn't exist\n");
+-	} else {
+-		printf("pthread_getcpuclockid doesn't return "
+-		       "ESRCH when thread_id doesn't exist\n");
+-	}
+-	return PTS_PASS;
+-}
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/speculative/LDLIBS b/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/speculative/LDLIBS
+deleted file mode 100644
+index 1d2c98f43251..000000000000
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_getcpuclockid/speculative/LDLIBS
++++ /dev/null
+@@ -1 +0,0 @@
+--lpthread
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/6-2.c b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/6-2.c
+deleted file mode 100644
+index c924578a2f38..000000000000
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/6-2.c
++++ /dev/null
+@@ -1,78 +0,0 @@
 -/*
 - * Copyright (c) 2002, Intel Corporation. All rights reserved.
 - * Created by:  rolla.n.selbak REMOVE-THIS AT intel DOT com
@@ -540,13 +485,14 @@ index 127b724c69e4..000000000000
 - *
 - * It shall not return an error code of [EINTR]
 - *
-- * Testing EINVAL
+- * Testing ESRCH
 - *
 - * Steps:
-- * 1.  Create a new thread that is non-joinable (i.e. detached state
-- *     attribute is PTHREAD_CREATE_DETACHED.
-- * 2.  Call pthread_join() in main.  It should return EINVAL.
-- *     If not, the test fails.
+- * 1.  Create a new thread.
+- * 2.  Call pthread_join() in main. This means that the thread should
+- *     have ended execution.
+- * 3.  Call pthread_join() again, it should give the error code ESRCH.
+- *
 - */
 -
 -#include <pthread.h>
@@ -564,34 +510,52 @@ index 127b724c69e4..000000000000
 -int test_main(int argc PTS_ATTRIBUTE_UNUSED, char **argv PTS_ATTRIBUTE_UNUSED)
 -{
 -	pthread_t new_th;
--	pthread_attr_t attr;
 -	int ret;
 -
--	pthread_attr_init(&attr);
--	pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
--
--	if (pthread_create(&new_th, &attr, a_thread_func, NULL) != 0) {
+-	if (pthread_create(&new_th, NULL, a_thread_func, NULL) != 0) {
 -		perror("Error creating thread\n");
 -		return PTS_UNRESOLVED;
 -	}
 -
 -	ret = pthread_join(new_th, NULL);
--	if (ret != EINVAL) {
--		printf("Test FAILED: Return code should be EINVAL, "
--		       "but is: %d instead.\n", ret);
--		return PTS_FAIL;
+-
+-	if (ret != 0) {
+-		perror("Error in pthread_join()\n");
+-		return PTS_UNRESOLVED;
 -	}
 -
+-	/*
+-	 * Now that the thread has returned, try to join it again.
+-	 * It should give the error code of ESRCH.
+-	 */
+-	ret = pthread_join(new_th, NULL);
+-	if (ret == 0) {
+-		printf("Test UNTESTED: Implementation does not return ESRCH\n");
+-		return PTS_UNTESTED;
+-	}
+-	if (ret != ESRCH) {
+-		printf("Test FAILED: Return code should be ESRCH, but is: "
+-		       "%d instead.\n", ret);
+-		return PTS_FAIL;
+-	}
 -	printf("Test PASSED\n");
 -	return PTS_PASS;
 -}
-diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/speculative/LDLIBS b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/speculative/LDLIBS
-deleted file mode 100644
-index 1d2c98f43251..000000000000
---- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/speculative/LDLIBS
-+++ /dev/null
-@@ -1 +0,0 @@
---lpthread
+diff --git a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/assertions.xml b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/assertions.xml
+index 216c274bb935..343f962c17cf 100644
+--- a/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/assertions.xml
++++ b/testcases/open_posix_testsuite/conformance/interfaces/pthread_join/assertions.xml
+@@ -24,10 +24,6 @@
+   Upon successful completion, it returns 0;
+   </assertion>
+   <assertion id="6" tag="ref:XSH6:33322:33329">
+-  pthread_join() SHALL fail if:
+-
+-  -[ESRCH] No thread could be found corresponding to that thread ID
+-
+   pthread_join() MAY fail if:
+ 
+   -[EDEADLK] A deadlock was detected.
 -- 
 2.98.0
 
